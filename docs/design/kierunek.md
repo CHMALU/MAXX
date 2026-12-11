@@ -54,3 +54,16 @@ w `~/Projects/prywatne/sesje-w-tle/stan/wizytowki.md`).
 - 2026-12-11: logo i czerwień z prospektu 2025 (producent zmienił identyfikację; stary niebieski znak ze strony
   z 2023 jest nieaktualny) — tymczasowo, decyzja Dawida.
 - 2026-12-11: Archivo zamiast Barlow (WellPlus), żeby marki się nie myliły; szerokość 112 % w nazwach modeli.
+- 2026-12-11 (po przeglądzie świeżym okiem): pierwsza wersja była „WellPlus w innym kolorze” (ten sam hero, sekcja
+  rozmiarów, strona modelu; różniły się tylko tokeny). Zmiany w strukturze, wzięte z przedmiotu MAXX:
+  - nawigacja według osi (Prowadząca / Napędowa / Naczepa / Rozmiary), na telefonie pasek 4 pól;
+  - pierwszy ekran = tytuł, jedno zdanie z liczbami, wybór rozmiaru (formularz GET do `/opony?rozmiar=…`), od razu
+    przegląd osi; bez hero ze zdjęciem i dwoma przyciskami, bez sekcji chipów rozmiarów;
+  - kafle przeglądu z rozmiarami i wyróżnikami z danych (budowa, zimowa, nośność 5 t), 7 w rzędzie;
+  - `/opony`: filtry rozmiar, oś, obręcz (stan w adresie), bez przyklejonego paska;
+  - strona modelu jako karta danych: parametry nazwa–wartość (jak w prospekcie), zdjęcie z prawej, na telefonie
+    tabela rozmiarów przed parametrami, kontakt przed legendą, ścieżka przez oś.
+  Wspólne z WellPlus zostały kontakt, stopka i silnik tabeli (ten sam importer).
+- 2026-12-11: linie 1 px (także nad pasami osi i pod nagłówkiem tabeli), bez powiększania zdjęć po najechaniu,
+  pismo 14 / 16 / 19 / 28 + tytuł i grubości 400 / 600; obrys pól `#8a8a93` (3:1), fokus w stopce biały.
+- 2026-12-11: masa opisana jako dane importera z 2023 r. (prospekt jej nie podaje), MT3590 jako prospekt 2024.

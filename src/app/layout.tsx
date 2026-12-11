@@ -29,7 +29,6 @@ export const metadata: Metadata = {
 };
 
 // Kolor paska przeglądarki = --color-noc (metadane wymagają wartości, nie zmiennej CSS).
-// Kolor paska przeglądarki = kolor stopki (token --color-stopka); Viewport nie przyjmuje zmiennych CSS.
 export const viewport: Viewport = { themeColor: "#1f2328" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

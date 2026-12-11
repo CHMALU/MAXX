@@ -31,9 +31,11 @@ export interface Rozmiar {
   nowosc?: boolean;
 }
 
-export interface Cecha {
-  naglowek?: string;
-  tekst: string;
+/** Parametry pogłębiania bieżnika z prospektu (s. 4 „Profilübersicht”), w mm. */
+export interface Poglebianie {
+  glebokosc: string;
+  szerokosc: string;
+  promien: string;
 }
 
 export interface Model {
@@ -45,9 +47,15 @@ export interface Model {
   staryAdres?: string;
   /** Nazwa obrazu w zasoby/obrazy (bez rozszerzenia). */
   obraz: string;
-  /** Krótkie przeznaczenie z prospektu (po polsku), np. „transport regionalny i dalekobieżny”. */
   /** Z ikon przeznaczenia w prospekcie, gotowe do zdania „Opona na oś … <zastosowanie>.” */
   zastosowanie?: string;
-  cechy: Cecha[];
+  /** Ikona „Winterreifen” w prospekcie. */
+  zimowa?: boolean;
+  /** Ikona „5.000 kg Traglast” (indeks nośności 164). */
+  nosnosc5t?: boolean;
+  /** Parametry pogłębiania; brak = prospekt nie podaje (nie znaczy „nie wolno”). */
+  poglebianie?: Poglebianie;
+  /** Źródło danych, gdy inne niż prospekt 2025 (np. „prospekt producenta MÄXX 2024”). */
+  zrodlo?: string;
   rozmiary: Rozmiar[];
 }

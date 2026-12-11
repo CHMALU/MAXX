@@ -10,6 +10,8 @@ const [baza = "http://localhost:8092", katalog = "docs/zrzuty"] = process.argv.s
 const mapa = fs.readFileSync("out/sitemap.xml", "utf8");
 const sciezki = [...mapa.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)?<\/loc>/g)].map((m) => m[1] || "/");
 sciezki.push("/nie-ma-takiej-strony");
+// ZRZUTY_TYLKO="/,/opony?rozmiar=315-80r22-5": tylko te adresy (szybki podgląd w trakcie pracy).
+if (process.env.ZRZUTY_TYLKO) sciezki.splice(0, sciezki.length, ...process.env.ZRZUTY_TYLKO.split(","));
 fs.mkdirSync(katalog, { recursive: true });
 
 const uruchom = async () => {
@@ -30,7 +32,12 @@ const widoki = [
 ];
 let bledy = 0;
 for (const s of sciezki) {
-  const nazwa = s === "/" ? "glowna" : s === "/nie-ma-takiej-strony" ? "404" : s.slice(1).replace(/\//g, "--");
+  const nazwa =
+    s === "/"
+      ? "glowna"
+      : s === "/nie-ma-takiej-strony"
+        ? "404"
+        : s.slice(1).replace(/\//g, "--").replace(/[?=&]/g, "_");
   for (const [w, viewport, dpr] of widoki) {
     const ctx = await przegladarka.newContext({
       viewport,

@@ -7,5 +7,6 @@
 4. [x] Kierunek wizualny (`docs/design/kierunek.md`): Archivo, czerwień z logo, przegląd osi jako element podpisowy.
 5. [x] Strony: `/`, `/opony`, `/opony/[model]` (20), 404; SEO (metadata, OG, sitemap, robots, JSON-LD).
 6. [x] `.htaccess` (adresy bez `.html`, 301 z 20 starych adresów i `reference`, cache) + test w Dockerze.
-7. [ ] Weryfikacja: build, lint, axe, zrzuty [x]; Lighthouse (stara i nowa), przegląd świeżym okiem [ ].
-8. [x] `scripts/wdrozenie.sh` (domena, health check `/opony/md5250` z `-k`) + README. Dry-run na serwerze [ ].
+7. [x] Weryfikacja: build, lint, axe, zrzuty, Lighthouse (stara i nowa), przegląd świeżym okiem (15 uwag;
+   przebudowa struktury, żeby MAXX nie był kopią WellPlus).
+8. [x] `scripts/wdrozenie.sh` (domena, health check `/opony/md5250` z `-k`) + README. Dry-run na serwerze (odczyt).

@@ -8,7 +8,7 @@
   --color-tekst: #18181b;
   --color-cichy: #52525b;
   --color-linia: #e4e4e7;
-  --color-linia-mocna: #a1a1aa;
+  --color-linia-mocna: #8a8a93; /* 3:1 na papierze: granica przycisków i pól widoczna także w słońcu */
   --color-tlo-2: #ececeb;
   --color-marka: #b4100d;
   --color-marka-ciemna: #8c0c0a;
@@ -29,8 +29,6 @@
   --text-*: initial;
   --text-maly: 0.875rem;
   --text-maly--line-height: 1.4;
-  --text-tabela: 0.9375rem;
-  --text-tabela--line-height: 1.35;
   --text-tresc: 1rem;
   --text-tresc--line-height: 1.55;
   --text-wiekszy: 1.1875rem;

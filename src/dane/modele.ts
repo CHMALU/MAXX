@@ -19,31 +19,17 @@
 // - Masy nie ma w żadnym prospekcie.
 // Kolejność: oś prowadząca, napędowa, naczepa (model z kilkoma osiami według pierwszej z nich), w grupie wg nazwy.
 
-import type { Cecha, Model } from "./typy";
+import type { Model } from "./typy";
 
 // Wygoda dla komponentów importujących typy razem z danymi (np. KlasaEU.tsx).
-export type { Cecha, Klasa, KlasaHalasu, Model, Os, Rozmiar } from "./typy";
+export type { Klasa, KlasaHalasu, Model, Os, Poglebianie, Rozmiar } from "./typy";
 
-// Prospekt 2025, s. 5: „Alle MÄXX Reifen sind im Sinne der Kreislaufwirtschaft runderneuerbar.”
-// i „Bei ordnungsgemäßem Umgang kann er bis zu zweimal runderneuert werden.”
-const BIEZNIKOWANIE: Cecha = {
-  naglowek: "Bieżnikowanie",
-  tekst: "Oponę można bieżnikować, przy prawidłowej eksploatacji do dwóch razy.",
-};
-
-// M+S i 3PMSF (ikony s. 8, kolumny w tabelach) są w polach rozmiarów i w „Oznaczeniach” na stronie modelu.
-
-// Ikona „5.000 kg Traglast” (s. 8 i kolumna z ikoną 5t w tabeli Trailer, s. 6) przy indeksie 164.
-const NOSNOSC_5T: Cecha = {
-  naglowek: "Nośność 5 t",
-  tekst: "Nośność 5000 kg na oponę (indeks nośności 164).",
-};
-
-// Prospekt 2025, s. 4 „Profilübersicht”: Nachschneidetiefe / -breite / -radius.
-const poglebianie = (glebokosc: string, szerokosc: string, promien: string): Cecha => ({
-  naglowek: "Pogłębianie bieżnika",
-  tekst: `Bieżnik można pogłębić: głębokość nacięcia ${glebokosc} mm, szerokość ${szerokosc} mm, promień ${promien} mm.`,
-});
+// Cechy z prospektu jako pola modelu (strona modelu pokazuje je jako parametry):
+// - zimowa: ikona „Winterreifen” (s. 8); nosnosc5t: ikona „5.000 kg Traglast” (s. 8, tabela Trailer s. 6);
+// - poglebianie: tabela „Profilübersicht” (s. 4, Nachschneidetiefe / -breite / -radius);
+// - bieżnikowanie dotyczy wszystkich opon MÄXX (s. 5: „Alle MÄXX Reifen sind … runderneuerbar”, „bis zu zweimal”),
+//   więc nie ma pola: BIEZNIKOWANIE w src/dane/pomocnicze.ts.
+// M+S i 3PMSF są w polach rozmiarów. Zdania o osiach (MFT3050, MT3420) wynikają z pól `osie`, więc wypadły.
 
 export const MODELE: Model[] = [
   // ───────────────────────────── oś prowadząca ─────────────────────────────
@@ -54,7 +40,7 @@ export const MODELE: Model[] = [
     staryAdres: "MF4250",
     obraz: "mf4250",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "315/70R22.5",
@@ -96,7 +82,6 @@ export const MODELE: Model[] = [
     staryAdres: "MF4550",
     obraz: "mf4550",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [BIEZNIKOWANIE],
     rozmiary: [
       {
         rozmiar: "295/80R22.5",
@@ -121,7 +106,8 @@ export const MODELE: Model[] = [
     staryAdres: "MFT3030",
     obraz: "mft3030",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [NOSNOSC_5T, poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    nosnosc5t: true,
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "385/65R22.5", // nowy względem starej strony
@@ -148,12 +134,8 @@ export const MODELE: Model[] = [
     staryAdres: "MFT3050",
     obraz: "mft3050",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [
-      { naglowek: "Opona zimowa", tekst: "Opona zimowa z oznaczeniem M+S i symbolem 3PMSF." },
-      { naglowek: "Oś prowadząca i naczepa", tekst: "Oba rozmiary są przeznaczone na oś prowadzącą i na naczepę." },
-      poglebianie("3", "6–8", "4"),
-      BIEZNIKOWANIE,
-    ],
+    zimowa: true,
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "4" },
     rozmiary: [
       {
         rozmiar: "385/55R22.5",
@@ -193,7 +175,6 @@ export const MODELE: Model[] = [
     staryAdres: "MFT3520",
     obraz: "mft3520",
     zastosowanie: "do transportu regionalnego i budowlanego",
-    cechy: [BIEZNIKOWANIE],
     rozmiary: [
       {
         rozmiar: "385/65R22.5", // prospekt 2024 podawał ten rozmiar także na naczepę (TR); 2025 tylko VA
@@ -231,7 +212,8 @@ export const MODELE: Model[] = [
     staryAdres: "MT3130",
     obraz: "mt3130",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [NOSNOSC_5T, poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    nosnosc5t: true,
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "385/55R22.5",
@@ -260,15 +242,7 @@ export const MODELE: Model[] = [
     staryAdres: "MT3420",
     obraz: "mt3420",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [
-      // Zdanie ze starej strony, skrócone do treści z pokryciem (osie VA i TR, M+S i 3PMSF).
-      {
-        naglowek: "Oś prowadząca i naczepa",
-        tekst: "Do stosowania na osi prowadzącej i na naczepie, także zimą (oznaczenia M+S i 3PMSF).",
-      },
-      poglebianie("2,5", "6", "3"),
-      BIEZNIKOWANIE,
-    ],
+    poglebianie: { glebokosc: "2,5", szerokosc: "6", promien: "3" },
     rozmiary: [
       {
         rozmiar: "215/75R17.5",
@@ -326,7 +300,7 @@ export const MODELE: Model[] = [
     staryAdres: "MD5250",
     obraz: "md5250",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "315/70R22.5",
@@ -366,7 +340,6 @@ export const MODELE: Model[] = [
     staryAdres: "MD5510",
     obraz: "md5510",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [BIEZNIKOWANIE],
     rozmiary: [
       {
         rozmiar: "295/80R22.5",
@@ -391,12 +364,7 @@ export const MODELE: Model[] = [
     staryAdres: "MD5550",
     obraz: "md5550",
     zastosowanie: "do transportu dalekobieżnego",
-    cechy: [
-      // Zdanie ze starej strony („Najlepsze dopasowanie do zimowych warunków…”) bez superlatywów;
-      // pokrycie: ikona „Winterreifen” i oznaczenia M+S, 3PMSF.
-      { naglowek: "Opona zimowa", tekst: "Opona zimowa z oznaczeniem M+S i symbolem 3PMSF." },
-      BIEZNIKOWANIE,
-    ],
+    zimowa: true,
     rozmiary: [
       {
         rozmiar: "315/70R22.5",
@@ -435,7 +403,6 @@ export const MODELE: Model[] = [
     staryAdres: "MD5560",
     obraz: "md5560",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [BIEZNIKOWANIE],
     rozmiary: [
       {
         // Prospekt 2025, przypis 2 przy „MD5560²”: „Profil in dieser Größe läuft aus.” (rozmiar wycofywany)
@@ -475,7 +442,6 @@ export const MODELE: Model[] = [
     staryAdres: "MD5570",
     obraz: "md5570",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [BIEZNIKOWANIE],
     rozmiary: [
       {
         rozmiar: "215/75R17.5",
@@ -526,7 +492,7 @@ export const MODELE: Model[] = [
     staryAdres: "MD6200",
     obraz: "md6200",
     zastosowanie: "do transportu dalekobieżnego, regionalnego i budowlanego",
-    cechy: [poglebianie("3", "10", "4"), BIEZNIKOWANIE],
+    poglebianie: { glebokosc: "3", szerokosc: "10", promien: "4" },
     rozmiary: [
       {
         rozmiar: "315/80R22.5",
@@ -552,7 +518,6 @@ export const MODELE: Model[] = [
     staryAdres: "MD6500",
     obraz: "md6500",
     zastosowanie: "do transportu dalekobieżnego, regionalnego i budowlanego",
-    cechy: [BIEZNIKOWANIE],
     rozmiary: [
       {
         rozmiar: "13R22.5",
@@ -592,7 +557,7 @@ export const MODELE: Model[] = [
     staryAdres: "MT3020",
     obraz: "mt3020",
     zastosowanie: "do transportu dalekobieżnego, regionalnego i budowlanego",
-    cechy: [NOSNOSC_5T, BIEZNIKOWANIE],
+    nosnosc5t: true,
     rozmiary: [
       {
         rozmiar: "385/65R22.5", // 5t
@@ -615,7 +580,8 @@ export const MODELE: Model[] = [
     staryAdres: "MT3021",
     obraz: "mt3021",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [NOSNOSC_5T, poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    nosnosc5t: true,
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "385/55R22.5", // 5t
@@ -654,7 +620,8 @@ export const MODELE: Model[] = [
     staryAdres: "MT3022",
     obraz: "mt3022",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [NOSNOSC_5T, poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    nosnosc5t: true,
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "385/65R22.5", // 5t
@@ -679,7 +646,8 @@ export const MODELE: Model[] = [
     staryAdres: "MT3120",
     obraz: "mt3120",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [NOSNOSC_5T, poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    nosnosc5t: true,
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "385/55R22.5", // 5t
@@ -704,7 +672,8 @@ export const MODELE: Model[] = [
     staryAdres: "MT3220",
     obraz: "mt3220",
     zastosowanie: "do transportu dalekobieżnego i regionalnego",
-    cechy: [NOSNOSC_5T, poglebianie("3", "6–8", "3"), BIEZNIKOWANIE],
+    nosnosc5t: true,
+    poglebianie: { glebokosc: "3", szerokosc: "6–8", promien: "3" },
     rozmiary: [
       {
         rozmiar: "435/50R19.5", // 5t
@@ -745,7 +714,7 @@ export const MODELE: Model[] = [
     staryAdres: "MT3590",
     obraz: "mt3590",
     zastosowanie: "do transportu dalekobieżnego i regionalnego", // prospekt 2024
-    cechy: [BIEZNIKOWANIE],
+    zrodlo: "prospekt producenta MÄXX 2024 (stan 05.2024); w prospekcie 2025 tego modelu nie ma",
     rozmiary: [
       // prospekt 2024
       {

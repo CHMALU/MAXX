@@ -1,68 +1,139 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Os } from "@/dane/typy";
 import type { WierszZModelem } from "@/dane/pomocnicze";
 import { OS_NAZWA } from "@/dane/osie";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
-import { cale, kotwicaObreczy, pozycji } from "@/lib/format";
+import { cale, kotwicaObreczy, pokazRozmiar, porzadekRozmiarow, pozycji } from "@/lib/format";
 
 type Grupa = { obrecz: string; wiersze: WierszZModelem[] };
-type Filtr = Os | "dowolna";
+type FiltrOsi = Os | "dowolna";
+
+// Ten sam zapis co rozmiarSlug w src/dane/pomocnicze.ts (tamten moduł ciągnie dane, więc nie importujemy go tu).
+const slug = (r: string) => r.toLowerCase().replace(/[/.]/g, "-");
+
+const PRZYCISK =
+  "inline-flex min-h-11 items-center border border-linia-mocna bg-bialy px-3 hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy";
 
 /**
- * Tabele rozmiarów pogrupowane obręczą, z filtrem osi. HTML z builda pokazuje wszystko (działa bez JS);
- * filtr tylko ukrywa wiersze. Rozmiar „na wszystkie osie” pasuje do każdego filtra.
+ * Tabele rozmiarów pogrupowane obręczą, z filtrami: oś, obręcz, rozmiar. HTML z builda pokazuje wszystko
+ * (działa bez JS); filtry tylko ukrywają wiersze. Stan filtrów w adresie (?os=…&obrecz=…&rozmiar=…), więc link
+ * z wyboru rozmiaru na głównej (formularz GET) od razu pokazuje ten rozmiar.
  */
 export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }) {
-  const [os, ustawOs] = useState<Filtr>("dowolna");
-  const pasuje = (w: WierszZModelem) => os === "dowolna" || w.osie.includes(os) || w.osie.includes("wszystkie");
-  const widoczne = grupy.map((g) => ({ ...g, wiersze: g.wiersze.filter(pasuje) }));
+  const [os, ustawOs] = useState<FiltrOsi>("dowolna");
+  const [obr, ustawObr] = useState<string>("");
+  const [rozm, ustawRozm] = useState<string>("");
+
+  const wszystkie = [...new Set(grupy.flatMap((g) => g.wiersze.map((w) => w.rozmiar)))].sort(porzadekRozmiarow);
+  const filtryOsi: FiltrOsi[] = ["dowolna", ...osie.filter((o) => o !== "wszystkie")];
+
+  // Start z adresu (po hydratacji, żeby HTML z builda był pełny).
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const r = p.get("rozmiar") ?? "";
+    const o = p.get("os") as Os | null;
+    const ob = p.get("obrecz") ?? "";
+    /* eslint-disable react-hooks/set-state-in-effect -- jednorazowy odczyt stanu z adresu po hydratacji */
+    if (wszystkie.some((x) => slug(x) === r)) ustawRozm(r);
+    if (o && osie.includes(o)) ustawOs(o);
+    if (grupy.some((g) => g.obrecz === ob)) ustawObr(ob);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tylko przy wejściu na stronę
+  }, []);
+
+  // Zapis stanu w adresie bez przeładowania i bez nowego wpisu w historii.
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (os !== "dowolna") p.set("os", os);
+    if (obr) p.set("obrecz", obr);
+    if (rozm) p.set("rozmiar", rozm);
+    const q = p.toString();
+    window.history.replaceState(null, "", q ? `?${q}${window.location.hash}` : window.location.pathname);
+  }, [os, obr, rozm]);
+
+  const pasuje = (w: WierszZModelem) =>
+    (os === "dowolna" || w.osie.includes(os) || w.osie.includes("wszystkie")) && (!rozm || slug(w.rozmiar) === rozm);
+  const widoczne = grupy
+    .filter((g) => !obr || g.obrecz === obr)
+    .map((g) => ({ ...g, wiersze: g.wiersze.filter(pasuje) }))
+    .filter((g) => g.wiersze.length);
   const ile = widoczne.reduce((n, g) => n + g.wiersze.length, 0);
-  const filtry: Filtr[] = ["dowolna", ...osie.filter((o) => o !== "wszystkie")];
+  const filtrowane = os !== "dowolna" || obr || rozm;
+  const wyczysc = () => {
+    ustawOs("dowolna");
+    ustawObr("");
+    ustawRozm("");
+  };
 
   return (
     <>
-      {/* Pasek filtrów w kolumnie treści (bez wystawania poza nią); przyklejony od md. */}
-      <div className="border-b border-linia bg-papier py-3 md:sticky md:top-0 md:z-10">
-        <div className="grid items-center gap-x-3 gap-y-1.5 md:grid-cols-[4.5rem_1fr] md:gap-y-2">
-          <span id="filtr-os" className="text-maly text-cichy">
-            Oś
-          </span>
-          <div role="group" aria-labelledby="filtr-os" className="flex flex-wrap gap-2">
-            {filtry.map((f) => (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={os === f}
-                onClick={() => ustawOs(f)}
-                className="min-h-11 border border-linia-mocna bg-bialy px-3 font-medium hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy"
-              >
-                {f === "dowolna" ? "wszystkie" : OS_NAZWA[f]}
-              </button>
+      <div className="grid items-center gap-x-3 gap-y-2 border-y border-linia py-4 md:grid-cols-[5rem_1fr]">
+        <span id="filtr-rozmiar" className="text-maly text-cichy">
+          Rozmiar
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-labelledby="filtr-rozmiar"
+            value={rozm}
+            onChange={(e) => {
+              ustawRozm(e.target.value);
+              if (e.target.value) ustawObr("");
+            }}
+            className="min-h-11 border border-linia-mocna bg-bialy px-3 tabular-nums hover:border-tekst"
+          >
+            <option value="">wszystkie</option>
+            {wszystkie.map((r) => (
+              <option key={r} value={slug(r)}>
+                {pokazRozmiar(r)}
+              </option>
             ))}
-          </div>
-          <span id="filtr-obrecz" className="text-maly text-cichy max-md:mt-2">
-            Obręcz
-          </span>
-          <nav aria-labelledby="filtr-obrecz" className="flex flex-wrap items-center gap-2">
-            {grupy.map((g) => (
-              <a
-                key={g.obrecz}
-                href={`#${kotwicaObreczy(g.obrecz)}`}
-                className="inline-flex min-h-11 items-center border border-linia-mocna bg-bialy px-3 font-medium tabular-nums hover:border-tekst"
-              >
-                {cale(g.obrecz)}
-              </a>
-            ))}
-            <span className="ml-2 text-maly text-cichy" aria-live="polite">
-              {pozycji(ile)},{" "}
-              <a href="#legenda" className="underline underline-offset-2 hover:text-tekst">
-                jak czytać oznaczenia
-              </a>
-            </span>
-          </nav>
+          </select>
         </div>
+        <span id="filtr-os" className="text-maly text-cichy max-md:mt-2">
+          Oś
+        </span>
+        <div role="group" aria-labelledby="filtr-os" className="flex flex-wrap gap-2">
+          {filtryOsi.map((f) => (
+            <button key={f} type="button" aria-pressed={os === f} onClick={() => ustawOs(f)} className={PRZYCISK}>
+              {f === "dowolna" ? "wszystkie" : OS_NAZWA[f]}
+            </button>
+          ))}
+        </div>
+        <span id="filtr-obrecz" className="text-maly text-cichy max-md:mt-2">
+          Obręcz
+        </span>
+        <div role="group" aria-labelledby="filtr-obrecz" className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={!obr} onClick={() => ustawObr("")} className={PRZYCISK}>
+            wszystkie
+          </button>
+          {grupy.map((g) => (
+            <button
+              key={g.obrecz}
+              type="button"
+              aria-pressed={obr === g.obrecz}
+              onClick={() => {
+                ustawObr(g.obrecz);
+                ustawRozm("");
+              }}
+              className={`${PRZYCISK} tabular-nums`}
+            >
+              {cale(g.obrecz)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-maly text-cichy">
+        <p aria-live="polite">{pozycji(ile)}</p>
+        {filtrowane && (
+          <button type="button" onClick={wyczysc} className="underline underline-offset-2 hover:text-tekst">
+            Pokaż wszystkie
+          </button>
+        )}
+        <a href="#legenda" className="underline underline-offset-2 hover:text-tekst">
+          Jak czytać oznaczenia
+        </a>
       </div>
 
       {widoczne.map((g) => (
@@ -70,18 +141,22 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
           key={g.obrecz}
           id={kotwicaObreczy(g.obrecz)}
           aria-labelledby={`${kotwicaObreczy(g.obrecz)}-t`}
-          className="scroll-mt-32 pt-10"
+          className="scroll-mt-4 pt-8"
         >
-          <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-4 text-naglowek font-semibold">
+          <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-3 text-naglowek font-semibold">
             Obręcz {cale(g.obrecz)}
           </h2>
-          {g.wiersze.length ? (
-            <TabelaRozmiarow wiersze={g.wiersze} podpis={`Opony MÄXX na obręcz ${cale(g.obrecz)}`} zModelem kotwice />
-          ) : (
-            <p className="text-cichy">Brak rozmiarów na tę oś.</p>
-          )}
+          <TabelaRozmiarow wiersze={g.wiersze} podpis={`Opony MÄXX na obręcz ${cale(g.obrecz)}`} zModelem kotwice />
         </section>
       ))}
+      {!ile && (
+        <p className="pt-8">
+          Brak opon MÄXX w&nbsp;tym zestawieniu.{" "}
+          <button type="button" onClick={wyczysc} className="font-semibold text-marka underline underline-offset-2">
+            Pokaż wszystkie
+          </button>
+        </p>
+      )}
     </>
   );
 }

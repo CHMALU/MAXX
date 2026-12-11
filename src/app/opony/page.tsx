@@ -4,7 +4,7 @@ import { KatalogRozmiarow } from "@/components/KatalogRozmiarow";
 import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
 import { cale, porzadekRozmiarow } from "@/lib/format";
-import { ZRODLO_DANYCH } from "@/lib/strona";
+import { ZRODLO_DANYCH, ZRODLO_MASY } from "@/lib/strona";
 
 const wszystkie = wszystkieRozmiary();
 const obrecze = [...new Set(wszystkie.map((r) => obrecz(r.rozmiar)))].sort((a, b) => parseFloat(a) - parseFloat(b));
@@ -30,7 +30,9 @@ export default function Rozmiary() {
           <p className="mt-4 max-w-[60ch] text-wiekszy">
             Wszystkie opony MÄXX w&nbsp;jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80&nbsp;R22.5.
           </p>
-          <p className="mt-2 text-cichy">Źródło danych: {ZRODLO_DANYCH}.</p>
+          <p className="mt-2 max-w-[70ch] text-maly text-cichy">
+            Źródło danych: {ZRODLO_DANYCH}, MT3590 według prospektu 2024; masa: {ZRODLO_MASY}.
+          </p>
         </div>
         <KatalogRozmiarow grupy={grupy} osie={osie} />
         <div className="mt-12 border-t border-linia py-10">

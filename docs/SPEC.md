@@ -12,9 +12,11 @@ i wyraźnie inaczej niż siostrzana well-plus.pl (inny krój, czerwień z logo, 
   albo napisać do importera. Często na telefonie.
 
 ## Zakres
-- `/` marka, przegląd bieżników według osi (prowadząca, napędowa, naczepa), skrót rozmiarów, kontakt.
-- `/opony` wszystkie rozmiary w jednej tabeli (grupy po obręczy, filtr osi).
-- `/opony/<model>` 20 stron modeli z jednego szablonu i danych (`src/dane/modele.ts`).
+- `/` tytuł, wybór rozmiaru, przegląd bieżników według osi (prowadząca, napędowa, naczepa), kontakt.
+  Nawigacja według osi.
+- `/opony` wszystkie rozmiary w jednej tabeli (grupy po obręczy; filtry rozmiar, oś, obręcz w adresie).
+- `/opony/<model>` 20 stron modeli z jednego szablonu i danych (`src/dane/modele.ts`): karta parametrów,
+  zdjęcie bieżnika, tabela rozmiarów.
 - Stare adresy: `/MD5250(.html)` → 301 `/opony/md5250`; `/reference(.html)` → 301 `/` (do decyzji);
   `/index.html` → `/`.
 - 404, sitemap.xml, robots.txt, OG dla każdej strony, JSON-LD (Brand, Product bez cen).

@@ -16,15 +16,16 @@ export function Legenda() {
         <div>
           <dt className="font-semibold">156/150L (154/150M)</dt>
           <dd className="text-cichy">
-            Indeks nośności dla koła pojedynczego i&nbsp;bliźniaczego oraz symbol prędkości: 156 to 4000&nbsp;kg, 150 to
-            3350&nbsp;kg, L to 120&nbsp;km/h. W&nbsp;nawiasie drugi dopuszczalny zestaw (M to 130&nbsp;km/h).
+            Indeks nośności dla koła pojedynczego i&nbsp;bliźniaczego oraz symbol prędkości:
+            156&nbsp;=&nbsp;4000&nbsp;kg, 150&nbsp;=&nbsp;3350&nbsp;kg, L&nbsp;=&nbsp;do 120&nbsp;km/h. W&nbsp;nawiasie
+            drugi dopuszczalny zestaw (M&nbsp;=&nbsp;do 130&nbsp;km/h).
           </dd>
         </div>
         <div>
           <dt className="font-semibold">Opór toczenia, przyczepność na mokrym, hałas</dt>
           <dd className="text-cichy">
             Wartości z&nbsp;etykiety UE: klasy od A (najlepsza) do E, hałas zewnętrzny w&nbsp;decybelach i&nbsp;jego
-            klasa (A–C). Kreska oznacza, że producent nie podaje wartości.
+            klasa (A–C). Kreska oznacza, że prospekt nie podaje wartości.
           </dd>
         </div>
         <div>
@@ -32,6 +33,13 @@ export function Legenda() {
           <dd className="text-cichy">
             M+S: opona do błota i&nbsp;śniegu. 3PMSF (płatek śniegu na tle góry): opona przeszła test przyczepności na
             śniegu.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Masa</dt>
+          <dd className="text-cichy">
+            Masa opony w&nbsp;kilogramach według danych importera z&nbsp;2023&nbsp;r. Prospekt producenta jej nie
+            podaje.
           </dd>
         </div>
       </dl>

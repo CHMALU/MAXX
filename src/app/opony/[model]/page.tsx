@@ -2,14 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MODELE } from "@/dane/modele";
-import { OS_NAZWA, model as znajdz, osieModelu, osieNa } from "@/dane/pomocnicze";
+import {
+  BIEZNIKOWANIE,
+  OS_ID,
+  OS_NAZWA,
+  model as znajdz,
+  osieModelu,
+  osieNa,
+  unikalneRozmiary,
+  zakresGlebokosci,
+} from "@/dane/pomocnicze";
 import { Obraz } from "@/components/Obraz";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
 import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
-import { porzadekRozmiarow, pozycji, rozmiarow, zakresObreczy } from "@/lib/format";
+import { pokazRozmiar, porzadekRozmiarow, pozycji, rozmiarow, zakresObreczy } from "@/lib/format";
 import { sierotki } from "@/lib/typografia";
-import { STRONA, ZRODLO_DANYCH } from "@/lib/strona";
+import { STRONA, ZRODLO_DANYCH, ZRODLO_MASY } from "@/lib/strona";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => MODELE.map((m) => ({ model: m.slug }));
@@ -33,12 +42,9 @@ export default async function StronaModelu({ params }: Props) {
   if (!m) notFound();
   const osie = osieModelu(m);
   const wiersze = [...m.rozmiary].sort((a, b) => porzadekRozmiarow(a.rozmiar, b.rozmiar));
-  const unikalne = new Set(wiersze.map((r) => r.rozmiar)).size;
-  const oznaczenia = [
-    wiersze.every((r) => r.mPlusS) && "M+S",
-    wiersze.every((r) => r.pmsf) && "3PMSF",
-    wiersze.every((r) => r.poglebianie) && "do pogłębiania",
-  ].filter(Boolean);
+  const rozmiary = unikalneRozmiary(wiersze);
+  const glebokosc = zakresGlebokosci(m);
+  const oznaczenia = [wiersze.every((r) => r.mPlusS) && "M+S", wiersze.every((r) => r.pmsf) && "3PMSF"].filter(Boolean);
   const inne = MODELE.filter((x) => x.slug !== m.slug && osieModelu(x).some((o) => osie.includes(o)));
   const jsonLd = {
     "@context": "https://schema.org",
@@ -50,116 +56,136 @@ export default async function StronaModelu({ params }: Props) {
     url: `${STRONA.url}/opony/${m.slug}`,
   };
 
+  // Karta danych: parametry jako tabela nazwa–wartość (jak w prospekcie), tylko pola, które źródło podaje.
+  const parametry: [string, React.ReactNode][] = [
+    [osie.length > 1 ? "Osie" : "Oś", osie.map((o) => OS_NAZWA[o]).join(", ")],
+    [
+      rozmiary.length > 1 ? "Rozmiary" : "Rozmiar",
+      <span key="r" className="tabular-nums">
+        {rozmiary.map((r, i) => (
+          <span key={r} className="whitespace-nowrap">
+            {pokazRozmiar(r)}
+            {i < rozmiary.length - 1 ? ", " : ""}
+          </span>
+        ))}
+      </span>,
+    ],
+    ...(glebokosc ? [["Głębokość bieżnika", glebokosc] as [string, string]] : []),
+    ...(oznaczenia.length ? [["Oznaczenia", oznaczenia.join(", ")] as [string, string]] : []),
+    ...(m.zimowa ? [["Opona zimowa", "tak (ikona w prospekcie)"] as [string, string]] : []),
+    ...(m.nosnosc5t ? [["Nośność", "5000\u00a0kg na oponę (indeks 164)"] as [string, string]] : []),
+    ...(m.poglebianie
+      ? [
+          [
+            "Pogłębianie bieżnika",
+            `nacięcie ${m.poglebianie.glebokosc}\u00a0mm, szerokość ${m.poglebianie.szerokosc}\u00a0mm, promień ${m.poglebianie.promien}\u00a0mm`,
+          ] as [string, string],
+        ]
+      : []),
+    ["Bieżnikowanie", BIEZNIKOWANIE],
+  ];
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        <nav aria-label="Ścieżka" className="pt-6 text-maly text-cichy">
-          <Link href="/" className="hover:underline">
+        <nav aria-label="Ścieżka" className="pt-5 text-maly text-cichy">
+          <Link href="/" className="inline-block py-2 hover:underline">
             MÄXX
           </Link>
           <span aria-hidden="true"> / </span>
-          <Link href="/opony" className="hover:underline">
-            Rozmiary
+          <Link href={`/#${OS_ID[osie[0]]}`} className="inline-block py-2 hover:underline first-letter:uppercase">
+            {OS_NAZWA[osie[0]]}
           </Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{m.nazwa}</span>
         </nav>
 
-        <div className="grid gap-8 pt-6 pb-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pt-10">
-          <div className="max-md:order-2">
-            <div className="aspect-square overflow-hidden bg-tlo-2">
+        {/* Telefon: tytuł, zdjęcie, tabela rozmiarów, parametry. Desktop: tytuł i parametry obok zdjęcia, tabela pod. */}
+        <div className="grid gap-x-16 gap-y-6 pt-3 pb-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:pt-6">
+          <div className="md:col-start-1 md:row-start-1">
+            <h1 className="szeroki text-tytul font-semibold tracking-[-0.02em]">{m.nazwa}</h1>
+            <p className="mt-3 max-w-[48ch] text-wiekszy">
+              Opona na {osieNa(osie)}
+              {m.zastosowanie ? sierotki(` ${m.zastosowanie}`) : ""}.
+            </p>
+          </div>
+
+          <div className="md:col-start-2 md:row-span-2 md:row-start-1">
+            <div className="aspect-[16/9] overflow-hidden bg-tlo-2 md:aspect-square">
               <Obraz
                 nazwa={m.obraz}
                 alt={`Bieżnik opony MÄXX ${m.nazwa}`}
-                sizes="(min-width: 76rem) 30rem, (min-width: 48rem) 40vw, 90vw"
+                sizes="(min-width: 76rem) 28rem, (min-width: 48rem) 38vw, 90vw"
                 priorytet
                 className="h-full w-full object-cover"
               />
             </div>
           </div>
 
-          <div className="max-md:order-1">
-            <h1 className="szeroki text-tytul font-semibold tracking-[-0.02em]">{m.nazwa}</h1>
-            <p className="mt-3 text-wiekszy">
-              Opona na {osieNa(osie)}
-              {m.zastosowanie ? sierotki(` ${m.zastosowanie}`) : ""}.
-            </p>
-            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-linia py-4 sm:grid-cols-4">
-              <div>
-                <dt className="text-maly text-cichy">Rozmiary</dt>
-                <dd className="font-semibold">{unikalne}</dd>
-              </div>
-              <div>
-                <dt className="text-maly text-cichy">Obręcze</dt>
-                <dd className="font-semibold">{zakresObreczy(wiersze)}</dd>
-              </div>
-              <div>
-                <dt className="text-maly text-cichy">{osie.length > 1 ? "Osie" : "Oś"}</dt>
-                <dd className="font-semibold">{osie.map((o) => OS_NAZWA[o].replace(/^oś /, "")).join(", ")}</dd>
-              </div>
-              {oznaczenia.length > 0 && (
-                <div>
-                  <dt className="text-maly text-cichy">Oznaczenia</dt>
-                  <dd className="font-semibold">{oznaczenia.join(", ")}</dd>
+          <section aria-labelledby="parametry" className="max-md:order-last md:col-start-1 md:row-start-2">
+            <h2 id="parametry" className="text-wiekszy font-semibold md:sr-only">
+              Parametry
+            </h2>
+            <dl className="mt-2 border-t border-tekst md:mt-0">
+              {parametry.map(([n, w]) => (
+                <div
+                  key={n}
+                  className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 border-b border-linia py-2.5"
+                >
+                  <dt className="text-cichy">{n}</dt>
+                  <dd className="font-semibold">{w}</dd>
                 </div>
-              )}
+              ))}
             </dl>
-            {m.cechy.length > 0 && (
-              <>
-                <h2 className="sr-only">Cechy</h2>
-                <ul className="mt-6 max-w-[62ch] space-y-3">
-                  {m.cechy.map((c) => (
-                    <li
-                      key={c.tekst}
-                      className="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-2.5 before:bg-linia-mocna"
-                    >
-                      {c.naglowek && <strong className="font-semibold">{sierotki(c.naglowek)}. </strong>}
-                      {sierotki(c.tekst)}
-                    </li>
-                  ))}
-                </ul>
-              </>
+            <p className="mt-3 text-maly text-cichy">
+              Źródło: {m.zrodlo ?? ZRODLO_DANYCH}
+              {wiersze.some((r) => r.masa != null) ? `; masa: ${ZRODLO_MASY}` : ""}.
+            </p>
+          </section>
+
+          <section aria-labelledby="rozmiary" className="md:col-span-2 md:row-start-3 md:pt-6">
+            <h2 id="rozmiary" className="text-naglowek font-semibold">
+              Rozmiary <span className="szeroki">{m.nazwa}</span>
+            </h2>
+            {wiersze.length > rozmiary.length && (
+              <p className="mt-1 text-cichy">
+                {rozmiarow(rozmiary.length)}, {pozycji(wiersze.length)}: ten sam rozmiar bywa w&nbsp;kilku wersjach
+                indeksu.
+              </p>
             )}
-            <p className="mt-6 text-maly text-cichy">Dane techniczne: {ZRODLO_DANYCH}.</p>
-          </div>
-        </div>
-
-        <section aria-labelledby="rozmiary" className="pb-12">
-          <h2 id="rozmiary" className="text-naglowek font-semibold">
-            Rozmiary <span className="szeroki">{m.nazwa}</span>
-          </h2>
-          <p className="mt-1 mb-5 text-cichy">
-            {rozmiarow(unikalne)}
-            {wiersze.length > unikalne &&
-              `, ${pozycji(wiersze.length)}: ten sam rozmiar bywa w\u00a0kilku wersjach indeksu`}
-            .
-          </p>
-          <TabelaRozmiarow wiersze={wiersze} podpis={`Rozmiary opony MÄXX ${m.nazwa}`} />
-        </section>
-
-        <div className="border-t border-linia py-10">
-          <Legenda />
+            <div className="mt-4">
+              <TabelaRozmiarow wiersze={wiersze} podpis={`Rozmiary opony MÄXX ${m.nazwa}`} />
+            </div>
+          </section>
         </div>
       </div>
 
       <Kontakt tytul={`Zapytaj o\u00a0${m.nazwa}`} />
 
+      <div className="mx-auto max-w-strona px-5 py-10 md:px-8">
+        <Legenda />
+      </div>
+
       {inne.length > 0 && (
-        <nav aria-labelledby="inne" className="mx-auto max-w-strona px-5 py-12 md:px-8">
-          <h2 id="inne" className="text-naglowek font-semibold">
-            Inne bieżniki na {osieNa(osie)}
-          </h2>
-          <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:grid-cols-6">
-            {inne.map((x) => (
-              <li key={x.slug}>
-                <Link href={`/opony/${x.slug}`} className="group block">
-                  <span className="szeroki block font-semibold text-marka group-hover:underline">{x.nazwa}</span>
-                  <span className="block text-maly text-cichy">{rozmiarow(x.rozmiary)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav aria-labelledby="inne" className="border-t border-linia">
+          <div className="mx-auto max-w-strona px-5 py-10 md:px-8">
+            <h2 id="inne" className="text-naglowek font-semibold">
+              Inne bieżniki na {osieNa(osie)}
+            </h2>
+            <ul className="mt-5 grid grid-cols-3 gap-x-6 gap-y-3 sm:grid-cols-4 lg:grid-cols-7">
+              {inne.map((x) => (
+                <li key={x.slug}>
+                  <Link
+                    href={`/opony/${x.slug}`}
+                    className="szeroki inline-block py-1 font-semibold text-marka hover:underline"
+                  >
+                    {x.nazwa}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
       )}
     </>

@@ -22,3 +22,6 @@ export const IMPORTER = {
 
 /** Skąd są dane techniczne (pokazywane pod tabelami). */
 export const ZRODLO_DANYCH = "prospekt producenta MÄXX 2025 (stan 09.2025)";
+
+/** Masa opon: prospekty jej nie podają, wartości są ze starej strony importera (2023). */
+export const ZRODLO_MASY = "dane importera z\u00a02023 r. (prospekt jej nie podaje)";

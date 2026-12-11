@@ -5,7 +5,7 @@ import { sierotki } from "@/lib/typografia";
 /** Stopka. Pełny kontakt jest w sekcji Kontakt nad nią (na każdej stronie), tu tylko skrót i linki. */
 export function Stopka() {
   return (
-    <footer className="bg-noc text-noc-tekst">
+    <footer className="bg-noc text-noc-tekst [&_:focus-visible]:outline-bialy">
       <div className="mx-auto flex max-w-strona flex-col gap-8 px-5 py-10 md:flex-row md:items-start md:justify-between md:px-8">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
