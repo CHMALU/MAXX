@@ -19,3 +19,11 @@ Uwagi:
 - Stara strona: certyfikat wygasły, pomiar z `CHROME_FLAGI=--ignore-certificate-errors`. Strona główna waży 18 MB
   (filmik MAXX.mp4 i obrazy PNG), LCP na telefonie 49,5 s.
 - Nowa: lokalnie (Apache w Dockerze, bez sieci); na serwerze dojdzie czas odpowiedzi hostingu.
+| nowa (po przebudowie) | http://localhost:8092/ | telefon | 100 | 100 | 100 | 100 | 0.8 s | 0 | Total size was 948 KiB |
+| nowa (po przebudowie) | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 997 KiB |
+| nowa (po przebudowie) | http://localhost:8092/opony?rozmiar=315-80r22-5 | telefon | 100 | 100 | 100 | 100 | 0.8 s | 0.055 | Total size was 706 KiB |
+| nowa (po przebudowie) | http://localhost:8092/opony?rozmiar=315-80r22-5 | desktop | 91 | 100 | 100 | 100 | 0.2 s | 0.191 | Total size was 726 KiB |
+| nowa (po przebudowie) | http://localhost:8092/opony/md5250 | telefon | 100 | 100 | 100 | 100 | 1.5 s | 0 | Total size was 728 KiB |
+| nowa (po przebudowie) | http://localhost:8092/opony/md5250 | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 709 KiB |
+- `/opony?rozmiar=…` po przebudowie: pierwszy pomiar desktop 91 (CLS 0,19, tabela zwijała się po hydratacji).
+  Poprawka: wstępny filtr w HTML (`FILTR_WSTEPNY` w `src/app/opony/page.tsx`); po niej CLS 0 i 0,002, wynik 100.

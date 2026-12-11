@@ -15,6 +15,8 @@ const KOM = "md:py-2.5 md:pr-4 md:align-top";
 const ETYK =
   "max-md:before:block max-md:before:text-maly max-md:before:text-cichy max-md:before:content-[attr(data-l)]";
 const NBSP = " ";
+// Ten sam zapis co rozmiarSlug w src/dane/pomocnicze.ts; atrybuty data-* czyta wstępny filtr na /opony.
+const slug = (r: string) => r.toLowerCase().replace(/[/.]/g, "-");
 
 const halasZKlasa = (r: Rozmiar) =>
   r.halas == null ? "–" : `${r.halas}${NBSP}dB${r.klasaHalasu ? `${NBSP}(${r.klasaHalasu})` : ""}`;
@@ -99,6 +101,9 @@ export function TabelaRozmiarow({
               key={i}
               id={id}
               role="row"
+              data-wiersz=""
+              data-rozmiar={slug(r.rozmiar)}
+              data-osie={r.osie.join(" ")}
               className="scroll-mt-4 border-b border-linia last:border-b-0 hover:bg-bialy target:bg-bialy target:outline target:outline-1 target:outline-tekst max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1 max-md:py-3.5 max-md:last:border-b"
             >
               <th

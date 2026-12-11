@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import type { Os } from "@/dane/typy";
 import type { WierszZModelem } from "@/dane/pomocnicze";
 import { OS_NAZWA } from "@/dane/osie";
@@ -25,6 +25,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
   const [os, ustawOs] = useState<FiltrOsi>("dowolna");
   const [obr, ustawObr] = useState<string>("");
   const [rozm, ustawRozm] = useState<string>("");
+  const [zAdresu, ustawZAdresu] = useState(false);
 
   const wszystkie = [...new Set(grupy.flatMap((g) => g.wiersze.map((w) => w.rozmiar)))].sort(porzadekRozmiarow);
   const filtryOsi: FiltrOsi[] = ["dowolna", ...osie.filter((o) => o !== "wszystkie")];
@@ -39,9 +40,15 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
     if (wszystkie.some((x) => slug(x) === r)) ustawRozm(r);
     if (o && osie.includes(o)) ustawOs(o);
     if (grupy.some((g) => g.obrecz === ob)) ustawObr(ob);
+    ustawZAdresu(true);
     /* eslint-enable react-hooks/set-state-in-effect */
     // eslint-disable-next-line react-hooks/exhaustive-deps -- tylko przy wejściu na stronę
   }, []);
+
+  // Wstępny filtr z HTML (FILTR_WSTEPNY w opony/page.tsx) ukrywał wiersze przed hydratacją; teraz robi to React.
+  useLayoutEffect(() => {
+    if (zAdresu) document.getElementById("filtr-wstepny")?.remove();
+  }, [zAdresu]);
 
   // Zapis stanu w adresie bez przeładowania i bez nowego wpisu w historii.
   useEffect(() => {
@@ -140,6 +147,10 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
         <section
           key={g.obrecz}
           id={kotwicaObreczy(g.obrecz)}
+          data-grupa=""
+          data-obrecz={g.obrecz}
+          data-rozmiary={[...new Set(g.wiersze.map((w) => slug(w.rozmiar)))].join(" ")}
+          data-osie={[...new Set(g.wiersze.flatMap((w) => w.osie))].join(" ")}
           aria-labelledby={`${kotwicaObreczy(g.obrecz)}-t`}
           className="scroll-mt-4 pt-8"
         >

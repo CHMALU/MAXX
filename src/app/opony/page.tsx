@@ -16,6 +16,16 @@ export const metadata: Metadata = {
   openGraph: { url: "/opony", title: "Rozmiary opon ciężarowych MÄXX" },
 };
 
+// Filtr z adresu (?rozmiar=…&os=…&obrecz=…) stosowany przed pierwszym malowaniem, żeby tabela nie skakała po
+// hydratacji (CLS). Ukrywa wiersze i grupy przez atrybuty data-* z TabelaRozmiarow i KatalogRozmiarow; po
+// hydratacji KatalogRozmiarow usuwa ten styl i filtruje sam.
+const FILTR_WSTEPNY = `(function(){var p=new URLSearchParams(location.search),c=[],r=p.get("rozmiar"),o=p.get("os"),b=p.get("obrecz");
+function e(s){return String(s).replace(/[^a-z0-9ąćęłńóśźż.-]/gi,"")}
+if(r){c.push('[data-wiersz]:not([data-rozmiar="'+e(r)+'"])','[data-grupa]:not([data-rozmiary~="'+e(r)+'"])')}
+if(o){c.push('[data-wiersz]:not([data-osie~="'+e(o)+'"]):not([data-osie~="wszystkie"])','[data-grupa]:not([data-osie~="'+e(o)+'"]):not([data-osie~="wszystkie"])')}
+if(b){c.push('[data-grupa]:not([data-obrecz="'+e(b)+'"])')}
+if(c.length){var s=document.createElement("style");s.id="filtr-wstepny";s.textContent=c.join(",")+"{display:none!important}";document.head.appendChild(s)}})();`;
+
 export default function Rozmiary() {
   const grupy = obrecze.map((o) => ({
     obrecz: o,
@@ -34,6 +44,7 @@ export default function Rozmiary() {
             Źródło danych: {ZRODLO_DANYCH}, MT3590 według prospektu 2024; masa: {ZRODLO_MASY}.
           </p>
         </div>
+        <script dangerouslySetInnerHTML={{ __html: FILTR_WSTEPNY }} />
         <KatalogRozmiarow grupy={grupy} osie={osie} />
         <div className="mt-12 border-t border-linia py-10">
           <Legenda />
