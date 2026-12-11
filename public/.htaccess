@@ -1,0 +1,79 @@
+# maxxopony.pl — Apache (DirectAdmin). Strona statyczna z `next build` (out/).
+# Sprawdzone lokalnie na httpd 2.4 w Dockerze (scripts/apache-test.sh).
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# www -> bez www (https wymusza już serwer)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Stare adresy z 2023: podstrony modeli (/MD5250, /MD5250.html) -> /opony/md5250
+RewriteRule ^MF4250(\.html)?$ /opony/mf4250 [R=301,L,NC]
+RewriteRule ^MF4550(\.html)?$ /opony/mf4550 [R=301,L,NC]
+RewriteRule ^MFT3030(\.html)?$ /opony/mft3030 [R=301,L,NC]
+RewriteRule ^MFT3050(\.html)?$ /opony/mft3050 [R=301,L,NC]
+RewriteRule ^MFT3520(\.html)?$ /opony/mft3520 [R=301,L,NC]
+RewriteRule ^MT3130(\.html)?$ /opony/mt3130 [R=301,L,NC]
+RewriteRule ^MT3420(\.html)?$ /opony/mt3420 [R=301,L,NC]
+RewriteRule ^MD5250(\.html)?$ /opony/md5250 [R=301,L,NC]
+RewriteRule ^MD5510(\.html)?$ /opony/md5510 [R=301,L,NC]
+RewriteRule ^MD5550(\.html)?$ /opony/md5550 [R=301,L,NC]
+RewriteRule ^MD5560(\.html)?$ /opony/md5560 [R=301,L,NC]
+RewriteRule ^MD5570(\.html)?$ /opony/md5570 [R=301,L,NC]
+RewriteRule ^MD6200(\.html)?$ /opony/md6200 [R=301,L,NC]
+RewriteRule ^MD6500(\.html)?$ /opony/md6500 [R=301,L,NC]
+RewriteRule ^MT3020(\.html)?$ /opony/mt3020 [R=301,L,NC]
+RewriteRule ^MT3021(\.html)?$ /opony/mt3021 [R=301,L,NC]
+RewriteRule ^MT3022(\.html)?$ /opony/mt3022 [R=301,L,NC]
+RewriteRule ^MT3120(\.html)?$ /opony/mt3120 [R=301,L,NC]
+RewriteRule ^MT3220(\.html)?$ /opony/mt3220 [R=301,L,NC]
+RewriteRule ^MT3590(\.html)?$ /opony/mt3590 [R=301,L,NC]
+# Strona referencji (skany listów) nie jest przenoszona: decyzja Dawida, na razie strona główna.
+RewriteRule ^reference(\.html)?$ / [R=301,L,NC]
+RewriteRule ^index(\.html)?$ / [R=301,L]
+
+# /strona.html -> /strona (tak samo działała stara strona)
+RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# /strona/ -> /strona, gdy istnieje strona.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /strona -> strona.html (wewnętrznie)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+<If "%{REQUEST_URI} =~ m#^/_next/static/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+<ElseIf "%{REQUEST_URI} =~ m#^/(obrazy|fonty|og)/#">
+Header set Cache-Control "public, max-age=604800"
+</ElseIf>
+<ElseIf "%{REQUEST_URI} =~ m#\.(ico|png|svg|webmanifest|xml|txt)$#">
+Header set Cache-Control "public, max-age=86400"
+</ElseIf>
+<Else>
+Header set Cache-Control "no-cache"
+</Else>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/xml application/manifest+json
+</IfModule>
+
+AddType image/avif .avif
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest

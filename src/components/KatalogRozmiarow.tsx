@@ -1,0 +1,87 @@
+"use client";
+
+import { useState } from "react";
+import type { Os } from "@/dane/typy";
+import type { WierszZModelem } from "@/dane/pomocnicze";
+import { OS_NAZWA } from "@/dane/osie";
+import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
+import { cale, kotwicaObreczy, pozycji } from "@/lib/format";
+
+type Grupa = { obrecz: string; wiersze: WierszZModelem[] };
+type Filtr = Os | "dowolna";
+
+/**
+ * Tabele rozmiarów pogrupowane obręczą, z filtrem osi. HTML z builda pokazuje wszystko (działa bez JS);
+ * filtr tylko ukrywa wiersze. Rozmiar „na wszystkie osie” pasuje do każdego filtra.
+ */
+export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }) {
+  const [os, ustawOs] = useState<Filtr>("dowolna");
+  const pasuje = (w: WierszZModelem) => os === "dowolna" || w.osie.includes(os) || w.osie.includes("wszystkie");
+  const widoczne = grupy.map((g) => ({ ...g, wiersze: g.wiersze.filter(pasuje) }));
+  const ile = widoczne.reduce((n, g) => n + g.wiersze.length, 0);
+  const filtry: Filtr[] = ["dowolna", ...osie.filter((o) => o !== "wszystkie")];
+
+  return (
+    <>
+      {/* Pasek filtrów w kolumnie treści (bez wystawania poza nią); przyklejony od md. */}
+      <div className="border-b border-linia bg-papier py-3 md:sticky md:top-0 md:z-10">
+        <div className="grid items-center gap-x-3 gap-y-1.5 md:grid-cols-[4.5rem_1fr] md:gap-y-2">
+          <span id="filtr-os" className="text-maly text-cichy">
+            Oś
+          </span>
+          <div role="group" aria-labelledby="filtr-os" className="flex flex-wrap gap-2">
+            {filtry.map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={os === f}
+                onClick={() => ustawOs(f)}
+                className="min-h-11 border border-linia-mocna bg-bialy px-3 font-medium hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy"
+              >
+                {f === "dowolna" ? "wszystkie" : OS_NAZWA[f]}
+              </button>
+            ))}
+          </div>
+          <span id="filtr-obrecz" className="text-maly text-cichy max-md:mt-2">
+            Obręcz
+          </span>
+          <nav aria-labelledby="filtr-obrecz" className="flex flex-wrap items-center gap-2">
+            {grupy.map((g) => (
+              <a
+                key={g.obrecz}
+                href={`#${kotwicaObreczy(g.obrecz)}`}
+                className="inline-flex min-h-11 items-center border border-linia-mocna bg-bialy px-3 font-medium tabular-nums hover:border-tekst"
+              >
+                {cale(g.obrecz)}
+              </a>
+            ))}
+            <span className="ml-2 text-maly text-cichy" aria-live="polite">
+              {pozycji(ile)},{" "}
+              <a href="#legenda" className="underline underline-offset-2 hover:text-tekst">
+                jak czytać oznaczenia
+              </a>
+            </span>
+          </nav>
+        </div>
+      </div>
+
+      {widoczne.map((g) => (
+        <section
+          key={g.obrecz}
+          id={kotwicaObreczy(g.obrecz)}
+          aria-labelledby={`${kotwicaObreczy(g.obrecz)}-t`}
+          className="scroll-mt-32 pt-10"
+        >
+          <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-4 text-naglowek font-semibold">
+            Obręcz {cale(g.obrecz)}
+          </h2>
+          {g.wiersze.length ? (
+            <TabelaRozmiarow wiersze={g.wiersze} podpis={`Opony MÄXX na obręcz ${cale(g.obrecz)}`} zModelem kotwice />
+          ) : (
+            <p className="text-cichy">Brak rozmiarów na tę oś.</p>
+          )}
+        </section>
+      ))}
+    </>
+  );
+}

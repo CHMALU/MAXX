@@ -1,0 +1,40 @@
+/** Jak czytać oznaczenia w tabelach. Definicje ogólne (norma i etykieta UE), bez twierdzeń o produkcie. */
+export function Legenda() {
+  return (
+    <section aria-labelledby="legenda" className="scroll-mt-36 text-maly">
+      <h2 id="legenda" className="text-wiekszy font-semibold">
+        Jak czytać oznaczenia
+      </h2>
+      <dl className="mt-3 gap-x-10 md:columns-2 [&>div]:mb-3 [&>div]:break-inside-avoid">
+        <div>
+          <dt className="font-semibold">315/80 R22.5</dt>
+          <dd className="text-cichy">
+            Szerokość opony 315&nbsp;mm, wysokość profilu 80&nbsp;% szerokości, budowa radialna (R), obręcz
+            22,5&nbsp;cala.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">156/150L (154/150M)</dt>
+          <dd className="text-cichy">
+            Indeks nośności dla koła pojedynczego i&nbsp;bliźniaczego oraz symbol prędkości: 156 to 4000&nbsp;kg, 150 to
+            3350&nbsp;kg, L to 120&nbsp;km/h. W&nbsp;nawiasie drugi dopuszczalny zestaw (M to 130&nbsp;km/h).
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Opór toczenia, przyczepność na mokrym, hałas</dt>
+          <dd className="text-cichy">
+            Wartości z&nbsp;etykiety UE: klasy od A (najlepsza) do E, hałas zewnętrzny w&nbsp;decybelach i&nbsp;jego
+            klasa (A–C). Kreska oznacza, że producent nie podaje wartości.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">M+S i&nbsp;3PMSF</dt>
+          <dd className="text-cichy">
+            M+S: opona do błota i&nbsp;śniegu. 3PMSF (płatek śniegu na tle góry): opona przeszła test przyczepności na
+            śniegu.
+          </dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
