@@ -1,0 +1,21 @@
+# Lighthouse 2026-12-11
+
+| Wersja | Adres | Tryb | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | Waga |
+|---|---|---|---|---|---|---|---|---|---|
+| stara (produkcja) | https://maxxopony.pl/ | telefon | 71 | 92 | 73 | 91 | 49.5 s | 0 | Total size was 18,094 KiB |
+| stara (produkcja) | https://maxxopony.pl/ | desktop | 73 | 87 | 73 | 91 | 8.4 s | 0.001 | Total size was 18,046 KiB |
+| stara (produkcja) | https://maxxopony.pl/MD5250 | telefon | 74 | 92 | 92 | 91 | 7.3 s | 0 | Total size was 1,413 KiB |
+| stara (produkcja) | https://maxxopony.pl/MD5250 | desktop | 95 | 92 | 92 | 91 | 1.5 s | 0.026 | Total size was 1,413 KiB |
+| nowa (lokalnie) | http://localhost:8092/ | telefon | 100 | 100 | 100 | 100 | 0.8 s | 0 | Total size was 949 KiB |
+| nowa (lokalnie) | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 948 KiB |
+| nowa (lokalnie) | http://localhost:8092/opony | telefon | 86 | 100 | 100 | 100 | 3.2 s | 0 | Total size was 698 KiB |
+| nowa (lokalnie) | http://localhost:8092/opony | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 716 KiB |
+| nowa (lokalnie) | http://localhost:8092/opony/md5250 | telefon | 100 | 100 | 100 | 100 | 1.5 s | 0 | Total size was 726 KiB |
+| nowa (lokalnie) | http://localhost:8092/opony/md5250 | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 707 KiB |
+
+Uwagi:
+- `/opony` telefon: pierwszy pomiar 86 (FCP/LCP 3,2 s) przy obciążonym CPU (inne sesje na laptopie); dwa powtórzenia
+  samej wydajności: 100, LCP 0,8 s. W tabeli powtórzenie.
+- Stara strona: certyfikat wygasły, pomiar z `CHROME_FLAGI=--ignore-certificate-errors`. Strona główna waży 18 MB
+  (filmik MAXX.mp4 i obrazy PNG), LCP na telefonie 49,5 s.
+- Nowa: lokalnie (Apache w Dockerze, bez sieci); na serwerze dojdzie czas odpowiedzi hostingu.

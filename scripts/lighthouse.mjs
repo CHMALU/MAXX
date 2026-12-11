@@ -25,7 +25,8 @@ for (const adres of adresy) {
         "--output=json",
         `--output-path=${plik}`,
         `--chrome-path=${chrome}`,
-        "--chrome-flags=--headless=new --no-sandbox",
+        // CHROME_FLAGI np. "--ignore-certificate-errors" dla produkcji z wygasłym certyfikatem
+        `--chrome-flags=--headless=new --no-sandbox ${process.env.CHROME_FLAGI ?? ""}`.trim(),
         ...(tryb === "desktop" ? ["--preset=desktop"] : []),
       ],
       { stdio: "inherit" },
