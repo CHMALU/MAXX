@@ -75,15 +75,11 @@ Inne:
 
 ## 3. Odrzucone zdania opisów ze starej strony
 
-Przejęte (po skrótach) tylko 2 zdania:
-- MT3420: „Elastyczne możliwości zastosowania, także w warunkach zimowych, dzięki dostosowanemu profilowi.” →
-  „Do stosowania na osi prowadzącej i na naczepie, także zimą (oznaczenia M+S i 3PMSF).” Pokrycie: VA i TR,
-  3PMSF (P25 s. 6, 8). Usunięte „dzięki dostosowanemu profilowi”, bo tego prospekt nie mówi.
-- MD5550: „Najlepsze dopasowanie do zimowych warunków pogodowych / …doskonale sprawdzają się na zimowych drogach.” →
-  „Opona zimowa z oznaczeniem M+S i symbolem 3PMSF.” Pokrycie: ikona Winterreifen (s. 8). Usunięte superlatywy.
-
-Pozostałe cechy w `modele.ts` to tłumaczenia z prospektu: pogłębianie (s. 4), bieżnikowanie (s. 5), M+S i 3PMSF,
-nośność 5 t, opona zimowa, osie (s. 6–8).
+Zmiana 2026-12-11 (po przeglądzie wyglądu): opisy cech zastąpiono polami modelu (`zimowa`, `nosnosc5t`,
+`poglebianie`), które strona modelu pokazuje jako parametry nazwa–wartość; bieżnikowanie jest wspólne dla marki
+(`BIEZNIKOWANIE` w `src/dane/pomocnicze.ts`). Ze starej strony nie zostało żadne zdanie:
+- MT3420 („…także w warunkach zimowych…”): osie i M+S/3PMSF wynikają z pól rozmiarów, zdanie niczego nie dodawało.
+- MD5550 („Najlepsze dopasowanie do zimowych warunków…”): zostało tylko `zimowa: true` (ikona Winterreifen, s. 8).
 
 **Zdania wspólne (powtarzane w wielu modelach):**
 
