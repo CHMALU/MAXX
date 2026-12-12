@@ -96,3 +96,8 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
   **h1 w Lato 400, do 56 px zamiast 72 px w 700**: na zdjęciu hali gruby napis był toporny, a cienki, spokojny
   nagłówek nad mocnym obrazem to wzorzec dobrych stron (wniosek 8) i echo cienkiego „MÄXX” ze starej strony;
   grubość niosą nazwy modeli i liczby (900).
+- 2026-12-12 (wersje językowe, sesja bez nadzoru): przełącznik PL / EN / DE w nagłówku jako kody tekstem (bez flag),
+  aktywny język pogrubiony i podkreślony niebieskim jasnym jak aktywna strona; na telefonie w pierwszym rzędzie obok
+  logo i telefonu (poniżej 384 px mniejsze logo i telefon). Długie słowa niemieckie w nagłówkach tabeli z miękkim
+  dzieleniem (Roll-widerstand), na telefonie skróty (Rollwid., Nasshaft.); krótsza podpowiedź w polu rozmiaru en/de.
+  Obrazy OG w barwach v2: noc, niebieskie światło, logo 2023, Lato.

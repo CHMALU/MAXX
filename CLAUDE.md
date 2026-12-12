@@ -16,6 +16,15 @@ Siostrzana strona z tym samym układem technicznym: `~/Websites/wellplus`.
   w `.claude/settings.json`.
 - Commity bez atrybucji AI.
 
+## Wersje językowe (pl, en, de)
+- pl bez prefiksu w `src/app/(pl)` (adresy jak dotąd, 301 ze starej strony w `public/.htaccess` muszą działać), en i de
+  w `src/app/[lang]` (`/en/tyres/mt3420`, `/de/reifen/mt3420`); pliki tras są cienkie, strony to widoki w `src/widoki/`.
+- Każdy nowy tekst w trzech językach: interfejs w `src/i18n/slownik.ts`, opisy modeli w `src/dane/modele-tlumaczenia.ts`
+  (brak tłumaczenia = błąd builda). Terminy niemieckie z prospektu producenta. Teksty en/de czeka przegląd native
+  speakera (`docs/v2-decyzje.md`).
+- SEO: `src/lib/seo.ts` (canonical, hreflang z x-default, pełny Open Graph, JSON-LD); `scripts/po-buildzie.mjs`
+  sprawdza to po każdym buildzie. Obrazy OG: `node scripts/og.mjs`.
+
 ## Wygląd
 Known model defaults (reviewed 2026-12-10) — do not use unless this project's design docs ask for them:
 cream/off-white backgrounds near #F4F1EA, serif display with one italic accent word, terracotta near #D97757;
