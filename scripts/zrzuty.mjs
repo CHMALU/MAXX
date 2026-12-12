@@ -44,7 +44,7 @@ for (const s of sciezki) {
       deviceScaleFactor: dpr,
       isMobile: w === "telefon",
       hasTouch: w === "telefon",
-      locale: "pl-PL",
+      locale: /^\/en(\/|$|\?)/.test(s) ? "en-GB" : /^\/de(\/|$|\?)/.test(s) ? "de-DE" : "pl-PL",
     });
     const strona = await ctx.newPage();
     const konsola = [];

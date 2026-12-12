@@ -43,11 +43,30 @@ for STARY in $(grep -o '^RewriteRule \^M[A-Z0-9]*' out/.htaccess | cut -c14-); d
   sprawdz "/$STARY" 301 "/opony/${STARY,,}"
   sprawdz "/opony/${STARY,,}" 200
 done
+# Wersje językowe: /en i /de (out/en.html + katalog out/en/), segment listy przetłumaczony, slug modelu jak w pl.
+for J in en:tyres de:reifen; do
+  L=${J%%:*}; SEG=${J#*:}
+  sprawdz "/$L" 200
+  sprawdz "/$L/" 301 "/$L"
+  sprawdz "/$L.html" 301 "/$L"
+  sprawdz "/$L/$SEG" 200
+  sprawdz "/$L/$SEG/" 301 "/$L/$SEG"
+  sprawdz "/$L/$SEG.html" 301 "/$L/$SEG"
+  sprawdz "/$L/$SEG/mt3420" 200
+  sprawdz "/$L/$SEG/mt3420.html" 301 "/$L/$SEG/mt3420"
+  sprawdz "/$L/$SEG/mt3420/" 301 "/$L/$SEG/mt3420"
+  sprawdz "/$L/$SEG?$([[ $L == en ]] && echo size || echo groesse)=315-80r22-5" 200
+  sprawdz "/$L/opony" 404
+  sprawdz "/$L/$SEG/mx0000" 404
+done
+sprawdz /en/reifen 404
+sprawdz /fr 404
 sprawdz /sitemap.xml 200
 sprawdz /robots.txt 200
 sprawdz /nie-ma-takiej 404
 sprawdz /opony/mx0000 404
 sprawdz /.htaccess 403
+curl -s "http://localhost:$PORT/en/nie-ma" | grep -q 'Nie ma takiej strony' && echo "ok   404: strona out/404.html" || { echo "BŁĄD 404 bez treści"; BLEDY=$((BLEDY + 1)); }
 # Nagłówki: cache dla zasobów _next i brak cache dla HTML
 curl -sI "http://localhost:$PORT/opony" | grep -i '^cache-control: no-cache' >/dev/null && echo "ok   HTML: Cache-Control no-cache" || { echo "BŁĄD HTML bez no-cache"; BLEDY=$((BLEDY + 1)); }
 CSS=$(grep -o '/_next/static/[^"]*\.css' out/index.html | head -1)

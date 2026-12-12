@@ -1,5 +1,7 @@
 // Kontrola out/ po `next build`: .htaccess na miejscu, każdy wewnętrzny link i zasób istnieje,
-// każda strona ma <title>, opis, canonical i jeden <h1>. Kod wyjścia 1 przy błędzie.
+// każda strona ma <title>, opis, canonical i jeden <h1>. SEO wersji językowych: <html lang> zgodny z adresem,
+// canonical na siebie, hreflang pl/en/de + x-default z pełnymi adresami i zwrotnie, og:locale i og:image (plik
+// istnieje), JSON-LD poprawny (lista typów). Kod wyjścia 1 przy błędzie.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -22,6 +24,22 @@ const istnieje = (u) => {
   const p = path.join(OUT, czysty);
   return (fs.existsSync(p) && fs.statSync(p).isFile()) || fs.existsSync(p + ".html");
 };
+
+const BAZA = "https://maxxopony.pl";
+const LOCALE = { pl: "pl_PL", en: "en_GB", de: "de_DE" };
+const plikAdresu = (u) => {
+  const p = u.slice(BAZA.length) || "/";
+  return path.join(OUT, p === "/" ? "index.html" : `${p}.html`);
+};
+const atr = (tag, nazwa) => (tag.match(new RegExp(`\\s${nazwa}="([^"]*)"`, "i")) || [])[1];
+const alternatywy = (t) =>
+  Object.fromEntries(
+    [...t.matchAll(/<link rel="alternate"[^>]*>/g)]
+      .map((m) => [atr(m[0], "hreflang"), atr(m[0], "href")])
+      .filter(([l]) => l),
+  );
+const typy = {};
+let seo = 0;
 
 let linki = 0;
 for (const plik of html) {
@@ -50,8 +68,44 @@ for (const plik of html) {
   if (!/<link rel="canonical"/.test(t)) bledy.push(`${strona}: brak canonical`);
   const h1 = (t.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) bledy.push(`${strona}: ${h1} × <h1>`);
+
+  // SEO wersji językowych
+  const j = strona.match(/^\/(en|de)(\/|$)/)?.[1] ?? "pl";
+  const ja = BAZA + (strona === "/" ? "" : strona);
+  const lang = t.match(/<html lang="([^"]+)"/)?.[1];
+  if (lang !== j) bledy.push(`${strona}: <html lang="${lang}">, oczekiwano ${j}`);
+  const can = t.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (can !== ja) bledy.push(`${strona}: canonical ${can}, oczekiwano ${ja}`);
+  const alt = alternatywy(t);
+  for (const k of ["pl", "en", "de", "x-default"])
+    if (!alt[k]?.startsWith(`${BAZA}`)) bledy.push(`${strona}: brak hreflang ${k} z pełnym adresem`);
+  if (alt[j] !== ja) bledy.push(`${strona}: hreflang ${j} nie wskazuje na siebie (${alt[j]})`);
+  if (alt["x-default"] !== alt.en) bledy.push(`${strona}: x-default ≠ en`);
+  for (const k of ["pl", "en", "de"]) {
+    if (!alt[k]) continue;
+    const cel = plikAdresu(alt[k]);
+    if (!fs.existsSync(cel)) bledy.push(`${strona}: hreflang ${k} → brak strony ${alt[k]}`);
+    else if (alternatywy(fs.readFileSync(cel, "utf8"))[j] !== ja) bledy.push(`${strona}: brak zwrotnego hreflang z ${alt[k]}`);
+  }
+  const og = (w) => t.match(new RegExp(`<meta property="og:${w}" content="([^"]*)"`))?.[1];
+  if (og("locale") !== LOCALE[j]) bledy.push(`${strona}: og:locale ${og("locale")}`);
+  if (og("url") !== ja) bledy.push(`${strona}: og:url ${og("url")}`);
+  for (const w of ["title", "description", "site_name", "type"]) if (!og(w)) bledy.push(`${strona}: brak og:${w}`);
+  const obraz = og("image");
+  if (!obraz?.startsWith(BAZA) || !fs.existsSync(path.join(OUT, obraz.slice(BAZA.length))))
+    bledy.push(`${strona}: og:image ${obraz} (brak pliku)`);
+  for (const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const d = JSON.parse(m[1]);
+      for (const w of d["@graph"] ?? [d]) typy[w["@type"]] = (typy[w["@type"]] ?? 0) + 1;
+    } catch (e) {
+      bledy.push(`${strona}: JSON-LD nie parsuje się (${e.message})`);
+    }
+  }
+  seo++;
 }
 console.log(`po-buildzie: ${html.length} stron, ${linki} linków i zasobów sprawdzonych`);
+console.log(`SEO: ${seo} stron (lang, canonical, hreflang zwrotnie, og); JSON-LD: ${JSON.stringify(typy)}`);
 if (bledy.length) {
   console.error(bledy.join("\n"));
   process.exit(1);
