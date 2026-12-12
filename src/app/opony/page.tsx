@@ -45,12 +45,12 @@ export default function Rozmiary() {
               alt="Hala fabryki producenta: rząd pras wulkanizacyjnych i opony przy linii (kadr z filmu producenta)"
               sizes="(min-width: 76rem) 48rem, (min-width: 48rem) 66vw, 92vw"
               priorytet
-              className="aspect-[16/10] h-auto w-full object-cover md:aspect-[16/9]"
+              className="aspect-[2/1] h-auto w-full object-cover md:aspect-[16/9]"
             />
           </div>
-          <div className="relative z-10 mx-3 -mt-16 rounded-plyta bg-plyta/95 px-6 py-7 md:col-span-6 md:col-start-1 md:row-start-1 md:mx-0 md:mt-0 md:px-10 md:py-10">
+          <div className="relative z-10 mx-3 -mt-12 rounded-plyta bg-plyta/95 px-6 py-6 md:col-span-6 md:col-start-1 md:row-start-1 md:mx-0 md:mt-0 md:px-10 md:py-10">
             <h1 className="text-tytul font-bold tracking-[-0.01em]">Rozmiary opon MÄXX</h1>
-            <p className="mt-4 max-w-[44ch] text-wiekszy text-cichy">
+            <p className="mt-3 max-w-[44ch] text-cichy md:mt-4 md:text-wiekszy">
               Wszystkie opony MÄXX w&nbsp;jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80&nbsp;R22.5.
             </p>
             <p className="mt-3 max-w-[60ch] text-maly text-cichy">

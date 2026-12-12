@@ -43,7 +43,7 @@ export function PasFabryki({ kadry, kopia, podpis }: { kadry: ReactNode; kopia: 
           <button
             type="button"
             onClick={() => ustawZatrzymany((z) => !z)}
-            className="pas-przycisk inline-flex min-h-11 items-center gap-2 rounded-pigulka border border-linia-mocna px-4 font-bold text-tekst transition-colors hover:border-tekst"
+            className="pas-przycisk -mr-3 inline-flex min-h-11 items-center gap-2 rounded-pigulka px-3 text-cichy transition-colors hover:text-tekst"
           >
             <svg viewBox="0 0 12 12" aria-hidden="true" className="size-3 fill-current">
               {zatrzymany ? <path d="M2 1l9 5-9 5z" /> : <path d="M2 1h3v10H2zM7 1h3v10H7z" />}

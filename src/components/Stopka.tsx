@@ -13,6 +13,7 @@ export function Stopka() {
           <p className="mt-5 max-w-[42ch]">
             Importer w&nbsp;Polsce: {sierotki(IMPORTER.nazwa)}, {IMPORTER.ulica}, {IMPORTER.kodMiasto}.
           </p>
+          <p className="mt-3 text-maly">Dane opon: prospekty producenta MÄXX 2024 i&nbsp;2025.</p>
         </div>
         <ul className="flex flex-col gap-y-1 md:flex-row md:gap-x-8">
           <li>

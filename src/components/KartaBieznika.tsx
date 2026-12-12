@@ -32,15 +32,16 @@ export function KartaBieznika({ m, maly = false }: { m: Model; maly?: boolean })
             ))}
           </ul>
         )}
-        {!maly && w.length > 0 && <p className="mt-1 text-maly text-link">{w.join(", ")}</p>}
+        {!maly && w.length > 0 && <p className="mt-1 text-maly">{w.join(", ")}</p>}
       </div>
-      {/* Bieżnik: od 16 % szerokości w prawo i w dół, poza krawędzie karty (overflow-hidden je tnie). */}
-      <div className={`relative mt-auto ${maly ? "h-28" : "h-32 sm:h-44 lg:h-52"} shrink-0`}>
+      {/* Bieżnik: zaraz pod tekstem, od 14 % szerokości w prawo i w dół, poza krawędzie karty (overflow-hidden
+          je tnie). Strefa rośnie z wysokością karty w rzędzie, więc nie zostaje puste pole nad bieżnikiem. */}
+      <div className={`relative flex-1 ${maly ? "min-h-28" : "min-h-36 sm:min-h-44 lg:min-h-52"}`}>
         <Obraz
           nazwa={m.obraz}
           alt=""
           sizes={maly ? "12rem" : "(min-width: 76rem) 19rem, (min-width: 64rem) 24vw, 48vw"}
-          className={`absolute top-3 left-[16%] h-auto w-full max-w-none transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 ${
+          className={`absolute top-3 left-[14%] h-auto w-[108%] max-w-none transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 ${
             maly ? "" : "sm:top-4"
           }`}
         />

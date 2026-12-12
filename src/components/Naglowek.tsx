@@ -2,6 +2,7 @@ import Link from "next/link";
 import { OS_ID, OS_KROTKO } from "@/dane/osie";
 import type { Os } from "@/dane/typy";
 import { IMPORTER } from "@/lib/strona";
+import { LinkStrony } from "@/components/LinkStrony";
 
 // Nawigacja według osi, jak „Achsübersicht” w prospekcie: klient szuka bieżnika na konkretną oś.
 // Linki osi to zwykłe <a> do /#os: nawigacja po fragmencie ustawia :target, a filtr bieżników na głównej
@@ -31,12 +32,12 @@ export function Naglowek() {
               </li>
             ))}
             <li className="border-l border-linia md:pl-8">
-              <Link
+              <LinkStrony
                 href="/opony"
-                className="flex min-h-11 items-center justify-center font-bold whitespace-nowrap underline-offset-8 hover:underline md:justify-start"
+                className="flex min-h-11 items-center justify-center whitespace-nowrap text-cichy underline-offset-8 hover:text-tekst hover:underline aria-[current=page]:font-bold aria-[current=page]:text-tekst md:justify-start"
               >
                 Rozmiary
-              </Link>
+              </LinkStrony>
             </li>
           </ul>
         </nav>
