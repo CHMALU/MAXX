@@ -1,5 +1,7 @@
 // Test zachowania strony: filtr osi (:target), aria-current, równe karty, pas kadrów (pauza, poza ekranem, reduced motion), film
-// w dialogu, wybór rozmiaru w pierwszym ekranie → /opony z filtrem (mysz, klawiatura, dotyk).
+// w dialogu, wybór rozmiaru w pierwszym ekranie → /opony z filtrem (mysz, klawiatura, dotyk). Wersje en i de: wybór
+// rozmiaru (/en → /en/tyres?size=…, /de → /de/reifen?groesse=…), filtr osi na głównej (/en#drive-axle), filtry listy
+// w adresie (/de/reifen?achse=…&felge=…), polski filtr osi w adresie, przełącznik języka (odpowiednik strony).
 //   node scripts/zachowanie.mjs [adres=http://localhost:8113]   (przez ciezkie.slice, jedna przeglądarka naraz)
 import { chromium } from "playwright";
 const B = process.argv[2] || "http://localhost:8113";
@@ -11,7 +13,7 @@ const s = await ctx.newPage();
 const bledy = [];
 s.on("pageerror", (e) => bledy.push(e.message));
 s.on("console", (m) => m.type() === "error" && bledy.push(m.text()));
-const widoczne = () => s.$$eval("#biezniki li[data-osie]", (l) => l.filter((x) => x.offsetParent !== null).length);
+const widoczne = () => s.$$eval("[data-przeglad-osi] li[data-osie]", (l) => l.filter((x) => x.offsetParent !== null).length);
 await s.goto(B + "/#napedowa", { waitUntil: "networkidle" });
 ok((await widoczne()) === 7, `/#napedowa: ${await widoczne()} kart (7)`);
 ok((await s.getAttribute('[data-filtr="napedowa"]', "aria-current")) === "true", "aria-current na Napędowa");
@@ -136,6 +138,83 @@ await st.goto(B + "/", { waitUntil: "networkidle" });
 await st.selectOption("#rozmiar", ROZMIAR);
 if (await klik(st, POKAZ, "dotyk „Pokaż”", true)) await poWyborze(st, "dotyk, telefon");
 await tel.close();
+
+// ── Wersje en i de ──
+// Wybór rozmiaru: formularz GET do listy w języku strony, parametr przetłumaczony, filtr działa po wejściu.
+const poWyborzeJ = async (str, lista, par, opis) => {
+  await str.waitForURL(new RegExp(lista), { timeout: 10000 }).catch(() => {});
+  await str.waitForLoadState("networkidle");
+  const w = await str.$$eval("[data-wiersz]", (r) => r.filter((x) => x.offsetParent !== null).map((x) => x.dataset.rozmiar));
+  const pole = await str.$eval('[aria-labelledby="filtr-rozmiar"]', (e) => e.value).catch(() => "?");
+  const adres = new URL(str.url());
+  const lang = await str.getAttribute("html", "lang");
+  ok(
+    adres.pathname === lista && adres.searchParams.get(par) === ROZMIAR && w.length > 0 && w.every((x) => x === ROZMIAR) && pole === ROZMIAR,
+    `wybór rozmiaru (${opis}): ${adres.pathname}${adres.search}, lang=${lang}, ${w.length} wierszy ${[...new Set(w)].join(",")}, pole „${pole}”`,
+  );
+};
+await s.setViewportSize({ width: 1440, height: 900 });
+await s.goto(B + "/en", { waitUntil: "networkidle" });
+await s.selectOption("#rozmiar", ROZMIAR);
+if (await klik(s, 'form[action="/en/tyres"] button[type="submit"]', "klik „Show” (en)")) await poWyborzeJ(s, "/en/tyres", "size", "en, mysz");
+const tel2 = await przegl.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "de-DE" });
+const sd = await tel2.newPage();
+sd.on("pageerror", (e) => bledy.push(e.message));
+await sd.goto(B + "/de", { waitUntil: "networkidle" });
+await sd.selectOption("#rozmiar", ROZMIAR);
+if (await klik(sd, 'form[action="/de/reifen"] button[type="submit"]', "dotyk „Anzeigen” (de)", true))
+  await poWyborzeJ(sd, "/de/reifen", "groesse", "de, dotyk, telefon");
+await tel2.close();
+
+// Filtr osi na głównej en: kotwica przetłumaczona, klucze filtra te same.
+await s.goto(B + "/en#drive-axle", { waitUntil: "networkidle" });
+ok((await widoczne()) === 7, `/en#drive-axle: ${await widoczne()} kart (7)`);
+ok((await s.getAttribute('[data-filtr="napedowa"]', "aria-current")) === "true", "aria-current na Drive axle (en)");
+await s.click('[data-przeglad-osi] [data-filtr="naczepa"]');
+await s.waitForTimeout(300);
+ok(new URL(s.url()).hash === "#trailer" && (await widoczne()) === 9, `klik Trailer (en): ${new URL(s.url()).hash}, ${await widoczne()} kart (9)`);
+
+// Lista de: filtr osi i obręczy przyciskami → adres; potem wejście z adresu (filtr wstępny i stan przycisków).
+const widoczneWiersze = (str) =>
+  str.$$eval("[data-wiersz]", (r) => r.filter((x) => x.offsetParent !== null).map((x) => x.dataset.osie));
+await s.goto(B + "/de/reifen", { waitUntil: "networkidle" });
+await s.getByRole("button", { name: "Hinterachse" }).click();
+await s.getByRole("button", { name: "22,5″" }).click();
+await s.waitForTimeout(300);
+let adr = new URL(s.url());
+let wiersze = await widoczneWiersze(s);
+ok(
+  adr.searchParams.get("achse") === "hinterachse" && adr.searchParams.get("felge") === "22.5" && wiersze.length > 0 && wiersze.every((o) => o.includes("napędowa")),
+  `de: filtr Hinterachse + 22,5″ → ${adr.search}, ${wiersze.length} wierszy`,
+);
+const wejscie = await przegl.newContext({ viewport: { width: 1440, height: 900 }, locale: "de-DE" });
+const sw = await wejscie.newPage();
+sw.on("pageerror", (e) => bledy.push(e.message));
+await sw.goto(B + "/de/reifen?achse=trailer&felge=19.5", { waitUntil: "domcontentloaded" });
+const przedHydracja = await widoczneWiersze(sw);
+await sw.waitForLoadState("networkidle");
+wiersze = await widoczneWiersze(sw);
+const wcisniete = await sw.$$eval("[aria-pressed=true]", (b) => b.map((x) => x.textContent.trim()));
+ok(
+  wiersze.length > 0 && wiersze.every((o) => o.includes("naczepa")) && przedHydracja.length === wiersze.length && wcisniete.includes("Trailer") && wcisniete.includes("19,5″"),
+  `de: wejście z adresu ?achse=trailer&felge=19.5: ${wiersze.length} wierszy (przed hydratacją ${przedHydracja.length}), wciśnięte: ${wcisniete.join(", ")}`,
+);
+// pl: filtr osi i obręczy w adresie jak przed wersjami językowymi
+await sw.goto(B + "/opony?os=napędowa&obrecz=22.5", { waitUntil: "networkidle" });
+wiersze = await widoczneWiersze(sw);
+ok(wiersze.length > 0 && wiersze.every((o) => o.includes("napędowa")), `pl: /opony?os=napędowa&obrecz=22.5: ${wiersze.length} wierszy`);
+// Przełącznik języka: odpowiednik strony, lang dokumentu, aria-current.
+await sw.goto(B + "/opony/mt3420", { waitUntil: "networkidle" });
+await sw.click('a[hreflang="en"][lang="en"]');
+await sw.waitForLoadState("networkidle");
+ok(
+  new URL(sw.url()).pathname === "/en/tyres/mt3420" && (await sw.getAttribute("html", "lang")) === "en" && (await sw.getAttribute('a[hreflang="en"][lang="en"]', "aria-current")) === "true",
+  `przełącznik PL → EN na stronie modelu: ${new URL(sw.url()).pathname}, lang=${await sw.getAttribute("html", "lang")}`,
+);
+await sw.click('a[hreflang="de"][lang="de"]');
+await sw.waitForLoadState("networkidle");
+ok(new URL(sw.url()).pathname === "/de/reifen/mt3420" && (await sw.getAttribute("html", "lang")) === "de", `przełącznik EN → DE: ${new URL(sw.url()).pathname}`);
+await wejscie.close();
 ok(!bledy.length, `konsola: ${bledy.join(" | ") || "czysto"}`);
 await przegl.close();
 console.log(wynik.join("\n"));
