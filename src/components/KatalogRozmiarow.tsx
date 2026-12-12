@@ -165,7 +165,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
       {!ile && (
         <p className="pt-8">
           Brak opon MÄXX w&nbsp;tym zestawieniu.{" "}
-          <button type="button" onClick={wyczysc} className="font-bold text-link underline underline-offset-4">
+          <button type="button" onClick={wyczysc} className="font-bold text-tekst underline decoration-cichy underline-offset-4 hover:decoration-tekst">
             Pokaż wszystkie
           </button>
         </p>

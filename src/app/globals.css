@@ -15,7 +15,7 @@
   --color-tekst: #f3f4f6;
   --color-cichy: #a8adb8; /* ≥ 7:1 na nocy, ≥ 6:1 na płycie-2 */
   --color-swiatlo: #2c6cb8; /* tylko w poświatach (gradient radialny, niska nieprzezroczystość) */
-  --color-link: #7fb0ec; /* linki pomocnicze, fokus, wyróżnione koło w piktogramie */
+  --color-swiatlo-jasne: #7fb0ec; /* tylko światło: odblask pod oponą na pierwszym ekranie */
   --color-marka: #b4100d; /* czerwień MÄXX z logo 2025: logo i główny przycisk (biały tekst 6,9:1) */
   --color-marka-hover: #c9150f;
   --color-marka-jasna: #ea5a4f; /* drobne oznaczenia na ciemnym: ≥ 4,5:1 także na płycie-2 */
@@ -98,7 +98,7 @@
     font-kerning: normal;
   }
   :focus-visible {
-    outline: 3px solid var(--color-link);
+    outline: 3px solid var(--color-tekst);
     outline-offset: 3px;
   }
   table {
@@ -181,7 +181,7 @@
 
 /*
  * Filtr osi bez JS (strona główna): adres /#napedowa celuje w kotwicę w sekcji bieżników, a :has(:target)
- * ukrywa karty innych osi i podświetla pigułkę. Działa z nawigacji, z linków w pierwszym ekranie i po odświeżeniu.
+ * ukrywa karty innych osi i podświetla pigułkę. Działa z nawigacji, z pigułek filtra i po odświeżeniu.
  */
 #biezniki:has(#prowadzaca:target) [data-osie]:not([data-osie~="prowadzaca"]),
 #biezniki:has(#napedowa:target) [data-osie]:not([data-osie~="napedowa"]),

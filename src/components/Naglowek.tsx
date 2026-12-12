@@ -43,7 +43,7 @@ export function Naglowek() {
         </nav>
         <a
           href={tel.href}
-          className="ml-auto inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap tabular-nums hover:text-link"
+          className="ml-auto inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap tabular-nums underline-offset-4 hover:underline"
         >
           <span className="hidden font-normal text-cichy sm:inline">Importer:</span>
           {tel.wyswietl}

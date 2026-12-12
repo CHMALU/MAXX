@@ -104,7 +104,7 @@ export function TabelaRozmiarow({
               data-wiersz=""
               data-rozmiar={slug(r.rozmiar)}
               data-osie={r.osie.join(" ")}
-              className="scroll-mt-4 border-b border-linia last:border-b-0 hover:bg-plyta target:bg-plyta-2 target:outline target:outline-2 target:outline-link max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1 max-md:py-3.5 max-md:last:border-b"
+              className="scroll-mt-4 border-b border-linia last:border-b-0 hover:bg-plyta target:bg-plyta-2 target:outline target:outline-2 target:outline-linia-mocna max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1 max-md:py-3.5 max-md:last:border-b"
             >
               <th
                 role="rowheader"
@@ -118,7 +118,7 @@ export function TabelaRozmiarow({
                 <td role="cell" className={`${KOM} whitespace-nowrap max-md:col-span-2 max-md:text-right`}>
                   <Link
                     href={`/opony/${r.model.slug}`}
-                    className="-my-2 inline-block py-2 font-black tracking-[0.01em] underline-offset-4 hover:text-link hover:underline max-md:text-wiekszy"
+                    className="-my-2 inline-block py-2 font-black tracking-[0.01em] underline decoration-linia-mocna decoration-2 underline-offset-4 hover:decoration-tekst max-md:text-wiekszy"
                   >
                     {r.model.nazwa}
                   </Link>

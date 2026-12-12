@@ -39,7 +39,7 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
           <p className="mt-7">
             <a
               href={`mailto:${IMPORTER.email}`}
-              className="text-wiekszy font-bold text-link underline decoration-1 underline-offset-4 hover:no-underline"
+              className="text-wiekszy font-bold underline decoration-cichy decoration-1 underline-offset-4 hover:decoration-tekst hover:decoration-2"
             >
               {IMPORTER.email}
             </a>
@@ -60,7 +60,7 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
             </address>
             <a
               href={IMPORTER.mapa}
-              className="mt-1 inline-block py-1 text-link underline decoration-1 underline-offset-4 hover:no-underline"
+              className="mt-1 inline-block py-1 text-tekst underline decoration-cichy decoration-1 underline-offset-4 hover:decoration-tekst hover:decoration-2"
             >
               Pokaż na mapie Google
             </a>
