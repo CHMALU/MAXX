@@ -69,6 +69,7 @@ export function rozszyfruj(kod: string, j: "pl" | "en" | "de" = "pl"): string | 
   const v = PREDKOSC_KMH[m[3].toUpperCase()];
   if (!p || (m[2] && !b) || !v) return undefined;
   const kg = (n: number) => n.toLocaleString({ pl: "pl-PL", en: "en-GB", de: "de-DE" }[j]);
-  const az = { pl: "do", en: "up to", de: "bis" }[j];
+  // Twarde spacje (także w „up to”): wiersz łamie się tylko po przecinku, nie przed jednostką ani w „up to”.
+  const az = { pl: "do", en: "up to", de: "bis" }[j];
   return `${kg(p)}${b ? `/${kg(b)}` : ""} kg, ${az} ${v} km/h`;
 }

@@ -203,7 +203,7 @@ const pl = {
       nosnoscWartosc: `5000${N}kg na oponę (indeks 164)`,
       poglebianie: "Pogłębianie bieżnika",
       poglebianieWartosc: (g: string, s: string, p: string) =>
-        `nacięcie ${g}${N}mm, szerokość ${s}${N}mm, promień ${p}${N}mm`,
+        `nacięcie${N}${g}${N}mm, szerokość${N}${s}${N}mm, promień${N}${p}${N}mm`,
       bieznikowanie: "Bieżnikowanie",
       /** Prospekt 2025, s. 5: wszystkie opony MÄXX można bieżnikować, przy prawidłowej eksploatacji do dwóch razy. */
       bieznikowanieWartosc: "do dwóch razy (dotyczy wszystkich opon MÄXX)",
@@ -401,7 +401,7 @@ const en: Slownik = {
     halas: "Noise (class)",
     glebokosc: "Tread depth",
     masa: "Weight",
-    krotko: { opor: "Rolling res.", przyczepnosc: "Wet grip", halas: "Noise", glebokosc: "Depth" },
+    krotko: { opor: "Rolling resistance", przyczepnosc: "Wet grip", halas: "Noise", glebokosc: "Tread depth" },
     nowosc: "new",
     brakEU: "The brochure gives no EU label.",
     masaTel: "weight ",
@@ -426,7 +426,7 @@ const en: Slownik = {
       // Dane w modele.ts mają polski przecinek dziesiętny („2,5”); po angielsku kropka.
       poglebianieWartosc: (g, s, p) => {
         const k = (x: string) => x.replace(",", ".");
-        return `depth ${k(g)}${N}mm, width ${k(s)}${N}mm, radius ${k(p)}${N}mm`;
+        return `depth${N}${k(g)}${N}mm, width${N}${k(s)}${N}mm, radius${N}${k(p)}${N}mm`;
       },
       bieznikowanie: "Retreading",
       bieznikowanieWartosc: "up to twice (applies to all MÄXX tyres)",
@@ -475,7 +475,7 @@ const en: Slownik = {
   },
 };
 
-// Miękkie dzielenie (­) w długich słowach, które stoją w wąskich kolumnach tabeli i siatki.
+// Miękkie dzielenie (­) w długich słowach w wąskich kolumnach tabeli i siatki, w miejscu złożenia (Roll-/widerstand).
 const S = "­";
 
 const de: Slownik = {
@@ -618,13 +618,13 @@ const de: Slownik = {
     rozmiar: "Größe",
     model: "Profil",
     os: "Achse",
-    indeks: "Last- und Geschwindigkeitsindex",
-    opor: `Roll${S}wider${S}stand`,
+    indeks: `Last- und Geschwindigkeits${S}index`,
+    opor: `Roll${S}widerstand`,
     przyczepnosc: `Nass${S}haftung`,
     halas: `Roll${S}geräusch (Klasse)`,
     glebokosc: `Profil${S}tiefe`,
     masa: "Gewicht",
-    krotko: { opor: "Rollwid.", przyczepnosc: "Nasshaft.", halas: "Geräusch", glebokosc: "Tiefe" },
+    krotko: { opor: `Roll${S}widerstand`, przyczepnosc: `Nass${S}haftung`, halas: "Geräusch", glebokosc: `Profil${S}tiefe` },
     nowosc: "neu",
     brakEU: "Der Prospekt nennt kein EU-Reifenlabel.",
     masaTel: "Gewicht ",
@@ -646,7 +646,7 @@ const de: Slownik = {
       nosnosc: "Traglast",
       nosnoscWartosc: `5.000${N}kg pro Reifen (Lastindex 164)`,
       poglebianie: "Nachschneiden",
-      poglebianieWartosc: (g, s, p) => `Tiefe ${g}${N}mm, Breite ${s}${N}mm, Radius ${p}${N}mm`,
+      poglebianieWartosc: (g, s, p) => `Tiefe${N}${g}${N}mm, Breite${N}${s}${N}mm, Radius${N}${p}${N}mm`,
       bieznikowanie: "Runderneuerung",
       bieznikowanieWartosc: "bis zu zweimal (gilt für alle MÄXX-Reifen)",
     },
