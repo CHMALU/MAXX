@@ -61,3 +61,9 @@ Uwagi v2:
 
 Uwagi i18n (2026-12-12): pomiar przy load average 13–14 na 16 rdzeniach (równolegle inne sesje). Główna pl na telefonie
 96 przy LCP 1,3 s jak w poprzednim pomiarze (różnica z TBT przy obciążeniu); SEO 100 na /en, /de/reifen/mt3420 i /.
+| po-poprawkach-wygladu | http://localhost:8092/ | telefon | 98 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 942 KiB |
+| po-poprawkach-wygladu | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 1,016 KiB |
+| po-poprawkach-wygladu | http://localhost:8092/de/reifen/mt3420 | telefon | 97 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 851 KiB |
+| po-poprawkach-wygladu | http://localhost:8092/de/reifen/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 753 KiB |
+| po-poprawkach-wygladu | http://localhost:8092/en/tyres | telefon | 98 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 646 KiB |
+| po-poprawkach-wygladu | http://localhost:8092/en/tyres | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.005 | Total size was 663 KiB |
