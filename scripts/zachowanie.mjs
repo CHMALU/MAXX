@@ -21,6 +21,22 @@ ok((await s.textContent("#biezniki [aria-live]")).includes("9"), `komunikat: ${a
 await s.click('#biezniki [data-filtr="biezniki"]');
 await s.waitForTimeout(300);
 ok((await widoczne()) === 20, `Wszystkie: ${await widoczne()} kart (20)`);
+// karty bieżników: ta sama wysokość, bieżnik w tym samym miejscu i tej samej wielkości (telefon i desktop)
+const karty = () =>
+  s.$$eval("#biezniki li[data-osie] > a", (as) =>
+    as.map((a) => {
+      const k = a.getBoundingClientRect(), i = a.querySelector("img").getBoundingClientRect(), t = a.firstElementChild;
+      return [Math.round(k.height), Math.round(k.bottom - i.top), Math.round(i.width), t.scrollHeight <= parseFloat(getComputedStyle(t).minHeight) + 0.5];
+    }),
+  );
+for (const szer of [390, 1440]) {
+  await s.setViewportSize({ width: szer, height: 900 });
+  await s.waitForTimeout(300);
+  const k = await karty();
+  const rozne = (n) => new Set(k.map((x) => x[n])).size;
+  ok(rozne(0) === 1 && rozne(1) === 1 && rozne(2) === 1 && k.every((x) => x[3]), `karty ${szer} px: wysokość ${k[0][0]}, bieżnik ${k[0][1]} px od dołu, ${k[0][2]} px szer. (różnych: ${rozne(0)}/${rozne(1)}/${rozne(2)})`);
+}
+await s.setViewportSize({ width: 1440, height: 900 });
 // klawiatura: Tab do pigułki i Enter
 await s.focus('#biezniki [data-filtr="prowadzaca"]');
 await s.keyboard.press("Enter");
