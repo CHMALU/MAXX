@@ -14,7 +14,7 @@ export function Stopka() {
             Importer w&nbsp;Polsce: {sierotki(IMPORTER.nazwa)}, {IMPORTER.ulica}, {IMPORTER.kodMiasto}.
           </p>
         </div>
-        <ul className="grid gap-x-10 gap-y-1 sm:grid-cols-2 md:text-right">
+        <ul className="flex flex-col gap-y-1 md:flex-row md:gap-x-8">
           <li>
             <Link href="/opony" className="inline-block py-1.5 hover:text-tekst hover:underline">
               Wszystkie rozmiary
