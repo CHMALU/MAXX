@@ -422,7 +422,11 @@ const en: Slownik = {
       nosnosc: "Load capacity",
       nosnoscWartosc: `5,000${N}kg per tyre (load index 164)`,
       poglebianie: "Regrooving",
-      poglebianieWartosc: (g, s, p) => `depth ${g}${N}mm, width ${s}${N}mm, radius ${p}${N}mm`,
+      // Dane w modele.ts mają polski przecinek dziesiętny („2,5”); po angielsku kropka.
+      poglebianieWartosc: (g, s, p) => {
+        const k = (x: string) => x.replace(",", ".");
+        return `depth ${k(g)}${N}mm, width ${k(s)}${N}mm, radius ${k(p)}${N}mm`;
+      },
       bieznikowanie: "Retreading",
       bieznikowanieWartosc: "up to twice (applies to all MÄXX tyres)",
     },
