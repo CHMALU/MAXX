@@ -32,19 +32,22 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ldGlowna(j))} />
       <section aria-labelledby="tytul" className="relative isolate overflow-x-clip">
         {/* Baner: hala fabryki producenta nocą (kadr z filmu, scripts/kadr-hero.mjs), aleja z rzędem pras biegnie
-            do środka, a opona stoi na niej w świetle. Kadr wygasa do nocy na brzegach; od md wchodzi pod nagłówek. */}
+            do środka, a opona stoi na niej w świetle. Kadr wygasa do nocy na brzegach; od md wchodzi pod nagłówek.
+            Telefon: kadr niżej (podłoga alei i światła za oponą), jaśniejszy, a przyciemnienie tylko pod tekstem
+            (kontrast leadu ≥ 5:1, zmierzony na zrzucie bez tekstu), więc hala jest czytelna wokół opony; dół wygasa
+            maską do tła strony (bez krawędzi nad sekcją bieżników). */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_130%_74%_at_50%_42%,#000_40%,transparent_100%)] md:-top-24 md:[mask-image:radial-gradient(ellipse_78%_72%_at_50%_42%,#000_45%,transparent_100%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden [mask-composite:intersect] [mask-image:radial-gradient(ellipse_150%_90%_at_50%_50%,#000_50%,transparent_100%),linear-gradient(to_bottom,#000_72%,transparent)] md:-top-24 md:[mask-image:radial-gradient(ellipse_78%_72%_at_50%_42%,#000_45%,transparent_100%)]"
         >
           <Obraz
             nazwa="hero-hala"
             alt=""
             sizes="100vw"
             priorytet
-            className="absolute inset-0 size-full object-cover object-[64%_46%] md:left-[-24%] md:w-[124%] md:max-w-none"
+            className="absolute inset-0 size-full object-cover object-[56%_70%] brightness-130 md:left-[-24%] md:w-[124%] md:max-w-none md:object-[64%_46%] md:brightness-100"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_55%,transparent)_30%,transparent_55%,color-mix(in_srgb,var(--color-noc)_70%,transparent)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_75%,transparent)_30%,color-mix(in_srgb,var(--color-noc)_50%,transparent)_40%,transparent_52%)] md:bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_55%,transparent)_30%,transparent_55%,color-mix(in_srgb,var(--color-noc)_70%,transparent)_100%)]" />
         </div>
         <div className="mx-auto max-w-strona px-5 pt-8 pb-8 text-center md:px-8 md:pt-12 md:pb-12">
           <h1 id="tytul" className="text-tytul font-normal tracking-[-0.005em]">
@@ -59,7 +62,8 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
             {zimowe ? t.glowna.zimowe : ""}.
           </p>
 
-          {/* Opona w świetle: poświata za nią, miękki cień i odblask na „podłodze”. */}
+          {/* Opona w świetle: poświata za nią, cień na „podłodze” i odblask. Cień rzucony w lewo to cień z oryginalnego
+              zdjęcia opony ze strony z 2023 (scripts/cien-opony.mjs; położenie względem opony z wyniku skryptu). */}
           <div className="relative mx-auto mt-5 w-[10.5rem] sm:w-[13.5rem] md:mt-8 md:w-[18.5rem]">
             <div
               aria-hidden="true"
@@ -72,6 +76,12 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-1 left-1/2 h-6 w-[92%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(0_0_0/0.9),transparent)]"
+            />
+            <Obraz
+              nazwa="opona-cien"
+              alt=""
+              sizes="(min-width: 48rem) 20rem, (min-width: 40rem) 14.5rem, 11.5rem"
+              className="pointer-events-none absolute top-[71.1%] left-[-56.9%] h-auto w-[107.5%] max-w-none"
             />
             <Obraz
               nazwa="opona-maxx"
