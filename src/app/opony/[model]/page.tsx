@@ -65,9 +65,12 @@ export default async function StronaModelu({ params }: Props) {
       rozmiary.length > 1 ? "Rozmiary" : "Rozmiar",
       <span key="r" className="tabular-nums">
         {rozmiary.map((r, i) => (
-          <span key={r} className="whitespace-nowrap">
-            {pokazRozmiar(r)}
-            {i < rozmiary.length - 1 ? ", " : ""}
+          <span key={r}>
+            <span className="whitespace-nowrap">
+              {pokazRozmiar(r)}
+              {i < rozmiary.length - 1 ? "," : ""}
+            </span>
+            {i < rozmiary.length - 1 ? " " : ""}
           </span>
         ))}
       </span>,
@@ -108,7 +111,7 @@ export default async function StronaModelu({ params }: Props) {
         {/* Płyta modelu jak na stronie z 2023: nazwa i oś po lewej, bieżnik wychodzi z lewego dolnego rogu
             (cięty krawędzią płyty), parametry w dwóch kolumnach po prawej. Telefon: bieżnik na dole płyty. */}
         <div className="mt-3 grid overflow-hidden rounded-plyta plyta-swiatlo md:mt-4 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <div className="px-6 pt-9 md:col-start-1 md:row-start-1 md:px-12 md:pt-12">
+          <div className="order-1 px-6 pt-9 md:order-none md:col-start-1 md:row-start-1 md:px-12 md:pt-12">
             <h1 className="text-model font-black tracking-[0.005em]">{m.nazwa}</h1>
             <p className="mt-4 text-wiekszy font-bold first-letter:uppercase">{osie.map((o) => OS_NAZWA[o]).join(", ")}</p>
             <p className="mt-1 max-w-[38ch] text-cichy">
@@ -131,7 +134,7 @@ export default async function StronaModelu({ params }: Props) {
 
           <section
             aria-labelledby="parametry"
-            className="px-6 pt-9 pb-2 md:col-start-2 md:row-span-2 md:row-start-1 md:border-l md:border-linia md:px-12 md:py-12"
+            className="order-3 px-6 pt-6 pb-9 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:border-l md:border-linia md:px-12 md:py-12"
           >
             <h2 id="parametry" className="text-wiekszy font-bold">
               Parametry
@@ -150,13 +153,14 @@ export default async function StronaModelu({ params }: Props) {
             </p>
           </section>
 
-          <div className="relative h-60 sm:h-72 md:col-start-1 md:row-start-2 md:h-auto md:min-h-[17rem]">
+          {/* Telefon: bieżnik pod nazwą, cięty bokami płyty, dół wygaszony. Desktop: lewy dolny róg płyty. */}
+          <div className="relative order-2 mt-6 h-56 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:h-72 md:order-none md:col-start-1 md:row-start-2 md:mt-0 md:h-auto md:min-h-[19rem] md:[mask-image:none]">
             <Obraz
               nazwa={m.obraz}
               alt={`Bieżnik opony MÄXX ${m.nazwa}`}
-              sizes="(min-width: 76rem) 38rem, (min-width: 48rem) 50vw, 80vw"
+              sizes="(min-width: 76rem) 40rem, (min-width: 48rem) 52vw, 112vw"
               priorytet
-              className="absolute top-4 left-[-6%] h-auto w-[82%] max-w-none sm:w-[60%] md:top-6 md:left-[-8%] md:w-[108%]"
+              className="absolute top-0 left-[-6%] h-auto w-[112%] max-w-none md:top-4 md:left-[-10%] md:w-[118%]"
             />
           </div>
         </div>

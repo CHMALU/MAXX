@@ -35,14 +35,17 @@ export default function StronaGlowna() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section aria-labelledby="tytul" className="relative overflow-x-clip">
-        <div className="mx-auto max-w-strona px-5 pt-7 pb-12 text-center md:px-8 md:pt-10 md:pb-16">
+        <div className="mx-auto max-w-strona px-5 pt-7 pb-6 text-center md:px-8 md:pt-10 md:pb-8">
           <h1 id="tytul" className="text-tytul font-bold tracking-[-0.01em]">
             Opony ciężarowe MÄXX
           </h1>
           <p className="mx-auto mt-4 max-w-[34ch] text-wiekszy text-cichy md:mt-5 md:max-w-[52ch]">
             Z&nbsp;nami każdy kilometr to bezpieczna podróż.{" "}
             {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])} na oś prowadzącą, napędową i&nbsp;naczepę,{" "}
-            {rozmiarow(liczbaRozmiarow)} na obręcze {obrecze[0].replace(".", ",")}–{cale(obrecze.at(-1)!)}
+            {rozmiarow(liczbaRozmiarow)} na obręcze{" "}
+            <span className="whitespace-nowrap">
+              {obrecze[0].replace(".", ",")}–{cale(obrecze.at(-1)!)}
+            </span>
             {zimowe ? ", wszystkie z oznaczeniami M+S i 3PMSF" : ""}.
           </p>
 

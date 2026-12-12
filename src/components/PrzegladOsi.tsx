@@ -54,7 +54,7 @@ export function PrzegladOsi() {
       {OSIE_FILTRA.map((o) => (
         <span key={o} id={OS_ID[o]} data-kotwica-osi="" className="block h-0" />
       ))}
-      <div className="mx-auto max-w-strona px-5 pt-14 pb-16 md:px-8 md:pt-20 md:pb-24">
+      <div className="mx-auto max-w-strona px-5 pt-12 pb-16 md:px-8 md:pt-16 md:pb-24">
         <div className="text-center">
           <h2 id="biezniki-t" className="text-naglowek font-bold">
             Bieżniki według osi

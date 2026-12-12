@@ -5,8 +5,12 @@ import { sierotki } from "@/lib/typografia";
 /** Kontakt z importerem: ciemna płyta r32 ze światłem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
 export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) {
   return (
-    <section id="kontakt" aria-labelledby="kontakt-tytul" className="scroll-mt-4 px-5 py-14 md:px-8 md:py-20">
-      <div className="mx-auto grid max-w-strona gap-10 rounded-plyta plyta-swiatlo px-6 py-9 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-14 md:p-14">
+    <section
+      id="kontakt"
+      aria-labelledby="kontakt-tytul"
+      className="mx-auto max-w-strona scroll-mt-4 px-5 py-14 md:px-8 md:py-20"
+    >
+      <div className="grid gap-10 rounded-plyta plyta-swiatlo px-6 py-9 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-14 md:p-14">
         <div>
           <h2 id="kontakt-tytul" className="text-naglowek font-bold">
             {tytul}
