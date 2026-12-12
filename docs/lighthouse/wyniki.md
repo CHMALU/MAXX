@@ -27,3 +27,8 @@ Uwagi:
 | nowa (po przebudowie) | http://localhost:8092/opony/md5250 | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 709 KiB |
 - `/opony?rozmiar=…` po przebudowie: pierwszy pomiar desktop 91 (CLS 0,19, tabela zwijała się po hydratacji).
   Poprawka: wstępny filtr w HTML (`FILTR_WSTEPNY` w `src/app/opony/page.tsx`); po niej CLS 0 i 0,002, wynik 100.
+
+## v2 (gałąź v2, 2026-12-12, lokalnie: Apache w Dockerze)
+
+| Wersja | Adres | Tryb | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | Waga |
+|---|---|---|---|---|---|---|---|---|---|

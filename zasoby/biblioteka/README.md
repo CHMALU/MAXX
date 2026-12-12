@@ -49,3 +49,10 @@ Uwaga: kadry z twarzami pracowników (np. 1:45, 6:45 filmu) pominięte.
 
 ## Nie znaleziono
 - Zdjęć opon MÄXX na pojazdach klientów ani w magazynie importera.
+
+## Użyte w v2 (gałąź `v2`)
+- 11 kadrów z filmu (bez `opony-w-stosie` i `opona-na-bialym-tle`) skopiowane do `../obrazy/fabryka-*.jpg`: pas
+  „Z fabryki producenta” na głównej; `fabryka-hala-prasy-opony` w nagłówku `/opony`; `fabryka-opony-na-regale` jako
+  plakat filmu.
+- Film: `public/film/maxx-fabryka.mp4` (z `assets/MAXX.mp4`, H.264 crf 31, AAC 64k, `+faststart`, 14,5 MB).
+- Zdjęcia z prospektów: nieużyte (decyzja 3 w `docs/v2-decyzje.md`).

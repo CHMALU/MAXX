@@ -63,6 +63,17 @@ const rm = await s2.evaluate(() => ({
   scrollW: document.documentElement.scrollWidth,
 }));
 ok(rm.anim === "none" && rm.ox === "auto" && rm.kopia === "none" && rm.przycisk === "none" && rm.scrollW === 390, `reduced motion: ${JSON.stringify(rm)}`);
+// Lato: cyfry równej szerokości (kierunek v2: liczby w tabelach bez skakania kolumn)
+const cyfry = await s.evaluate(async () => {
+  await document.fonts.ready;
+  const c = document.createElement("canvas").getContext("2d");
+  const f = getComputedStyle(document.body).fontFamily;
+  return [400, 700, 900].map((w) => {
+    c.font = `${w} 20px ${f}`;
+    return new Set(["0000000000", "1111111111", "4444444444", "8888888888"].map((t) => c.measureText(t).width.toFixed(2))).size;
+  });
+});
+ok(cyfry.every((n) => n === 1), `cyfry Lato równej szerokości (400/700/900): ${cyfry.join("/")} szerokości`);
 ok(!bledy.length, `konsola: ${bledy.join(" | ") || "czysto"}`);
 await przegl.close();
 console.log(wynik.join("\n"));
