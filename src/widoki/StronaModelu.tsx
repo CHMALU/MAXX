@@ -116,10 +116,11 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
         </nav>
 
         {/* Płyta modelu jak na stronie z 2023: nazwa i oś po lewej, bieżnik wychodzi z lewego dolnego rogu
-            (cięty krawędzią płyty), parametry w dwóch kolumnach po prawej. Telefon: bieżnik na dole płyty. */}
+            (cięty krawędzią płyty), parametry w dwóch kolumnach po prawej. Telefon: bieżnik pod nazwą.
+            Nazwa lekka jak h1 głównej (Lato 400, do 64 px): miejsce w lewej kolumnie dostaje bieżnik. */}
         <div className="mt-3 grid overflow-hidden rounded-plyta plyta-swiatlo md:mt-4 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div className="order-1 px-6 pt-9 md:order-none md:col-start-1 md:row-start-1 md:px-12 md:pt-12">
-            <h1 className="text-model font-black tracking-[0.005em]">{m.nazwa}</h1>
+            <h1 className="text-model font-normal tracking-[-0.005em]">{m.nazwa}</h1>
             <p className="mt-4 text-wiekszy font-bold first-letter:uppercase">{osie.map((o) => t.os.nazwa[o]).join(", ")}</p>
             <p className="mt-1 max-w-[38ch] text-cichy">{tm.zdanie(osie, zast && j === "pl" ? sierotki(zast) : zast)}</p>
             {fakty.length > 0 && (
@@ -167,15 +168,17 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
             </p>
           </section>
 
-          {/* Telefon: bieżnik pod nazwą, cięty bokami płyty, góra i dół wygaszone. Desktop: lewy dolny róg płyty,
-              góra wygaszona (kadr zdjęcia jest prosto ucięty), dół i bok cięte krawędzią płyty. */}
-          <div className="relative order-2 mt-4 h-56 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_55%,transparent)] sm:h-72 md:order-none md:col-start-1 md:row-start-2 md:mt-0 md:h-auto md:min-h-[16rem] md:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)]">
+          {/* Telefon: bieżnik pod nazwą, cięty bokami płyty, góra i dół wygaszone. Od sm: lewy dolny róg płyty,
+              góra wygaszona (kadr zdjęcia jest prosto ucięty), lewy bok i dół cięte krawędzią płyty, prawy bok
+              wygasa przed linią kolumn (bez twardego cięcia). Źródło ma ok. 920 px (wyższej rozdzielczości nie ma),
+              więc od sm zdjęcie ma najwyżej 30rem: na ekranie 2× to ok. 960 px, tyle co źródło. */}
+          <div className="relative order-2 mt-4 h-56 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_55%,transparent)] sm:h-72 md:order-none md:col-start-1 md:row-start-2 md:mt-0 md:h-auto md:min-h-[18rem] md:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)]">
             <Obraz
               nazwa={m.obraz}
               alt={tm.altBieznika(m.nazwa)}
-              sizes="(min-width: 76rem) 40rem, (min-width: 48rem) 52vw, 112vw"
+              sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 40vw, (min-width: 40rem) 30rem, 112vw"
               priorytet
-              className="absolute top-0 left-[-6%] h-auto w-[112%] max-w-none md:top-4 md:left-[-10%] md:w-[118%]"
+              className="absolute top-0 left-[-6%] h-auto w-[112%] max-w-none sm:left-0 sm:w-[min(100%,30rem)] sm:[mask-image:linear-gradient(to_left,transparent,#000_24%)] md:top-2"
             />
           </div>
         </div>

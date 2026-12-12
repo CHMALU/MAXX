@@ -45,8 +45,9 @@
   --text-naglowek--line-height: 1.12;
   --text-tytul: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem); /* h1 w grubości 400 (kierunek: dziennik 2026-12-12) */
   --text-tytul--line-height: 1.08;
-  --text-model: clamp(3.25rem, 2rem + 5vw, 6.5rem);
-  --text-model--line-height: 0.92;
+  /* Nazwa modelu w h1 strony modelu: lekka jak h1 głównej (400), tylko trochę większa (do 64 px zamiast 104 px w 900). */
+  --text-model: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+  --text-model--line-height: 1;
 
   /* Promienie według ról: pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (bieżniki), płyta 32 (płyty
      sekcji i modelu), zdjęcie 16 (kadry z filmu, siedziba), stopka 40 (górne rogi); 0 dla tabel i linii. */
