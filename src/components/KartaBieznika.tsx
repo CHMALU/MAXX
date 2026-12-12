@@ -8,7 +8,7 @@ import { pokazRozmiar, porzadekRozmiarow } from "@/lib/format";
 
 /**
  * Karta bieżnika (element podpisowy ze starej strony): ciemna karta r20 ze światłem w rogu, nazwa i oś u góry,
- * rozmiary, a bieżnik wychodzi z dolnej części karty i jest cięty jej prawą i dolną krawędzią.
+ * rozmiary, a bieżnik wypełnia dół karty jak w 2023 i jest cięty jej bokami i dolną krawędzią.
  * Część tekstowa ma stałą minimalną wysokość, a bieżnik stały slot przy dole karty, więc w siatce wszystkie
  * bieżniki mają tę samą wielkość i stoją na tej samej wysokości. Górna krawędź zdjęcia (prosto ucięty kadr,
  * w MF4550 i MT3590 z jasnym tłem) wygasa maską. `maly`: wariant do „Inne bieżniki” na stronie modelu.
@@ -39,15 +39,16 @@ export function KartaBieznika({ m, j, maly = false }: { m: Model; j: Jezyk; maly
         )}
         {!maly && w.length > 0 && <p className="mt-1 text-maly">{w.join(", ")}</p>}
       </div>
-      {/* Bieżnik: stały slot przy dole karty; zdjęcie od 14 % szerokości w prawo i w dół, poza krawędzie karty
-          (overflow-hidden je tnie). */}
-      <div className={`relative mt-auto shrink-0 ${maly ? "h-28" : "h-36 sm:h-44 lg:h-52"}`}>
+      {/* Bieżnik: stały slot przy dole karty. Duża karta: zdjęcie 140 % szerokości karty, od lewej krawędzi i trochę
+          ponad slotem (wygaszona góra wchodzi pod tekst), więc bieżnik wypełnia dół karty, a nie tylko prawy dolny
+          róg; boki i dół tnie overflow-hidden karty. Mała karta (strona modelu): od 14 % szerokości w prawo i w dół. */}
+      <div className={`relative mt-auto shrink-0 ${maly ? "h-28" : "h-36 sm:h-44 lg:h-48"}`}>
         <Obraz
           nazwa={m.obraz}
           alt=""
-          sizes={maly ? "12rem" : "(min-width: 76rem) 19rem, (min-width: 64rem) 24vw, 48vw"}
-          className={`absolute top-1 left-[14%] h-auto w-[108%] max-w-none [mask-image:linear-gradient(to_bottom,transparent,#000_24%)] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 ${
-            maly ? "" : "sm:top-2"
+          sizes={maly ? "12rem" : "(min-width: 76rem) 24rem, (min-width: 64rem) 32vw, 66vw"}
+          className={`absolute h-auto max-w-none [mask-image:linear-gradient(to_bottom,transparent,#000_24%)] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 ${
+            maly ? "top-1 left-[14%] w-[108%]" : "-top-6 left-[-12%] w-[140%] sm:-top-8 lg:-top-10"
           }`}
         />
       </div>
