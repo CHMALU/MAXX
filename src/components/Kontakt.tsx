@@ -56,7 +56,8 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
             <address className="not-italic">
               <span className="font-bold text-tekst">{sierotki(IMPORTER.nazwa)}</span>
               <br />
-              {IMPORTER.ulica}, {IMPORTER.kodMiasto}
+              {/* Kod pocztowy bez łamania po łączniku („68-/200”). */}
+              {IMPORTER.ulica}, <span className="whitespace-nowrap">{IMPORTER.kodMiasto}</span>
               {slownik(j).kraj}
             </address>
             <a

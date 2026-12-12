@@ -14,7 +14,8 @@ export function Stopka({ j }: { j: Jezyk }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
           <img src="/logo.svg" alt="MÄXX" width={166} height={30} className="h-6 w-auto" />
           <p className="mt-5 max-w-[42ch]">
-            {t.stopka.importer} {sierotki(IMPORTER.nazwa)}, {IMPORTER.ulica}, {IMPORTER.kodMiasto}
+            {t.stopka.importer} {sierotki(IMPORTER.nazwa)}, {IMPORTER.ulica},{" "}
+            <span className="whitespace-nowrap">{IMPORTER.kodMiasto}</span>
             {t.kraj}.
           </p>
           <p className="mt-3 text-maly">{t.stopka.daneOpon}</p>
