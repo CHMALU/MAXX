@@ -32,3 +32,9 @@ Uwagi:
 
 | Wersja | Adres | Tryb | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | Waga |
 |---|---|---|---|---|---|---|---|---|---|
+| v2 | http://localhost:8092/ | telefon | 92 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 908 KiB |
+| v2 | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 796 KiB |
+| v2 | http://localhost:8092/opony/mt3420 | telefon | 92 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 821 KiB |
+| v2 | http://localhost:8092/opony/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 733 KiB |
+| v2 | http://localhost:8092/opony | telefon | 79 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 607 KiB |
+| v2 | http://localhost:8092/opony | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.005 | Total size was 632 KiB |
