@@ -42,7 +42,8 @@ Uwaga: kadry z twarzami pracowników (np. 1:45, 6:45 filmu) pominięte.
 ## Już w repo (v1)
 - `../obrazy/*.png` — 20 renderów bieżników (ok. 920×870, przezroczyste tło) ze starej strony (`assets/Opony/`).
 - `../oryginaly/opona-maxx.png` — opona na przezroczystym tle 2039×1343: **pierwszy ekran starej strony**.
-- `../marka/` — logo (czerwone z prospektu 2025) i znak.
+- `../marka/` — logo i znak z prospektu 2025 (czerwone; `logo-czerwone-2025.svg`), `znak-niebieski.png` do ikon
+  (v2: kolor marki niebieski z logo 2023, `public/logo.svg`).
 - Stara strona: ikony osi (`TRAILER_*.png`, `trailer_WHITE.png`), ikony etykiety (`deszcz.png`, `dzwiek.png`,
   `paliwo.png`), `3pmsf.png`, skany referencji (decyzja 12 z listy v1) — na gałęzi `legacy`.
 - Sam film (34 MB) jest na gałęzi `legacy` (`assets/MAXX.mp4`); do repo v2 nie kopiuję całego.
@@ -54,5 +55,7 @@ Uwaga: kadry z twarzami pracowników (np. 1:45, 6:45 filmu) pominięte.
 - 11 kadrów z filmu (bez `opony-w-stosie` i `opona-na-bialym-tle`) skopiowane do `../obrazy/fabryka-*.jpg`: pas
   „Z fabryki producenta” na głównej; `fabryka-hala-prasy-opony` w nagłówku `/opony`; `fabryka-opony-na-regale` jako
   plakat filmu.
+- `fabryka-hala-prasy-opony` także jako tło pierwszego ekranu: `../obrazy/hero-hala.jpg` (odbarwiony, niebieski
+  ton, rozmyty, przyciemniony; `scripts/kadr-hero.mjs`).
 - Film: `public/film/maxx-fabryka.mp4` (z `assets/MAXX.mp4`, H.264 crf 31, AAC 64k, `+faststart`, 14,5 MB).
 - Zdjęcia z prospektów: nieużyte (decyzja 3 w `docs/v2-decyzje.md`).

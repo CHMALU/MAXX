@@ -8,8 +8,8 @@ strony: „wszystko kwadratowe, kwadratowe zdjęcia, bez duszy”. v2 **unowocze
 ## Charakter starej strony (2023, zrzuty `docs/porownanie/zrzuty/stara-*`)
 | Element | Jak było | v2: zachowujemy / poprawiamy |
 |---|---|---|
-| Nastrój i kolory | prawie czarne tło `#0b0b0d`, miękkie niebieskie poświaty (koła światła) za sekcjami, biały tekst, niebieski akcent `#2C6CB8` | **zachowujemy** ciemne tło i poświaty jako światło (jak reflektor nocą); **poprawiamy**: logo i główny przycisk w czerwieni producenta 2025 (`#b4100d`, stary niebieski znak jest nieaktualny, decyzja v1), niebieski zostaje tylko jako światło (poświaty), linki są jasne z podkreśleniem |
-| Pierwszy ekran | symetryczny: hasło „Z nami każdy kilometr to bezpieczna podróż!”, „MÄXX \| Opony ciężarowe”, duża opona unosząca się na środku w ciemności | **zachowujemy** symetrię i oponę w świetle na środku (`zasoby/oryginaly/opona-maxx.png`); **poprawiamy**: h1 z tym, co to jest, hasło jako lead, wybór rozmiaru i osie pod oponą (zyski v1) |
+| Nastrój i kolory | prawie czarne tło `#0b0b0d`, miękkie niebieskie poświaty (koła światła) za sekcjami, biały tekst, niebieski akcent `#2C6CB8` | **zachowujemy** ciemne tło i poświaty jako światło (jak reflektor nocą); **zachowujemy** też niebieski MÄXX `#2c6cb8` jako kolor marki: logo z 2023, przyciski, aktywne filtry, linki `#7fb0ec` (decyzja Dawida 2026-12-12; producent w prospekcie 2025 ma logo czerwone, plik w `zasoby/marka/logo-czerwone-2025.svg`) |
+| Pierwszy ekran | symetryczny: hasło „Z nami każdy kilometr to bezpieczna podróż!”, „MÄXX \| Opony ciężarowe”, duża opona unosząca się na środku w ciemności | **zachowujemy** symetrię i oponę w świetle na środku (`zasoby/oryginaly/opona-maxx.png`); **poprawiamy**: h1 z tym, co to jest, hasło jako lead, wybór rozmiaru pod oponą (zysk v1), za oponą kadr hali z filmu producenta w nocnym tonie (jak film na pierwszym ekranie starej strony) |
 | Bieżniki | ciemne karty r12, nazwa + oś u góry, zbliżenie bieżnika wychodzi poza dolną krawędź karty (ucięte przez nią), filtr osi okrągłymi ikonami ciężarówki | **zachowujemy** karty z bieżnikiem ciętym krawędzią i filtr osi z piktogramami; **poprawiamy**: karty pionowe (nie kwadraty), rozmiary na karcie, filtr dostępny z klawiatury |
 | Film | film producenta z fabryki (7 min, 35 MB) na pierwszym ekranie | **poprawiamy**: kadry z filmu jako przesuwający się pas zdjęć (jeden zaplanowany ruch) + film na żądanie (`preload="none"`, mniejszy plik) |
 | Pismo | Lato: nagłówki 700 białe, tekst szary | **zachowujemy** Lato (Łukasz Dziedzic; cyfry równej szerokości, `skan.py font`); **poprawiamy** kontrast tekstu ≥ 4,5:1 |
@@ -40,11 +40,11 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
 ## Tokeny (źródło prawdy: `src/app/globals.css`, `@theme`)
 - Kolory: noc `#0b0c10` (tło), płyta `#14161c`, płyta-2 `#1c1f27` (karty), linia `#2a2e38`, tekst `#f3f4f6`,
   cichy `#a8adb8` (≥ 7:1 na nocy), światło `#2c6cb8` (poświaty, tylko jako gradient radialny o niskiej
-  nieprzezroczystości), światło jasne `#7fb0ec` (tylko odblask pod oponą), czerwień MÄXX `#b4100d` (logo, główny przycisk z białym tekstem 6,9:1;
-  najechanie `#c9150f`), czerwień jasna `#ea5a4f` do drobnych oznaczeń na ciemnym (≥ 4,5:1 także na płycie-2;
-  `#e0453c` miał tylko 4,0:1 na kartach), obrys pól i pigułek `#6c7280` (≥ 3:1 na płycie-2), stopka `#07080a`
-  (ciemniejsza od nocy). Klasy UE tylko przy wartościach. Linki w tekście: kolor tekstu z podkreśleniem
-  (`decoration-cichy`, przy najechaniu jaśniejsze); fokus: obrys 3 px w kolorze tekstu.
+  nieprzezroczystości), niebieski MÄXX `#2c6cb8` (marka: logo, przyciski i aktywne filtry z białym tekstem 5,3:1;
+  najechanie `#3374c4`, 4,7:1), niebieski jasny `#7fb0ec` do tekstu na ciemnym: linki, fokus, „nowość” (≥ 7,3:1 na
+  płycie-2), obrys pól i pigułek `#6c7280` (≥ 3:1 na płycie-2), stopka `#07080a`
+  (ciemniejsza od nocy). Klasy UE tylko przy wartościach. Linki w tekście: niebieski jasny `#7fb0ec`
+  z podkreśleniem; fokus: obrys 3 px niebieski jasny.
 - Pismo: Lato 400/700/900 (tekst 400, nagłówki 700, liczby i nazwy modeli 900 jak w logo). Cyfry równej
   szerokości z kroju.
 - Promienie według ról: pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (karty bieżników), płyta 32 (płyta
@@ -53,7 +53,7 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
 
 ## Wyjątki od anty-listy (świadome)
 - Prawie czarne tło i niebieskie poświaty: to charakter starej strony marki (zachowany na prośbę właściciela),
-  nie odruch; akcent jest czerwienią producenta, nie „kwaśnym” kolorem.
+  nie odruch; akcent to niebieski z logo marki 2023, ten sam co światło, nie „kwaśny” kolor.
 - Ruch: przesuwający się pas kadrów z fabryki (jeden, z pauzą, zatrzymaniem poza ekranem, reduced-motion).
 
 ## Nie tego
@@ -89,3 +89,10 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
   z podkreśleniem, fokus w kolorze tekstu. Pierwszy ekran bez pigułek osi (filtr osi jest tuż pod nim), mniejsza
   opona na telefonie. Karty bieżników: stała minimalna wysokość tekstu i stały slot bieżnika przy dole karty,
   górna krawędź zdjęcia wygaszona maską. Źródła danych pod tabelami, nie w nagłówkach.
+- 2026-12-12 (uwagi Dawida): **niebieski wraca jako kolor marki** (logo 2023, przyciski, aktywne stany, linki):
+  Dawid kojarzy MÄXX z niebieskim, czerwono-pomarańczowy mu nie pasuje; czerwień 2025 zostaje tylko w zasobach.
+  **Pierwszy ekran jako baner**: za oponą kadr hali z filmu producenta (aleja z rzędem pras biegnie do środka,
+  opona stoi na niej), odbarwiony do niebieskiego tonu nocy i rozmyty, bo kadr ma tylko 720 px.
+  **h1 w Lato 400, do 56 px zamiast 72 px w 700**: na zdjęciu hali gruby napis był toporny, a cienki, spokojny
+  nagłówek nad mocnym obrazem to wzorzec dobrych stron (wniosek 8) i echo cienkiego „MÄXX” ze starej strony;
+  grubość niosą nazwy modeli i liczby (900).

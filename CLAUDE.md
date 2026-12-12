@@ -30,7 +30,9 @@ A report that something is fixed is not evidence: verify with a screenshot, a sc
 
 Wyjątki projektu (v2, `docs/design/kierunek.md`): prawie czarne tło `#0b0c10` i niebieskie poświaty (tylko gradienty
 radialne o niskiej nieprzezroczystości) to charakter starej strony marki z 2023, zachowany na prośbę właściciela;
-akcent to czerwień MÄXX (`#b4100d` z logo 2025) na logo i głównym przycisku, nie dla błędów. Promienie według ról:
+kolor marki i akcji to niebieski MÄXX z logo 2023 (`#2c6cb8`: logo, przyciski, aktywne filtry; `#7fb0ec`: linki
+i fokus), ten sam co światło poświat (decyzja Dawida; czerwone logo 2025 tylko w `zasoby/marka`). Pierwszy ekran:
+kadr hali z filmu producenta w nocnym tonie (`scripts/kadr-hero.mjs`) za oponą. Promienie według ról:
 pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (bieżniki), płyta 32, zdjęcie 16, stopka 40 (górne rogi);
 0 tylko w tabelach i liniach. Element podpisowy: opona w świetle na środku pierwszego ekranu i karty z bieżnikiem
 ciętym krawędzią karty. Jeden ruch na stronie: pas kadrów z fabryki (pauza, poza ekranem stoi, reduced motion).

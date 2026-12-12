@@ -20,11 +20,11 @@
 - `scripts/` — `obrazy.mjs` (sharp), `po-buildzie.mjs` (linki, title, description, canonical, h1),
   `apache-test.sh` (Docker httpd + test `.htaccess`, w tym 20 starych adresów modeli), `zrzuty.mjs`
   (Playwright + axe), `zachowanie.mjs` (filtr osi, pas, film, reduced motion), `lighthouse.mjs`, `og.py` (OG
-  i ikony), `wdrozenie.sh` (wydania, kopia, powrót, `--dry-run`), `porownanie.sh` + `porownanie.mjs` (stara, v1, v2
+  i ikony), `kadr-hero.mjs` (tło pierwszego ekranu z kadru filmu), `wdrozenie.sh` (wydania, kopia, powrót, `--dry-run`), `porownanie.sh` + `porownanie.mjs` (stara, v1, v2
   obok siebie). Przeglądarki (zrzuty, Lighthouse, zachowanie) uruchamiaj po jednej naraz.
 - `public/.htaccess` — adresy bez `.html`, 301 ze starych adresów (`/MD5250` → `/opony/md5250`), cache, 404.
-- `zasoby/` — `obrazy/` (bieżniki ze starej strony, opona bez cienia, siedziba, 11 kadrów z filmu `fabryka-*`),
-  `oryginaly/` (opona z cieniem), `marka/` (logo i M), `biblioteka/` (wszystkie materiały marki z opisem, README).
+- `zasoby/` — `obrazy/` (bieżniki ze starej strony, opona bez cienia, siedziba, 11 kadrów z filmu `fabryka-*`,
+  `hero-hala` z `kadr-hero.mjs`), `oryginaly/` (opona z cieniem), `marka/` (logo, M, czerwone logo 2025, niebieski znak do ikon), `biblioteka/` (wszystkie materiały marki z opisem, README).
 - `public/film/maxx-fabryka.mp4` — film producenta (7 min) skompresowany ffmpeg: H.264 crf 31, AAC 64k, faststart.
 - `docs/` — `SPEC.md`, `PLAN.md`, `PLAN-v2.md`, `v2-decyzje.md`, `dane-roznice.md`, `design/kierunek.md`, `zrzuty/`,
   `porownanie/` (zrzuty trzech wersji i strona `index.html`), `lighthouse/`.
