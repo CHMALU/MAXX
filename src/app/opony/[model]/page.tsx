@@ -27,6 +27,9 @@ export const generateStaticParams = () => MODELE.map((m) => ({ model: m.slug }))
 
 type Props = { params: Promise<{ model: string }> };
 
+// Parametry z długą wartością: na telefonie na całą szerokość płyty, reszta w dwóch kolumnach.
+const DLUGIE = new Set(["Rozmiary", "Rozmiar", "Pogłębianie bieżnika", "Bieżnikowanie", "Nośność"]);
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = znajdz((await params).model);
   if (!m) return {};
@@ -139,9 +142,9 @@ export default async function StronaModelu({ params }: Props) {
             <h2 id="parametry" className="text-wiekszy font-bold">
               Parametry
             </h2>
-            <dl className="mt-5 grid gap-x-8 gap-y-5 border-t border-linia pt-5 sm:grid-cols-2">
+            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-linia pt-5 sm:gap-x-8">
               {parametry.map(([n, w]) => (
-                <div key={n}>
+                <div key={n} className={DLUGIE.has(n) ? "max-sm:col-span-2" : undefined}>
                   <dt className="text-maly text-cichy">{n}</dt>
                   <dd className="mt-0.5 font-bold">{w}</dd>
                 </div>
