@@ -44,19 +44,20 @@ export function StronaRozmiarow({ j }: { j: Jezyk }) {
   return (
     <>
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        {/* Nagłówek: kadr z fabryki w ramie r32 po prawej i płyta z tytułem, która zachodzi na jego lewą część,
-            wyrównana do górnej i dolnej krawędzi kadru. Telefon: kadr, a pod nim tytuł bez płyty. */}
-        <header className="relative mt-3 grid md:mt-4 md:grid-cols-12">
-          <div className="relative overflow-hidden rounded-zdjecie md:col-span-8 md:col-start-5 md:row-start-1 md:aspect-[16/9] md:self-stretch md:rounded-plyta">
+        {/* Nagłówek (od md): jedna płyta r32 ze światłem w rogu; kadr z fabryki zajmuje prawe 2/3 (md: połowę) i wygasa maską
+            w stronę tytułu, więc nie ma krawędzi zdjęcia ani półprzezroczystej płyty nad nim. Tytuł stoi na samej
+            płycie (pod tekstem zdjęcie jest w pełni wygaszone). Telefon: kadr r16, a pod nim tytuł bez płyty. */}
+        <header className="relative mt-3 md:mt-4 md:flex md:aspect-[8/3] md:overflow-hidden md:rounded-plyta md:plyta-swiatlo">
+          <div className="relative overflow-hidden rounded-zdjecie md:absolute md:inset-y-0 md:right-0 md:w-1/2 md:rounded-none lg:w-2/3 md:[mask-image:linear-gradient(to_right,transparent_18%,#000_62%)]">
             <Obraz
               nazwa="fabryka-hala-prasy-opony"
               alt={t.rozmiary.altHali}
-              sizes="(min-width: 76rem) 48rem, (min-width: 48rem) 66vw, 92vw"
+              sizes="(min-width: 76rem) 48rem, (min-width: 64rem) 64vw, (min-width: 48rem) 46vw, 92vw"
               priorytet
-              className="aspect-[5/2] h-auto w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
+              className="aspect-[5/2] h-auto w-full object-cover md:aspect-auto md:h-full"
             />
           </div>
-          <div className="relative z-10 pt-6 md:col-span-6 md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-center md:rounded-plyta md:bg-plyta/95 md:px-10 md:py-10">
+          <div className="relative pt-6 md:flex md:w-3/5 md:flex-col md:justify-center md:px-10 md:py-10 lg:w-1/2">
             <h1 className="text-tytul font-normal tracking-[-0.005em]">{t.rozmiary.h1}</h1>
             <p className="mt-3 max-w-[44ch] text-cichy md:mt-4 md:text-wiekszy">{t.rozmiary.lead}</p>
           </div>
