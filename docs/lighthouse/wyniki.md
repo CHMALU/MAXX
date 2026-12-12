@@ -52,3 +52,12 @@ Uwagi v2:
 | v2 po 2. przeglądzie | http://localhost:8092/opony | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 633 KiB |
 | v2 po 2. przeglądzie | http://localhost:8092/opony/mt3420 | telefon | 98 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 823 KiB |
 | v2 po 2. przeglądzie | http://localhost:8092/opony/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 734 KiB |
+| i18n | http://localhost:8092/en | telefon | 98 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 958 KiB |
+| i18n | http://localhost:8092/en | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 836 KiB |
+| i18n | http://localhost:8092/de/reifen/mt3420 | telefon | 98 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 850 KiB |
+| i18n | http://localhost:8092/de/reifen/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 761 KiB |
+| i18n | http://localhost:8092/ | telefon | 96 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 911 KiB |
+| i18n | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 836 KiB |
+
+Uwagi i18n (2026-12-12): pomiar przy load average 13–14 na 16 rdzeniach (równolegle inne sesje). Główna pl na telefonie
+96 przy LCP 1,3 s jak w poprzednim pomiarze (różnica z TBT przy obciążeniu); SEO 100 na /en, /de/reifen/mt3420 i /.
