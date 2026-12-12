@@ -20,7 +20,7 @@ import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
 import { pokazRozmiar, porzadekRozmiarow, pozycji, rozmiarow, zakresObreczy } from "@/lib/format";
 import { sierotki } from "@/lib/typografia";
-import { STRONA, ZRODLO_DANYCH, ZRODLO_MASY } from "@/lib/strona";
+import { IMPORTER, STRONA, ZRODLO_DANYCH, ZRODLO_MASY } from "@/lib/strona";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => MODELE.map((m) => ({ model: m.slug }));
@@ -134,7 +134,7 @@ export default async function StronaModelu({ params }: Props) {
 
           <section
             aria-labelledby="parametry"
-            className="order-3 px-6 pt-6 pb-9 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:border-l md:border-linia md:px-12 md:py-12"
+            className="order-3 flex flex-col px-6 pt-6 pb-9 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:border-l md:border-linia md:px-12 md:py-12"
           >
             <h2 id="parametry" className="text-wiekszy font-bold">
               Parametry
@@ -150,6 +150,20 @@ export default async function StronaModelu({ params }: Props) {
             <p className="mt-6 border-t border-linia pt-4 text-maly text-cichy">
               Źródło: {m.zrodlo ?? ZRODLO_DANYCH}
               {wiersze.some((r) => r.masa != null) ? `; masa: ${ZRODLO_MASY}` : ""}.
+            </p>
+            <p className="mt-auto flex flex-wrap gap-3 pt-8">
+              <a
+                href={IMPORTER.telefony[0].href}
+                className="inline-flex min-h-12 items-center gap-2 rounded-pigulka bg-marka px-6 font-bold text-bialy tabular-nums transition-colors hover:bg-marka-hover max-sm:w-full max-sm:justify-center"
+              >
+                <span className="font-normal">Zapytaj:</span> {IMPORTER.telefony[0].wyswietl}
+              </a>
+              <a
+                href="#rozmiary"
+                className="inline-flex min-h-12 items-center rounded-pigulka border border-linia-mocna px-6 font-bold transition-colors hover:border-tekst max-sm:w-full max-sm:justify-center"
+              >
+                Tabela rozmiarów
+              </a>
             </p>
           </section>
 
