@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { MODELE } from "@/dane/modele";
-import { OS_ID, czyWszystkie, obrecz, wszystkieRozmiary } from "@/dane/pomocnicze";
-import type { Os } from "@/dane/typy";
+import { czyWszystkie, obrecz, wszystkieRozmiary } from "@/dane/pomocnicze";
 import { Obraz } from "@/components/Obraz";
-import { PigulkaOsi, PrzegladOsi } from "@/components/PrzegladOsi";
+import { PrzegladOsi } from "@/components/PrzegladOsi";
 import { WyborRozmiaru } from "@/components/WyborRozmiaru";
 import { PlytaRozmiarow } from "@/components/PlytaRozmiarow";
 import { ZFabryki } from "@/components/ZFabryki";
@@ -19,9 +18,9 @@ export const metadata: Metadata = {
 const rozmiary = wszystkieRozmiary();
 const obrecze = [...new Set(rozmiary.map((r) => obrecz(r.rozmiar)))].sort((a, b) => parseFloat(a) - parseFloat(b));
 const liczbaRozmiarow = new Set(rozmiary.map((r) => r.rozmiar)).size;
-const OSIE_START: Os[] = ["prowadząca", "napędowa", "naczepa"];
 
-// Pierwszy ekran jak na starej stronie: symetria, opona w świetle na środku, a pod nią wybór rozmiaru i osie.
+// Pierwszy ekran jak na starej stronie: symetria, opona w świetle na środku, a pod nią wybór rozmiaru. Osie wybiera
+// się w filtrze nad kartami tuż poniżej (i w nawigacji), więc pierwszy ekran ich nie powtarza.
 export default function StronaGlowna() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -50,14 +49,14 @@ export default function StronaGlowna() {
           </p>
 
           {/* Opona w świetle: poświata za nią, miękki cień i odblask na „podłodze”. */}
-          <div className="relative mx-auto mt-6 w-[13.5rem] md:mt-8 md:w-[18.5rem]">
+          <div className="relative mx-auto mt-5 w-[10.5rem] sm:w-[13.5rem] md:mt-8 md:w-[18.5rem]">
             <div
               aria-hidden="true"
               className="absolute top-[55%] left-1/2 size-[240%] -translate-1/2 poswiata-opona"
             />
             <div
               aria-hidden="true"
-              className="absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-link)_22%,transparent),transparent)]"
+              className="absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-swiatlo-jasne)_22%,transparent),transparent)]"
             />
             <div
               aria-hidden="true"
@@ -66,24 +65,15 @@ export default function StronaGlowna() {
             <Obraz
               nazwa="opona-maxx"
               alt="Opona ciężarowa MÄXX z napisem marki na boku"
-              sizes="(min-width: 48rem) 18.5rem, 13.5rem"
+              sizes="(min-width: 48rem) 18.5rem, (min-width: 40rem) 13.5rem, 10.5rem"
               priorytet
               className="relative h-auto w-full"
             />
           </div>
 
-          <div className="mt-9 md:mt-11">
+          <div className="mt-7 md:mt-11">
             <WyborRozmiaru />
           </div>
-          <nav aria-label="Bieżniki na oś" className="mt-4">
-            <ul className="mx-auto grid max-w-[26rem] grid-cols-3 gap-2 sm:flex sm:max-w-none sm:justify-center sm:gap-3">
-              {OSIE_START.map((o) => (
-                <li key={o}>
-                  <PigulkaOsi os={o} href={`#${OS_ID[o]}`} pionowa />
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </section>
 

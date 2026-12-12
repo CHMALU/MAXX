@@ -8,29 +8,13 @@ import { odmiana } from "@/lib/format";
 
 const OSIE_FILTRA: Os[] = ["prowadząca", "napędowa", "naczepa"];
 
-/** Pigułka osi z piktogramem (filtr w sekcji bieżników i skróty w pierwszym ekranie). */
-export function PigulkaOsi({
-  os,
-  href,
-  filtr,
-  liczba,
-  pionowa = false,
-}: {
-  os: Os;
-  href: string;
-  filtr?: string;
-  liczba?: number;
-  pionowa?: boolean;
-}) {
+/** Pigułka osi z piktogramem (filtr w sekcji bieżników). */
+function PigulkaOsi({ os, href, filtr, liczba }: { os: Os; href: string; filtr?: string; liczba?: number }) {
   return (
     <a
       href={href}
       data-filtr={filtr}
-      className={`flex min-h-12 items-center justify-center gap-x-2.5 border border-linia-mocna bg-plyta-2/70 font-bold whitespace-nowrap transition-colors hover:border-tekst ${
-        pionowa
-          ? "flex-col gap-y-1 rounded-karta px-2 py-3 text-maly sm:flex-row sm:rounded-pigulka sm:px-5 sm:py-0 sm:text-tresc"
-          : "rounded-pigulka px-4 sm:px-5"
-      }`}
+      className="flex min-h-12 items-center justify-center gap-x-2.5 rounded-pigulka border border-linia-mocna bg-plyta-2/70 px-4 font-bold whitespace-nowrap transition-colors hover:border-tekst sm:px-5"
     >
       <PiktogramOsi os={os} className="h-6 w-auto shrink-0" />
       <span>
