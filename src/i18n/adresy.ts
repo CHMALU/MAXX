@@ -59,7 +59,7 @@ export const PARAMETRY: Record<Jezyk, { rozmiar: string; os: string; obrecz: str
 export const OS_W_ADRESIE: Record<Jezyk, Record<Os, string>> = {
   pl: { prowadząca: "prowadząca", napędowa: "napędowa", naczepa: "naczepa", wszystkie: "wszystkie" },
   en: { prowadząca: "steer", napędowa: "drive", naczepa: "trailer", wszystkie: "all-positions" },
-  de: { prowadząca: "vorderachse", napędowa: "hinterachse", naczepa: "trailer", wszystkie: "alle-positionen" },
+  de: { prowadząca: "lenkachse", napędowa: "antriebsachse", naczepa: "trailer", wszystkie: "alle-positionen" },
 };
 
 /** Rozmiar w adresie filtra: „315/80R22.5” ↔ „315-80r22-5” (/opony?rozmiar=315-80r22-5). */
@@ -89,7 +89,7 @@ export const KOTWICE: Record<
   de: {
     tresc: "inhalt",
     biezniki: "profile",
-    osie: { prowadząca: "vorderachse", napędowa: "hinterachse", naczepa: "trailer", wszystkie: "alle-positionen" },
+    osie: { prowadząca: "lenkachse", napędowa: "antriebsachse", naczepa: "trailer", wszystkie: "alle-positionen" },
     rozmiary: "groessen",
     legenda: "kennzeichnung",
     kontakt: "kontakt",

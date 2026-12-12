@@ -15,9 +15,11 @@ function PigulkaOsi({ os, napis, href, filtr, liczba }: { os: Os; napis: string;
     <a
       href={href}
       data-filtr={filtr}
-      className="flex min-h-12 items-center justify-center gap-x-2.5 rounded-pigulka border border-linia-mocna bg-plyta-2/70 px-4 font-bold whitespace-nowrap transition-colors hover:border-tekst sm:px-5"
+      className="flex min-h-12 items-center justify-center gap-x-2 rounded-pigulka border border-linia-mocna bg-plyta-2/70 px-3 text-center leading-tight font-bold transition-colors hover:border-tekst max-sm:text-maly sm:gap-x-2.5 sm:px-5 sm:whitespace-nowrap"
     >
-      <PiktogramOsi os={os} className="h-6 w-auto shrink-0" />
+      {/* Telefon: mniejszy piktogram i pismo, żeby „Antriebsachse 7” zmieściło się w połowie szerokości ekranu;
+          na węższych ekranach napis łamie się w pigułce (miękkie dzielenie w de). */}
+      <PiktogramOsi os={os} className="h-5 w-auto shrink-0 sm:h-6" />
       <span>
         {napis}
         {liczba != null && <span className="ml-1.5 font-normal tabular-nums">{liczba}</span>}

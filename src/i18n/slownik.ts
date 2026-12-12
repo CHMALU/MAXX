@@ -1,8 +1,9 @@
 // Słownik interfejsu: pl (tekst jak przed wersjami językowymi), en, de. Bez danych opon (tłumaczenia opisów modeli są
 // w src/dane/modele-tlumaczenia.ts), więc wolno go importować w komponentach klienta.
-// Terminy niemieckie z prospektów producenta (MÄXX Prospekt 2024 D, 2025 DE): Vorderachse, Hinterachse, Trailer,
-// alle Positionen, Profiltiefe, Nachschneiden, Runderneuerung, Traglast, Winterreifen, Kennung, Fern-/Nahverkehr,
-// Baustelle. Angielskie: terminy branżowe (steer/drive axle, trailer, load index, EU tyre label), prospektu en nie ma.
+// Terminy niemieckie: pozycje osi branżowo Lenkachse (prowadząca) i Antriebsachse (napędowa), choć prospekt producenta
+// (MÄXX Prospekt 2024 D, 2025 DE) pisze Vorderachse/Hinterachse; z prospektu: Trailer, alle Positionen, Profiltiefe,
+// Nachschneiden, Runderneuerung, Traglast, Winterreifen, Fern-/Nahverkehr, Baustelle. Jedno słowo „Kennzeichnung”
+// (prospekt: „M+S-/3PMSF-Kennung”), łącznik w złożeniach z marką („MÄXX-Reifen”, „MÄXX-Herstellerprospekt”). Angielskie: terminy branżowe (steer/drive axle, trailer, load index, EU tyre label), prospektu en nie ma.
 // Teksty en i de do przejrzenia przez native speakera z branży (docs/v2-decyzje.md).
 import type { Os } from "@/dane/typy";
 import { dwieFormy, odmiana } from "@/lib/format";
@@ -487,14 +488,14 @@ const de: Slownik = {
   kraj: ", Polen",
 
   os: {
-    nazwa: { prowadząca: "Vorderachse", napędowa: "Hinterachse", naczepa: "Trailer", wszystkie: "alle Positionen" },
-    krotko: { prowadząca: "Vorderachse", napędowa: "Hinterachse", naczepa: "Trailer", wszystkie: "Alle Positionen" },
+    nazwa: { prowadząca: "Lenkachse", napędowa: "Antriebsachse", naczepa: "Trailer", wszystkie: "alle Positionen" },
+    krotko: { prowadząca: "Lenkachse", napędowa: `Antriebs${S}achse`, naczepa: "Trailer", wszystkie: "Alle Positionen" },
   },
   osieW: (osie) => lista(osie.map((o) => de.os.nazwa[o]), "und"),
 
   meta: {
-    tytul: "MÄXX LKW-Reifen",
-    opis: "MÄXX LKW-Reifen für Vorderachse, Hinterachse und Trailer: Größen, Lastindex, Profiltiefe und EU-Reifenlabel. Importeur in Polen: Hurtownia Ogumienia i Szyb Chmal in Żary.",
+    tytul: "MÄXX-LKW-Reifen",
+    opis: "MÄXX-LKW-Reifen für Lenkachse, Antriebsachse und Trailer: Größen, Lastindex, Profiltiefe und EU-Reifenlabel. Importeur in Polen: Hurtownia Ogumienia i Szyb Chmal in Żary.",
     kategoria: "LKW-Reifen",
   },
   przejdzDoTresci: "Zum Inhalt springen",
@@ -509,7 +510,7 @@ const de: Slownik = {
 
   stopka: {
     importer: "Importeur in Polen:",
-    daneOpon: "Reifendaten: MÄXX Herstellerprospekte 2024 und 2025.",
+    daneOpon: "Reifendaten: MÄXX-Herstellerprospekte 2024 und 2025.",
     wszystkieRozmiary: "Alle Größen",
     mapa: "Anfahrt",
     biezniki: "Profile nach Achse",
@@ -518,7 +519,7 @@ const de: Slownik = {
   kontakt: {
     tytul: "Kontakt zum Importeur",
     tekst: (importer) =>
-      `Importeur der MÄXX Reifen in Polen ist ${importer} mit Sitz in Żary. Sie erreichen den Importeur telefonisch oder per E-Mail.`,
+      `Importeur der MÄXX-Reifen in Polen ist ${importer} mit Sitz in Żary. Sie erreichen den Importeur telefonisch oder per E-Mail.`,
     telefony: ["Festnetz", "Mobil"],
     altSiedziby:
       "Gebäude der Firma Chmal in der ul. Gospodarcza in Żary: Servicehalle mit sechs Toren und Kundenbüro",
@@ -529,13 +530,13 @@ const de: Slownik = {
   wyborRozmiaru: { etykieta: "Größe von der Reifenflanke", podpowiedz: "Reifengröße wählen", pokaz: "Anzeigen" },
 
   glowna: {
-    h1: "MÄXX LKW-Reifen",
+    h1: "MÄXX-LKW-Reifen",
     lead: (modeli, rozmiarow) => [
-      `${de.biezniki(modeli)} für Vorderachse, Hinterachse und Trailer, ${de.rozmiarow(rozmiarow)} für Felgen `,
+      `${de.biezniki(modeli)} für Lenkachse, Antriebsachse und Trailer, ${de.rozmiarow(rozmiarow)} für Felgen `,
       "",
     ],
-    zimowe: ", alle mit M+S- und 3PMSF-Kennung",
-    altOpony: "MÄXX LKW-Reifen mit Markenschriftzug auf der Flanke",
+    zimowe: ", alle mit M+S- und 3PMSF-Kennzeichnung",
+    altOpony: "MÄXX-LKW-Reifen mit Markenschriftzug auf der Flanke",
   },
 
   przegladOsi: {
@@ -557,8 +558,8 @@ const de: Slownik = {
   fabryka: {
     tytul: "Aus dem Werk des Herstellers",
     tekst:
-      "Gummimischung, Reifenaufbau auf der Trommel, Vulkanisationspressen, Lager und Versand in Containern: Bilder aus dem Film des MÄXX Reifenherstellers.",
-    film: "Film des MÄXX Reifenherstellers",
+      "Gummimischung, Reifenaufbau auf der Trommel, Vulkanisationspressen, Lager und Versand in Containern: Bilder aus dem Film des MÄXX-Reifenherstellers.",
+    film: "Film des MÄXX-Reifenherstellers",
     podpis: "Bilder aus dem Film des Herstellers",
     obejrzyj: "Film ansehen",
     czas: `(7${N}Min.)`,
@@ -586,17 +587,17 @@ const de: Slownik = {
   },
 
   zrodla: {
-    danych: "MÄXX Herstellerprospekt 2025 (Stand: 09-2025)",
+    danych: "MÄXX-Herstellerprospekt 2025 (Stand: 09/2025)",
     masy: "Angaben des Importeurs von 2023 (nicht im Prospekt)",
   },
 
   rozmiary: {
     tytul: "LKW-Reifengrößen",
     opis: (obrecze) =>
-      `Alle Größen der MÄXX LKW-Reifen in einer Tabelle: Felgen ${obrecze}, Achse, Lastindex, Profiltiefe und EU-Reifenlabel.`,
-    ogTytul: "MÄXX LKW-Reifengrößen",
-    h1: "MÄXX Reifengrößen",
-    lead: `Alle MÄXX Reifen in einer Tabelle. Die Größe steht auf der Reifenflanke, z.${N}B. 315/80${N}R22.5.`,
+      `Alle Größen der MÄXX-LKW-Reifen in einer Tabelle: Felgen ${obrecze}, Achse, Lastindex, Profiltiefe und EU-Reifenlabel.`,
+    ogTytul: "MÄXX-LKW-Reifengrößen",
+    h1: "MÄXX-Reifengrößen",
+    lead: `Alle MÄXX-Reifen in einer Tabelle. Die Größe steht auf der Reifenflanke, z.${N}B. 315/80${N}R22.5.`,
     altHali:
       "Werkshalle des Herstellers: Reihe von Vulkanisationspressen und Reifen an der Linie (Bild aus dem Film des Herstellers)",
     zrodlo: (danych, masy) => `Datenquelle: ${danych}; MT3590 nach dem Prospekt 2024; Gewicht: ${masy}.`,
@@ -609,8 +610,8 @@ const de: Slownik = {
     wszystkie: "alle",
     pokazWszystkie: "Alle anzeigen",
     jakCzytac: "So lesen Sie die Kennzeichnung",
-    brak: "Keine MÄXX Reifen für diese Auswahl.",
-    podpis: (c) => `MÄXX Reifen für Felge ${c}`,
+    brak: "Keine MÄXX-Reifen für diese Auswahl.",
+    podpis: (c) => `MÄXX-Reifen für Felge ${c}`,
   },
 
   tabela: {
@@ -639,7 +640,7 @@ const de: Slownik = {
       rozmiar: "Größe",
       rozmiary: "Größen",
       glebokosc: "Profiltiefe",
-      oznaczenia: "Kennung",
+      oznaczenia: "Kennzeichnung",
       zimowa: "Winterreifen",
       zimowaTak: "ja (Symbol im Prospekt)",
       nosnosc: "Traglast",
@@ -647,7 +648,7 @@ const de: Slownik = {
       poglebianie: "Nachschneiden",
       poglebianieWartosc: (g, s, p) => `Tiefe ${g}${N}mm, Breite ${s}${N}mm, Radius ${p}${N}mm`,
       bieznikowanie: "Runderneuerung",
-      bieznikowanieWartosc: "bis zu zweimal (gilt für alle MÄXX Reifen)",
+      bieznikowanieWartosc: "bis zu zweimal (gilt für alle MÄXX-Reifen)",
     },
     wyrozniki: "Merkmale",
     zapytaj: "Anfrage:",

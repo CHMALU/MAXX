@@ -23,9 +23,10 @@ export function Naglowek({ j }: { j: Jezyk }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
           <img src="/logo.svg" alt="" width={166} height={30} className="h-5 w-auto max-[24rem]:h-4 md:h-6" />
         </Link>
-        {/* Telefon: pasek 4 równych pól pod logo (mieści się na 360 px); od md: linki w jednym rzędzie. */}
+        {/* Telefon: pasek 4 pól pod logo, szerokość pola według napisu, wolne miejsce po równo (de „Antriebsachse”
+            mieści się na 360 px); od md: linki w jednym rzędzie. */}
         <nav aria-label={t.naglowek.nawigacja} className="order-3 -mx-5 w-[calc(100%+2.5rem)] md:order-none md:mx-0 md:w-auto">
-          <ul className="grid grid-cols-4 border-y border-linia text-maly md:flex md:gap-x-8 md:border-0 md:text-tresc">
+          <ul className="grid grid-cols-[repeat(4,auto)] border-y border-linia text-maly md:flex md:gap-x-8 md:border-0 md:text-tresc">
             {OSIE_NAW.map((o) => (
               <li key={o}>
                 <a

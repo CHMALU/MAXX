@@ -33,7 +33,7 @@ const JEZYKI = {
     katalog: "public/og/de",
     tytul: ["LKW-", "Reifen"],
     podtytul: (n) => `${n} Profile, Importeur in Polen`,
-    os: { prowadząca: "Vorderachse", napędowa: "Hinterachse", naczepa: "Trailer", wszystkie: "alle Positionen" },
+    os: { prowadząca: "Lenkachse", napędowa: "Antriebsachse", naczepa: "Trailer", wszystkie: "alle Positionen" },
   },
 };
 const KOLEJNOSC_OSI = ["prowadząca", "napędowa", "naczepa", "wszystkie"];

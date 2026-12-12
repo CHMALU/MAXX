@@ -173,19 +173,25 @@ ok((await s.getAttribute('[data-filtr="napedowa"]', "aria-current")) === "true",
 await s.click('[data-przeglad-osi] [data-filtr="naczepa"]');
 await s.waitForTimeout(300);
 ok(new URL(s.url()).hash === "#trailer" && (await widoczne()) === 9, `klik Trailer (en): ${new URL(s.url()).hash}, ${await widoczne()} kart (9)`);
+// de: kotwica i pigułka z terminem branżowym (Antriebsachse, nie Hinterachse z prospektu).
+await s.goto(B + "/de#antriebsachse", { waitUntil: "networkidle" });
+ok(
+  (await widoczne()) === 7 && (await s.getAttribute('[data-filtr="napedowa"]', "aria-current")) === "true" && (await s.textContent('[data-filtr="napedowa"]')).includes("Antriebs"),
+  `/de#antriebsachse: ${await widoczne()} kart (7), aria-current na „${(await s.textContent('[data-filtr="napedowa"]')).replace(/­/g, "")}”`,
+);
 
 // Lista de: filtr osi i obręczy przyciskami → adres; potem wejście z adresu (filtr wstępny i stan przycisków).
 const widoczneWiersze = (str) =>
   str.$$eval("[data-wiersz]", (r) => r.filter((x) => x.offsetParent !== null).map((x) => x.dataset.osie));
 await s.goto(B + "/de/reifen", { waitUntil: "networkidle" });
-await s.getByRole("button", { name: "Hinterachse" }).click();
+await s.getByRole("button", { name: "Antriebsachse" }).click();
 await s.getByRole("button", { name: "22,5″" }).click();
 await s.waitForTimeout(300);
 let adr = new URL(s.url());
 let wiersze = await widoczneWiersze(s);
 ok(
-  adr.searchParams.get("achse") === "hinterachse" && adr.searchParams.get("felge") === "22.5" && wiersze.length > 0 && wiersze.every((o) => o.includes("napędowa")),
-  `de: filtr Hinterachse + 22,5″ → ${adr.search}, ${wiersze.length} wierszy`,
+  adr.searchParams.get("achse") === "antriebsachse" && adr.searchParams.get("felge") === "22.5" && wiersze.length > 0 && wiersze.every((o) => o.includes("napędowa")),
+  `de: filtr Antriebsachse + 22,5″ → ${adr.search}, ${wiersze.length} wierszy`,
 );
 const wejscie = await przegl.newContext({ viewport: { width: 1440, height: 900 }, locale: "de-DE" });
 const sw = await wejscie.newPage();

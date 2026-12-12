@@ -42,7 +42,7 @@ export const ZASTOSOWANIE: Record<string, Tlumaczenie> = {
 export const ZRODLO: Record<string, Tlumaczenie> = {
   mt3590: {
     en: "MÄXX manufacturer brochure 2024 (as of 05.2024); this model is not in the 2025 brochure",
-    de: "MÄXX Herstellerprospekt 2024 (Stand: 05-2024); im Prospekt 2025 nicht enthalten",
+    de: "MÄXX-Herstellerprospekt 2024 (Stand: 05/2024); im Prospekt 2025 nicht enthalten",
   },
 };
 

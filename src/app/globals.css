@@ -179,7 +179,7 @@
 }
 
 /*
- * Filtr osi bez JS (strona główna): adres /#napedowa (/en#drive-axle, /de#hinterachse) celuje w kotwicę w sekcji
+ * Filtr osi bez JS (strona główna): adres /#napedowa (/en#drive-axle, /de#antriebsachse) celuje w kotwicę w sekcji
  * bieżników, a :has(:target) ukrywa karty innych osi i podświetla pigułkę. Działa z nawigacji, z pigułek filtra
  * i po odświeżeniu. Selektory po atrybutach data-* (te same w każdym języku), kotwice są przetłumaczone.
  */
