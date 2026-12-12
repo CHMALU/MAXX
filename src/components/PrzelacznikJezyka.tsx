@@ -21,7 +21,7 @@ export function PrzelacznikJezyka({ j, etykieta }: { j: Jezyk; etykieta: string 
               hrefLang={k}
               lang={k}
               aria-current={k === j ? "true" : undefined}
-              className="flex min-h-11 items-center px-1.5 text-maly text-cichy underline-offset-8 hover:text-tekst hover:underline aria-[current=true]:font-bold aria-[current=true]:text-tekst aria-[current=true]:underline aria-[current=true]:decoration-marka-jasna aria-[current=true]:decoration-2"
+              className="flex min-h-11 items-center px-1.5 text-maly max-[24rem]:px-1 text-cichy underline-offset-8 hover:text-tekst hover:underline aria-[current=true]:font-bold aria-[current=true]:text-tekst aria-[current=true]:underline aria-[current=true]:decoration-marka-jasna aria-[current=true]:decoration-2"
             >
               {k.toUpperCase()}
               <span className="sr-only"> {NAZWA_JEZYKA[k]}</span>

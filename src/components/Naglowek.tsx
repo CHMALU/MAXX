@@ -17,10 +17,11 @@ export function Naglowek({ j }: { j: Jezyk }) {
   const glowna = sciezka(j, GLOWNA);
   return (
     <header className="relative z-10">
-      <div className="mx-auto flex max-w-strona flex-wrap items-center gap-x-3 gap-y-1 px-5 pt-3 md:gap-x-10 md:px-8 md:py-5">
+      {/* Poniżej 384 px (np. 360) logo, telefon i języki ciaśniej, żeby zostały w jednym rzędzie. */}
+      <div className="mx-auto flex max-w-strona flex-wrap items-center gap-x-3 gap-y-1 px-5 pt-3 max-[24rem]:gap-x-2 md:gap-x-10 md:px-8 md:py-5">
         <Link href={glowna} className="shrink-0 py-2" aria-label={t.naglowek.logo}>
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
-          <img src="/logo.svg" alt="" width={166} height={30} className="h-5 w-auto md:h-6" />
+          <img src="/logo.svg" alt="" width={166} height={30} className="h-5 w-auto max-[24rem]:h-4 md:h-6" />
         </Link>
         {/* Telefon: pasek 4 równych pól pod logo (mieści się na 360 px); od md: linki w jednym rzędzie. */}
         <nav aria-label={t.naglowek.nawigacja} className="order-3 -mx-5 w-[calc(100%+2.5rem)] md:order-none md:mx-0 md:w-auto">
@@ -47,13 +48,13 @@ export function Naglowek({ j }: { j: Jezyk }) {
         </nav>
         <a
           href={tel.href}
-          className="ml-auto inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap tabular-nums underline-offset-4 hover:text-marka-jasna hover:underline"
+          className="ml-auto inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap tabular-nums underline-offset-4 hover:text-marka-jasna hover:underline max-[24rem]:text-maly"
         >
           <span className="hidden font-normal text-cichy sm:inline">{t.naglowek.importer}</span>
           {tel.wyswietl}
         </a>
         {/* Języki: w pierwszym rzędzie obok telefonu (telefon 390 px: logo, telefon, PL EN DE). */}
-        <div className="-mr-1.5 md:-ml-6">
+        <div className="-mr-1.5 max-[24rem]:-mr-1 md:-ml-6">
           <PrzelacznikJezyka j={j} etykieta={t.naglowek.jezyk} />
         </div>
       </div>
