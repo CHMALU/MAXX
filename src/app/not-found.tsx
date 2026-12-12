@@ -5,7 +5,7 @@ export const metadata = { title: "Nie ma takiej strony" };
 export default function NieZnaleziono() {
   return (
     <div className="mx-auto max-w-strona px-5 pt-14 pb-24 text-center md:px-8 md:pt-24 md:pb-32">
-      <h1 className="text-tytul font-bold tracking-[-0.01em]">Nie ma takiej strony</h1>
+      <h1 className="text-tytul font-normal tracking-[-0.005em]">Nie ma takiej strony</h1>
       <p className="mx-auto mt-5 max-w-[44ch] text-wiekszy text-cichy">
         Adres mógł się zmienić przy przebudowie strony. Wszystkie opony MÄXX są w&nbsp;tabeli rozmiarów.
       </p>

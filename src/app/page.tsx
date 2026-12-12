@@ -33,9 +33,24 @@ export default function StronaGlowna() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section aria-labelledby="tytul" className="relative overflow-x-clip">
-        <div className="mx-auto max-w-strona px-5 pt-7 pb-6 text-center md:px-8 md:pt-10 md:pb-8">
-          <h1 id="tytul" className="text-tytul font-bold tracking-[-0.01em]">
+      <section aria-labelledby="tytul" className="relative isolate overflow-x-clip">
+        {/* Baner: hala fabryki producenta nocą (kadr z filmu, scripts/kadr-hero.mjs), aleja z rzędem pras biegnie
+            do środka, a opona stoi na niej w świetle. Kadr wygasa do nocy na brzegach; od md wchodzi pod nagłówek. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_130%_74%_at_50%_42%,#000_40%,transparent_100%)] md:-top-24 md:[mask-image:radial-gradient(ellipse_78%_72%_at_50%_42%,#000_45%,transparent_100%)]"
+        >
+          <Obraz
+            nazwa="hero-hala"
+            alt=""
+            sizes="100vw"
+            priorytet
+            className="absolute inset-0 size-full object-cover object-[64%_46%] md:left-[-24%] md:w-[124%] md:max-w-none"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_55%,transparent)_30%,transparent_55%,color-mix(in_srgb,var(--color-noc)_70%,transparent)_100%)]" />
+        </div>
+        <div className="mx-auto max-w-strona px-5 pt-8 pb-8 text-center md:px-8 md:pt-12 md:pb-12">
+          <h1 id="tytul" className="text-tytul font-normal tracking-[-0.005em]">
             Opony ciężarowe MÄXX
           </h1>
           <p className="mx-auto mt-4 max-w-[34ch] text-wiekszy text-cichy md:mt-5 md:max-w-[52ch]">

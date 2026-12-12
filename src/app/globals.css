@@ -43,8 +43,8 @@
   --text-nazwa--line-height: 1;
   --text-naglowek: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
   --text-naglowek--line-height: 1.12;
-  --text-tytul: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
-  --text-tytul--line-height: 1.02;
+  --text-tytul: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem); /* h1 w grubości 400 (kierunek: dziennik 2026-12-12) */
+  --text-tytul--line-height: 1.08;
   --text-model: clamp(3.25rem, 2rem + 5vw, 6.5rem);
   --text-model--line-height: 0.92;
 
