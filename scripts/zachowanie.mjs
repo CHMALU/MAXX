@@ -1,4 +1,5 @@
-// Test zachowania strony: filtr osi (:target), aria-current, pas kadrów (pauza, poza ekranem, reduced motion), film w dialogu.
+// Test zachowania strony: filtr osi (:target), aria-current, równe karty, pas kadrów (pauza, poza ekranem, reduced motion), film
+// w dialogu, wybór rozmiaru w pierwszym ekranie → /opony z filtrem (mysz, klawiatura, dotyk).
 //   node scripts/zachowanie.mjs [adres=http://localhost:8113]   (przez ciezkie.slice, jedna przeglądarka naraz)
 import { chromium } from "playwright";
 const B = process.argv[2] || "http://localhost:8113";
@@ -91,6 +92,50 @@ const cyfry = await s.evaluate(async () => {
   });
 });
 ok(cyfry.every((n) => n === 1), `cyfry Lato równej szerokości (400/700/900): ${cyfry.join("/")} szerokości`);
+// Wybór rozmiaru w pierwszym ekranie → /opony z filtrem rozmiaru: myszą (desktop), klawiaturą i dotykiem (telefon).
+// click()/tap() Playwrighta sprawdza, czy nic nie zasłania przycisku (tak wykryto poświatę opony nad formularzem).
+const klik = (str, sel, opis, dotyk = false) =>
+  (dotyk ? str.tap(sel, { timeout: 5000 }) : str.click(sel, { timeout: 5000 })).then(
+    () => true,
+    (e) => (ok(false, `${opis}: ${e.message.split("\n")[0]}`), false),
+  );
+const POKAZ = 'form[action="/opony"] button[type="submit"]';
+const ROZMIAR = "315-80r22-5"; // slug rozmiaru 315/80R22.5 (jak w danych)
+const poWyborze = async (str, opis) => {
+  await str.waitForURL(/\/opony/, { timeout: 10000 }).catch(() => {});
+  await str.waitForLoadState("networkidle");
+  const w = await str.$$eval("[data-wiersz]", (r) => r.filter((x) => x.offsetParent !== null).map((x) => x.dataset.rozmiar));
+  const pole = await str.$eval('[aria-labelledby="filtr-rozmiar"]', (e) => e.value).catch(() => "?");
+  const adres = new URL(str.url());
+  ok(
+    adres.pathname.startsWith("/opony") && adres.searchParams.get("rozmiar") === ROZMIAR && w.length > 0 && w.every((x) => x === ROZMIAR) && pole === ROZMIAR,
+    `wybór rozmiaru (${opis}): ${adres.pathname}${adres.search}, ${w.length} wierszy ${[...new Set(w)].join(",")}, pole „${pole}”`,
+  );
+};
+await s.setViewportSize({ width: 1440, height: 900 });
+await s.goto(B + "/", { waitUntil: "networkidle" });
+if (await klik(s, "#rozmiar", "klik w pole rozmiaru")) await s.keyboard.press("Escape");
+await s.selectOption("#rozmiar", ROZMIAR);
+if (await klik(s, POKAZ, "klik „Pokaż”")) await poWyborze(s, "mysz, desktop");
+await s.goto(B + "/", { waitUntil: "networkidle" });
+await s.focus("#rozmiar");
+await s.selectOption("#rozmiar", ROZMIAR); // zamknięte pole: strzałki zmieniają wartość, tu ustawiamy ją wprost
+await s.keyboard.press("Tab");
+ok(await s.$eval(POKAZ, (b) => b === document.activeElement), "Tab z pola przechodzi na „Pokaż”");
+await s.keyboard.press("Enter");
+await poWyborze(s, "klawiatura");
+await s.goto(B + "/", { waitUntil: "networkidle" });
+if (await klik(s, POKAZ, "klik „Pokaż” bez wyboru")) {
+  await s.waitForTimeout(400);
+  ok(new URL(s.url()).pathname === "/", "„Pokaż” bez wybranego rozmiaru zostaje na stronie (pole wymagane)");
+}
+const tel = await przegl.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const st = await tel.newPage();
+st.on("pageerror", (e) => bledy.push(e.message));
+await st.goto(B + "/", { waitUntil: "networkidle" });
+await st.selectOption("#rozmiar", ROZMIAR);
+if (await klik(st, POKAZ, "dotyk „Pokaż”", true)) await poWyborze(st, "dotyk, telefon");
+await tel.close();
 ok(!bledy.length, `konsola: ${bledy.join(" | ") || "czysto"}`);
 await przegl.close();
 console.log(wynik.join("\n"));

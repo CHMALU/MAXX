@@ -52,15 +52,15 @@ export default function StronaGlowna() {
           <div className="relative mx-auto mt-5 w-[10.5rem] sm:w-[13.5rem] md:mt-8 md:w-[18.5rem]">
             <div
               aria-hidden="true"
-              className="absolute top-[55%] left-1/2 size-[240%] -translate-1/2 poswiata-opona"
+              className="pointer-events-none absolute top-[55%] left-1/2 size-[240%] -translate-1/2 poswiata-opona"
             />
             <div
               aria-hidden="true"
-              className="absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-swiatlo-jasne)_22%,transparent),transparent)]"
+              className="pointer-events-none absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-swiatlo-jasne)_22%,transparent),transparent)]"
             />
             <div
               aria-hidden="true"
-              className="absolute -bottom-1 left-1/2 h-6 w-[92%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(0_0_0/0.9),transparent)]"
+              className="pointer-events-none absolute -bottom-1 left-1/2 h-6 w-[92%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(0_0_0/0.9),transparent)]"
             />
             <Obraz
               nazwa="opona-maxx"
