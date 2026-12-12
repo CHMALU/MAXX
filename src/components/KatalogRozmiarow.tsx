@@ -140,7 +140,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
             Pokaż wszystkie
           </button>
         )}
-        <a href="#legenda" className="underline underline-offset-2 hover:text-tekst">
+        <a href="#legenda" className="text-marka-jasna underline underline-offset-4 hover:decoration-2">
           Jak czytać oznaczenia
         </a>
       </div>
