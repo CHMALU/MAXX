@@ -5,6 +5,7 @@ import type { Os } from "@/dane/typy";
 import type { WierszZModelem } from "@/dane/pomocnicze";
 import { OS_NAZWA } from "@/dane/osie";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
+import { PiktogramOsi } from "@/components/PiktogramOsi";
 import { cale, kotwicaObreczy, pokazRozmiar, porzadekRozmiarow, pozycji } from "@/lib/format";
 
 type Grupa = { obrecz: string; wiersze: WierszZModelem[] };
@@ -14,7 +15,7 @@ type FiltrOsi = Os | "dowolna";
 const slug = (r: string) => r.toLowerCase().replace(/[/.]/g, "-");
 
 const PRZYCISK =
-  "inline-flex min-h-11 items-center border border-linia-mocna bg-bialy px-3 hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy";
+  "inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna px-4 font-bold transition-colors hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-noc";
 
 /**
  * Tabele rozmiarów pogrupowane obręczą, z filtrami: oś, obręcz, rozmiar. HTML z builda pokazuje wszystko
@@ -76,7 +77,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
 
   return (
     <>
-      <div className="grid items-center gap-x-3 gap-y-2 border-y border-linia py-4 md:grid-cols-[5rem_1fr]">
+      <div className="grid items-center gap-x-4 gap-y-2 rounded-karta bg-plyta px-5 py-5 md:grid-cols-[5rem_1fr] md:px-7 md:py-6">
         <span id="filtr-rozmiar" className="text-maly text-cichy">
           Rozmiar
         </span>
@@ -88,7 +89,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
               ustawRozm(e.target.value);
               if (e.target.value) ustawObr("");
             }}
-            className="min-h-11 border border-linia-mocna bg-bialy px-3 tabular-nums hover:border-tekst"
+            className="strzalka min-h-11 cursor-pointer rounded-pigulka border border-linia-mocna bg-plyta-2 pl-4 font-bold tabular-nums hover:border-tekst"
           >
             <option value="">wszystkie</option>
             {wszystkie.map((r) => (
@@ -104,6 +105,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
         <div role="group" aria-labelledby="filtr-os" className="flex flex-wrap gap-2">
           {filtryOsi.map((f) => (
             <button key={f} type="button" aria-pressed={os === f} onClick={() => ustawOs(f)} className={PRZYCISK}>
+              <PiktogramOsi os={f === "dowolna" ? "wszystkie" : f} className="mr-2 h-5 w-auto" />
               {f === "dowolna" ? "wszystkie" : OS_NAZWA[f]}
             </button>
           ))}
@@ -131,7 +133,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
           ))}
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-maly text-cichy">
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 px-1 text-maly text-cichy">
         <p aria-live="polite">{pozycji(ile)}</p>
         {filtrowane && (
           <button type="button" onClick={wyczysc} className="underline underline-offset-2 hover:text-tekst">
@@ -154,7 +156,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
           aria-labelledby={`${kotwicaObreczy(g.obrecz)}-t`}
           className="scroll-mt-4 pt-8"
         >
-          <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-3 text-naglowek font-semibold">
+          <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-4 text-naglowek font-bold">
             Obręcz {cale(g.obrecz)}
           </h2>
           <TabelaRozmiarow wiersze={g.wiersze} podpis={`Opony MÄXX na obręcz ${cale(g.obrecz)}`} zModelem kotwice />
@@ -163,7 +165,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
       {!ile && (
         <p className="pt-8">
           Brak opon MÄXX w&nbsp;tym zestawieniu.{" "}
-          <button type="button" onClick={wyczysc} className="font-semibold text-marka underline underline-offset-2">
+          <button type="button" onClick={wyczysc} className="font-bold text-link underline underline-offset-4">
             Pokaż wszystkie
           </button>
         </p>

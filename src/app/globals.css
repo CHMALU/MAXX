@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
-/* Tokeny: docs/design/kierunek.md. Domyślna paleta Tailwinda wyłączona, żeby w kodzie istniały tylko te kolory. */
+/*
+ * Tokeny v2: docs/design/kierunek.md (charakter starej strony z 2023: noc, niebieskie światło, Lato).
+ * Domyślna paleta, promienie i cienie Tailwinda wyłączone, żeby w kodzie istniały tylko te wartości.
+ */
 @theme {
   --color-*: initial;
-  --color-papier: #f5f5f4;
+  --color-noc: #0b0c10; /* tło strony */
+  --color-plyta: #14161c; /* płyty sekcji, płyta modelu */
+  --color-plyta-2: #1c1f27; /* karty bieżników, pola */
+  --color-stopka: #07080a; /* stopka: ciemniejsza od nocy */
+  --color-linia: #2a2e38;
+  --color-linia-mocna: #6c7280; /* obrys pól i pigułek: ≥ 3:1 na płycie-2 */
+  --color-tekst: #f3f4f6;
+  --color-cichy: #a8adb8; /* ≥ 7:1 na nocy, ≥ 6:1 na płycie-2 */
+  --color-swiatlo: #2c6cb8; /* tylko w poświatach (gradient radialny, niska nieprzezroczystość) */
+  --color-link: #7fb0ec; /* linki pomocnicze, fokus, wyróżnione koło w piktogramie */
+  --color-marka: #b4100d; /* czerwień MÄXX z logo 2025: logo i główny przycisk (biały tekst 6,9:1) */
+  --color-marka-hover: #c9150f;
+  --color-marka-jasna: #ea5a4f; /* drobne oznaczenia na ciemnym: ≥ 4,5:1 także na płycie-2 */
   --color-bialy: #ffffff;
-  --color-tekst: #18181b;
-  --color-cichy: #52525b;
-  --color-linia: #e4e4e7;
-  --color-linia-mocna: #8a8a93; /* 3:1 na papierze: granica przycisków i pól widoczna także w słońcu */
-  --color-tlo-2: #ececeb;
-  --color-marka: #b4100d;
-  --color-marka-ciemna: #8c0c0a;
-  --color-noc: #1f2328;
-  --color-noc-tekst: #d4d4d8;
   --color-eu-a: #00a651;
   --color-eu-b: #8cc63f;
   --color-eu-c: #ffe100;
@@ -24,22 +30,34 @@
   --container-strona: 76rem;
 
   --font-*: initial;
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-lato), system-ui, sans-serif;
 
+  /* Pismo: Lato 400 tekst, 700 nagłówki, 900 nazwy modeli i liczby (jak w logo). */
   --text-*: initial;
   --text-maly: 0.875rem;
-  --text-maly--line-height: 1.4;
+  --text-maly--line-height: 1.45;
   --text-tresc: 1rem;
-  --text-tresc--line-height: 1.55;
+  --text-tresc--line-height: 1.6;
   --text-wiekszy: 1.1875rem;
-  --text-wiekszy--line-height: 1.45;
-  --text-naglowek: 1.75rem;
-  --text-naglowek--line-height: 1.1;
+  --text-wiekszy--line-height: 1.5;
+  --text-nazwa: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  --text-nazwa--line-height: 1;
+  --text-naglowek: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+  --text-naglowek--line-height: 1.12;
   --text-tytul: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
-  --text-tytul--line-height: 0.95;
+  --text-tytul--line-height: 1.02;
+  --text-model: clamp(3.25rem, 2rem + 5vw, 6.5rem);
+  --text-model--line-height: 0.92;
 
+  /* Promienie według ról: pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (bieżniki), płyta 32 (płyty
+     sekcji i modelu), zdjęcie 16 (kadry z filmu, siedziba), stopka 40 (górne rogi); 0 dla tabel i linii. */
   --radius-*: initial;
   --radius-chip: 2px;
+  --radius-zdjecie: 16px;
+  --radius-karta: 20px;
+  --radius-plyta: 32px;
+  --radius-stopka: 40px;
+  --radius-pigulka: 9999px;
 
   --shadow-*: initial;
   --breakpoint-*: initial;
@@ -47,6 +65,13 @@
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
+
+  --animate-pas: pas 110s linear infinite;
+  @keyframes pas {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
@@ -55,19 +80,26 @@
     display: contents;
   }
   html {
-    background: var(--color-papier);
+    background: var(--color-noc);
     color: var(--color-tekst);
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
+  /* Poświaty u góry każdej strony (za nagłówkiem i pierwszym ekranem), jak na stronie z 2023. */
   body {
+    background-color: var(--color-noc);
+    background-image:
+      radial-gradient(46rem 32rem at 92% -6rem, color-mix(in srgb, var(--color-swiatlo) 18%, transparent), transparent 70%),
+      radial-gradient(38rem 32rem at -4rem 34rem, color-mix(in srgb, var(--color-swiatlo) 12%, transparent), transparent 70%);
+    background-repeat: no-repeat;
     font-family: var(--font-sans);
     font-size: var(--text-tresc);
-    line-height: 1.55;
+    line-height: 1.6;
     font-kerning: normal;
   }
   :focus-visible {
-    outline: 3px solid var(--color-marka);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-link);
+    outline-offset: 3px;
   }
   table {
     font-variant-numeric: tabular-nums;
@@ -84,7 +116,109 @@
   }
 }
 
-/* Nazwy modeli i duże liczby: szerokość 112 % (echo szerokich liter logo MÄXX). */
-@utility szeroki {
-  font-stretch: 112%;
+/*
+ * Poświaty: niebieskie światło ze starej strony (jak reflektor nocą). Same gradienty radialne, bez obrazów;
+ * najjaśniejsze miejsce ma ok. 30 % światła na nocy, więc cichy tekst zostaje ≥ 6:1.
+ */
+/* Światło za oponą w pierwszym ekranie: jasny środek i długi, miękki spadek. */
+@utility poswiata-opona {
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-swiatlo) 40%, transparent),
+    color-mix(in srgb, var(--color-swiatlo) 12%, transparent) 55%,
+    transparent
+  );
+}
+@utility poswiata-lewa {
+  background-image: radial-gradient(
+    40rem 34rem at 0% 30%,
+    color-mix(in srgb, var(--color-swiatlo) 14%, transparent),
+    transparent 70%
+  );
+}
+@utility poswiata-prawa {
+  background-image: radial-gradient(
+    40rem 34rem at 100% 60%,
+    color-mix(in srgb, var(--color-swiatlo) 14%, transparent),
+    transparent 70%
+  );
+}
+/* Płyta z własnym światłem w rogu (płyta modelu, rozmiary, kontakt). */
+@utility plyta-swiatlo {
+  background-color: var(--color-plyta);
+  background-image: radial-gradient(
+    70% 80% at 0% 0%,
+    color-mix(in srgb, var(--color-swiatlo) 26%, transparent),
+    transparent 70%
+  );
+}
+@utility plyta-swiatlo-prawe {
+  background-color: var(--color-plyta);
+  background-image: radial-gradient(
+    60% 90% at 100% 0%,
+    color-mix(in srgb, var(--color-swiatlo) 22%, transparent),
+    transparent 70%
+  );
+}
+/* Karta bieżnika: światło z lewego górnego rogu, jak na kartach z 2023. */
+@utility karta-swiatlo {
+  background-color: var(--color-plyta-2);
+  background-image: radial-gradient(
+    120% 70% at 0% 0%,
+    color-mix(in srgb, var(--color-swiatlo) 20%, transparent),
+    transparent 65%
+  );
+}
+
+/* Strzałka natywnego <select> zastąpiona, żeby pole mogło być pigułką. */
+@utility strzalka {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a8adb8' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+  padding-right: 3rem;
+}
+
+/*
+ * Filtr osi bez JS (strona główna): adres /#napedowa celuje w kotwicę w sekcji bieżników, a :has(:target)
+ * ukrywa karty innych osi i podświetla pigułkę. Działa z nawigacji, z linków w pierwszym ekranie i po odświeżeniu.
+ */
+#biezniki:has(#prowadzaca:target) [data-osie]:not([data-osie~="prowadzaca"]),
+#biezniki:has(#napedowa:target) [data-osie]:not([data-osie~="napedowa"]),
+#biezniki:has(#naczepa:target) [data-osie]:not([data-osie~="naczepa"]) {
+  display: none;
+}
+#biezniki:has(#prowadzaca:target) [data-filtr="prowadzaca"],
+#biezniki:has(#napedowa:target) [data-filtr="napedowa"],
+#biezniki:has(#naczepa:target) [data-filtr="naczepa"],
+#biezniki:not(:has([data-kotwica-osi]:target)) [data-filtr="biezniki"] {
+  background-color: var(--color-tekst);
+  border-color: var(--color-tekst);
+  color: var(--color-noc);
+}
+
+/* Pas kadrów z fabryki: jeden zaplanowany ruch. Pauza pod kursorem i fokusem, poza ekranem i przyciskiem. */
+.pas-tor {
+  animation: var(--animate-pas);
+}
+.pas:hover .pas-tor,
+.pas:focus-within .pas-tor,
+.pas[data-stoi] .pas-tor {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pas-tor {
+    animation: none;
+  }
+  .pas {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .pas-tor > li {
+    scroll-snap-align: start;
+  }
+  .pas-kopia,
+  .pas-przycisk {
+    display: none !important;
+  }
 }

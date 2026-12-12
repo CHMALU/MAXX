@@ -57,34 +57,34 @@ export function TabelaRozmiarow({
       </colgroup>
       <thead role="rowgroup" className="max-md:sr-only">
         <tr role="row" className="border-b border-tekst align-bottom text-maly">
-          <th role="columnheader" scope="col" className="py-2 pr-4 font-semibold">
+          <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
             Rozmiar
           </th>
           {zModelem && (
-            <th role="columnheader" scope="col" className="py-2 pr-4 font-semibold">
+            <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
               Model
             </th>
           )}
-          <th role="columnheader" scope="col" className="py-2 pr-4 font-semibold">
+          <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
             Oś
           </th>
-          <th role="columnheader" scope="col" className="py-2 pr-4 font-semibold">
+          <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
             Indeks nośności i&nbsp;prędkości
           </th>
-          <th role="columnheader" scope="col" className="py-2 pr-4 font-semibold">
+          <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
             Opór toczenia
           </th>
-          <th role="columnheader" scope="col" className="py-2 pr-4 font-semibold">
+          <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
             Przyczepność na mokrym
           </th>
-          <th role="columnheader" scope="col" className="py-2 pr-4 text-right font-semibold">
+          <th role="columnheader" scope="col" className="py-2 pr-4 text-right font-bold">
             Hałas (klasa)
           </th>
-          <th role="columnheader" scope="col" className={`py-2 text-right font-semibold ${zMasa ? "pr-4" : ""}`}>
+          <th role="columnheader" scope="col" className={`py-2 text-right font-bold ${zMasa ? "pr-4" : ""}`}>
             Głębokość bieżnika
           </th>
           {zMasa && (
-            <th role="columnheader" scope="col" className="py-2 text-right font-semibold">
+            <th role="columnheader" scope="col" className="py-2 text-right font-bold">
               Masa
             </th>
           )}
@@ -104,21 +104,21 @@ export function TabelaRozmiarow({
               data-wiersz=""
               data-rozmiar={slug(r.rozmiar)}
               data-osie={r.osie.join(" ")}
-              className="scroll-mt-4 border-b border-linia last:border-b-0 hover:bg-bialy target:bg-bialy target:outline target:outline-1 target:outline-tekst max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1 max-md:py-3.5 max-md:last:border-b"
+              className="scroll-mt-4 border-b border-linia last:border-b-0 hover:bg-plyta target:bg-plyta-2 target:outline target:outline-2 target:outline-link max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1 max-md:py-3.5 max-md:last:border-b"
             >
               <th
                 role="rowheader"
                 scope="row"
-                className={`${KOM} font-semibold whitespace-nowrap max-md:col-span-2 max-md:text-wiekszy`}
+                className={`${KOM} font-bold whitespace-nowrap max-md:col-span-2 max-md:text-wiekszy`}
               >
                 {pokazRozmiar(r.rozmiar)}
-                {r.nowosc && <span className="ml-2 align-middle text-maly font-semibold text-marka">nowość</span>}
+                {r.nowosc && <span className="ml-2 align-middle text-maly font-bold text-marka-jasna">nowość</span>}
               </th>
               {zModelem && r.model && (
                 <td role="cell" className={`${KOM} whitespace-nowrap max-md:col-span-2 max-md:text-right`}>
                   <Link
                     href={`/opony/${r.model.slug}`}
-                    className="szeroki -my-2 inline-block py-2 font-semibold text-marka hover:underline max-md:text-wiekszy"
+                    className="-my-2 inline-block py-2 font-black tracking-[0.01em] underline-offset-4 hover:text-link hover:underline max-md:text-wiekszy"
                   >
                     {r.model.nazwa}
                   </Link>
@@ -134,7 +134,7 @@ export function TabelaRozmiarow({
                 role="cell"
                 className={`${KOM} max-md:col-span-2 max-md:col-start-1 max-md:row-span-2 max-md:row-start-2`}
               >
-                <span className="font-semibold whitespace-nowrap">{r.indeks}</span>
+                <span className="font-bold whitespace-nowrap">{r.indeks}</span>
                 {r.indeksAlt && <span className="whitespace-nowrap"> ({r.indeksAlt})</span>}
                 {opis && <span className="block text-maly text-cichy">{opis}</span>}
               </td>

@@ -3,6 +3,7 @@ import { OSIE, obrecz, wszystkieRozmiary } from "@/dane/pomocnicze";
 import { KatalogRozmiarow } from "@/components/KatalogRozmiarow";
 import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
+import { Obraz } from "@/components/Obraz";
 import { cale, porzadekRozmiarow } from "@/lib/format";
 import { ZRODLO_DANYCH, ZRODLO_MASY } from "@/lib/strona";
 
@@ -35,18 +36,33 @@ export default function Rozmiary() {
   return (
     <>
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        <div className="pt-10 pb-6 md:pt-14">
-          <h1 className="szeroki text-tytul leading-[1.02] font-semibold tracking-[-0.02em]">Rozmiary opon MÄXX</h1>
-          <p className="mt-4 max-w-[60ch] text-wiekszy">
-            Wszystkie opony MÄXX w&nbsp;jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80&nbsp;R22.5.
-          </p>
-          <p className="mt-2 max-w-[70ch] text-maly text-cichy">
-            Źródło danych: {ZRODLO_DANYCH}, MT3590 według prospektu 2024; masa: {ZRODLO_MASY}.
-          </p>
+        {/* Nagłówek jak u Thaumateca: kadr z fabryki w ramie r32 i matowa płyta z tytułem, która zachodzi
+            na jego krawędź (telefon: płyta pod kadrem, nachodzi na jego dół). */}
+        <header className="relative mt-3 grid md:mt-4 md:grid-cols-12 md:items-center">
+          <div className="relative overflow-hidden rounded-plyta md:col-span-8 md:col-start-5 md:row-start-1">
+            <Obraz
+              nazwa="fabryka-hala-prasy-opony"
+              alt="Hala fabryki producenta: rząd pras wulkanizacyjnych i opony przy linii (kadr z filmu producenta)"
+              sizes="(min-width: 76rem) 48rem, (min-width: 48rem) 66vw, 92vw"
+              priorytet
+              className="aspect-[16/10] h-auto w-full object-cover md:aspect-[16/9]"
+            />
+          </div>
+          <div className="relative z-10 mx-3 -mt-16 rounded-plyta bg-plyta/90 px-6 py-7 backdrop-blur-md md:col-span-6 md:col-start-1 md:row-start-1 md:mx-0 md:mt-0 md:px-10 md:py-10">
+            <h1 className="text-tytul font-bold tracking-[-0.01em]">Rozmiary opon MÄXX</h1>
+            <p className="mt-4 max-w-[44ch] text-wiekszy text-cichy">
+              Wszystkie opony MÄXX w&nbsp;jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80&nbsp;R22.5.
+            </p>
+            <p className="mt-3 max-w-[60ch] text-maly text-cichy">
+              Źródło danych: {ZRODLO_DANYCH}, MT3590 według prospektu 2024; masa: {ZRODLO_MASY}.
+            </p>
+          </div>
+        </header>
+        <div className="mt-10 md:mt-14">
+          <script dangerouslySetInnerHTML={{ __html: FILTR_WSTEPNY }} />
+          <KatalogRozmiarow grupy={grupy} osie={osie} />
         </div>
-        <script dangerouslySetInnerHTML={{ __html: FILTR_WSTEPNY }} />
-        <KatalogRozmiarow grupy={grupy} osie={osie} />
-        <div className="mt-12 border-t border-linia py-10">
+        <div className="pt-14 md:pt-20">
           <Legenda />
         </div>
       </div>

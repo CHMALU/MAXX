@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Lato } from "next/font/google";
 import { Naglowek } from "@/components/Naglowek";
 import { Stopka } from "@/components/Stopka";
 import { STRONA } from "@/lib/strona";
 import "./globals.css";
 
-// Archivo z osią szerokości (docs/design/kierunek.md). latin-ext = ąćęłńśźż (w latin jest tylko ó).
-const archivo = Archivo({
+// Lato: krój starej strony z 2023 (Łukasz Dziedzic), cyfry równej szerokości (docs/design/kierunek.md).
+// 400 tekst, 700 nagłówki, 900 nazwy modeli. latin-ext = ąćęłńśźż (w latin jest tylko ó).
+const lato = Lato({
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: ["400", "700", "900"],
+  variable: "--font-lato",
   display: "swap",
 });
 
@@ -29,15 +30,15 @@ export const metadata: Metadata = {
 };
 
 // Kolor paska przeglądarki = --color-noc (metadane wymagają wartości, nie zmiennej CSS).
-export const viewport: Viewport = { themeColor: "#1f2328" };
+export const viewport: Viewport = { themeColor: "#0b0c10", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" className={archivo.variable}>
+    <html lang="pl" className={lato.variable}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#tresc"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-10 focus:bg-bialy focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-20 focus:rounded-pigulka focus:bg-tekst focus:px-5 focus:py-2.5 focus:font-bold focus:text-noc"
         >
           Przejdź do treści
         </a>

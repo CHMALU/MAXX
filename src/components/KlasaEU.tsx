@@ -18,7 +18,7 @@ export function KlasaEU({ klasa }: { klasa?: Klasa }) {
       </span>
     );
   return (
-    <span className="inline-flex items-center gap-1.5 font-semibold">
+    <span className="inline-flex items-center gap-1.5 font-bold">
       <span aria-hidden="true" className={`inline-block size-2.5 rounded-chip ${KOLOR[klasa]}`} />
       {klasa}
     </span>

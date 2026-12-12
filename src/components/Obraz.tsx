@@ -13,12 +13,14 @@ export function Obraz({
   sizes,
   priorytet = false,
   className,
+  style,
 }: {
   nazwa: string;
   alt: string;
   sizes: string;
   priorytet?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   const m = M[nazwa];
   if (!m) throw new Error(`Brak obrazu „${nazwa}” w zasoby/obrazy`);
@@ -37,6 +39,7 @@ export function Obraz({
         fetchPriority={priorytet ? "high" : undefined}
         decoding="async"
         className={className}
+        style={style}
       />
     </picture>
   );

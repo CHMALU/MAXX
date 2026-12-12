@@ -2,16 +2,16 @@ import { Obraz } from "@/components/Obraz";
 import { IMPORTER } from "@/lib/strona";
 import { sierotki } from "@/lib/typografia";
 
-/** Pasek kontaktu z importerem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
+/** Kontakt z importerem: ciemna płyta r32 ze światłem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
 export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) {
   return (
-    <section id="kontakt" aria-labelledby="kontakt-tytul" className="scroll-mt-4 border-t border-linia bg-tlo-2">
-      <div className="mx-auto grid max-w-strona gap-10 px-5 py-14 md:grid-cols-2 md:gap-16 md:px-8 md:py-20">
+    <section id="kontakt" aria-labelledby="kontakt-tytul" className="scroll-mt-4 px-5 py-14 md:px-8 md:py-20">
+      <div className="mx-auto grid max-w-strona gap-10 rounded-plyta plyta-swiatlo px-6 py-9 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-14 md:p-14">
         <div>
-          <h2 id="kontakt-tytul" className="text-naglowek font-semibold">
+          <h2 id="kontakt-tytul" className="text-naglowek font-bold">
             {tytul}
           </h2>
-          <p className="mt-3 max-w-[46ch]">
+          <p className="mt-3 max-w-[46ch] text-cichy">
             Opony MÄXX sprowadza do Polski {sierotki(IMPORTER.nazwa)} z&nbsp;Żar. Zadzwoń albo napisz: pomożemy dobrać
             bieżnik do osi i&nbsp;trasy.
           </p>
@@ -20,22 +20,22 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
               <li key={t.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <a
                   href={t.href}
-                  className={`inline-flex min-h-12 min-w-[13rem] items-center justify-center px-5 text-wiekszy font-semibold tabular-nums max-sm:w-full ${
+                  className={`inline-flex min-h-13 min-w-[14rem] items-center justify-center rounded-pigulka px-6 text-wiekszy font-bold tabular-nums transition-colors max-sm:w-full ${
                     i === 0
-                      ? "bg-marka text-bialy hover:bg-marka-ciemna"
-                      : "border border-linia-mocna bg-bialy hover:border-tekst"
+                      ? "bg-marka text-bialy hover:bg-marka-hover"
+                      : "border border-linia-mocna hover:border-tekst"
                   }`}
                 >
                   {t.wyswietl}
                 </a>
-                <span className="text-cichy">{t.opis}</span>
+                <span className="text-cichy max-sm:w-full max-sm:text-center">{t.opis}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6">
+          <p className="mt-7">
             <a
               href={`mailto:${IMPORTER.email}`}
-              className="text-wiekszy underline underline-offset-4 hover:no-underline"
+              className="text-wiekszy font-bold text-link underline decoration-1 underline-offset-4 hover:no-underline"
             >
               {IMPORTER.email}
             </a>
@@ -45,16 +45,19 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
           <Obraz
             nazwa="siedziba-zary"
             alt="Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi"
-            sizes="(min-width: 76rem) 36rem, (min-width: 48rem) 45vw, 90vw"
-            className="h-auto w-full"
+            sizes="(min-width: 76rem) 30rem, (min-width: 48rem) 40vw, 90vw"
+            className="aspect-[2/1] h-auto w-full rounded-zdjecie object-cover"
           />
-          <figcaption className="mt-3 text-cichy">
+          <figcaption className="mt-4 text-cichy">
             <address className="not-italic">
-              {sierotki(IMPORTER.nazwa)}
+              <span className="font-bold text-tekst">{sierotki(IMPORTER.nazwa)}</span>
               <br />
               {IMPORTER.ulica}, {IMPORTER.kodMiasto}
             </address>
-            <a href={IMPORTER.mapa} className="mt-1 inline-block underline underline-offset-4 hover:no-underline">
+            <a
+              href={IMPORTER.mapa}
+              className="mt-1 inline-block py-1 text-link underline decoration-1 underline-offset-4 hover:no-underline"
+            >
               Pokaż na mapie Google
             </a>
           </figcaption>

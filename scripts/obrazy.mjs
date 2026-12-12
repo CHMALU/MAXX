@@ -28,7 +28,8 @@ async function przetworz(plik) {
   const szer = meta.width;
   const wys = meta.height;
   let szerokosci = SZEROKOSCI.filter((w) => w < szer);
-  if (!szerokosci.length || szer - szerokosci.at(-1) > 120) szerokosci.push(Math.min(szer, 2400));
+  // Pełna szerokość źródła, gdy różni się od ostatniego kroku o > 64 px (np. kadry z filmu 720 px).
+  if (!szerokosci.length || szer - szerokosci.at(-1) > 64) szerokosci.push(Math.min(szer, 2400));
   const mtime = fs.statSync(src).mtimeMs;
   for (const w of szerokosci) {
     for (const [fmt, opcje] of [

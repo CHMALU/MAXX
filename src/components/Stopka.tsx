@@ -2,29 +2,37 @@ import Link from "next/link";
 import { IMPORTER } from "@/lib/strona";
 import { sierotki } from "@/lib/typografia";
 
-/** Stopka. Pełny kontakt jest w sekcji Kontakt nad nią (na każdej stronie), tu tylko skrót i linki. */
+/** Stopka: ciemniejsza od strony, górne rogi zaokrąglone. Pełny kontakt jest w płycie Kontakt nad nią. */
 export function Stopka() {
   return (
-    <footer className="bg-noc text-noc-tekst [&_:focus-visible]:outline-bialy">
-      <div className="mx-auto flex max-w-strona flex-col gap-8 px-5 py-10 md:flex-row md:items-start md:justify-between md:px-8">
+    <footer className="rounded-t-stopka bg-stopka text-cichy">
+      <div className="mx-auto flex max-w-strona flex-col gap-8 px-5 pt-12 pb-10 md:flex-row md:items-start md:justify-between md:px-8 md:pt-14">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
-          <img src="/logo-jasne.svg" alt="MÄXX" width={166} height={30} className="h-5 w-auto" />
-          <p className="mt-4 max-w-[40ch]">
-            Importer: {sierotki(IMPORTER.nazwa)}, Żary.{" "}
-            <a href={IMPORTER.mapa} className="underline underline-offset-2 hover:text-bialy">
-              Mapa
-            </a>
+          <img src="/logo.svg" alt="MÄXX" width={166} height={30} className="h-6 w-auto" />
+          <p className="mt-5 max-w-[42ch]">
+            Importer w&nbsp;Polsce: {sierotki(IMPORTER.nazwa)}, {IMPORTER.ulica}, {IMPORTER.kodMiasto}.
           </p>
         </div>
-        <ul className="space-y-1">
+        <ul className="grid gap-x-10 gap-y-1 sm:grid-cols-2 md:text-right">
           <li>
-            <Link href="/opony" className="inline-block py-1 hover:text-bialy hover:underline">
+            <Link href="/opony" className="inline-block py-1.5 hover:text-tekst hover:underline">
               Wszystkie rozmiary
             </Link>
           </li>
           <li>
-            <a href={IMPORTER.www} className="inline-block py-1 hover:text-bialy hover:underline">
+            <a href={IMPORTER.mapa} className="inline-block py-1.5 hover:text-tekst hover:underline">
+              Mapa dojazdu
+            </a>
+          </li>
+          <li>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- fragment ma ustawić :target (filtr osi) */}
+            <a href="/#biezniki" className="inline-block py-1.5 hover:text-tekst hover:underline">
+              Bieżniki według osi
+            </a>
+          </li>
+          <li>
+            <a href={IMPORTER.www} className="inline-block py-1.5 hover:text-tekst hover:underline">
               chmal.pl
             </a>
           </li>

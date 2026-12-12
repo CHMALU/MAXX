@@ -1,59 +1,90 @@
-import Link from "next/link";
 import { MODELE } from "@/dane/modele";
-import { OSIE, OS_ID, OS_NAZWA, osieModelu, unikalneRozmiary, wyrozniki } from "@/dane/pomocnicze";
-import { Obraz } from "@/components/Obraz";
-import { odmiana, pokazRozmiar, porzadekRozmiarow } from "@/lib/format";
+import { OS_ID, OS_KROTKO, osieModelu } from "@/dane/pomocnicze";
+import type { Os } from "@/dane/typy";
+import { KartaBieznika } from "@/components/KartaBieznika";
+import { PiktogramOsi } from "@/components/PiktogramOsi";
+import { StanFiltraOsi } from "@/components/StanFiltraOsi";
+import { odmiana } from "@/lib/format";
+
+const OSIE_FILTRA: Os[] = ["prowadząca", "napędowa", "naczepa"];
+
+/** Pigułka osi z piktogramem (filtr w sekcji bieżników i skróty w pierwszym ekranie). */
+export function PigulkaOsi({
+  os,
+  href,
+  filtr,
+  liczba,
+  pionowa = false,
+}: {
+  os: Os;
+  href: string;
+  filtr?: string;
+  liczba?: number;
+  pionowa?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      data-filtr={filtr}
+      className={`flex min-h-12 items-center justify-center gap-x-2.5 border border-linia-mocna bg-plyta-2/70 font-bold whitespace-nowrap transition-colors hover:border-tekst ${
+        pionowa
+          ? "flex-col gap-y-1 rounded-karta px-2 py-3 text-maly sm:flex-row sm:rounded-pigulka sm:px-5 sm:py-0 sm:text-tresc"
+          : "rounded-pigulka px-4 sm:px-5"
+      }`}
+    >
+      <PiktogramOsi os={os} className="h-6 w-auto shrink-0" />
+      <span>
+        {os === "wszystkie" ? "Wszystkie" : OS_KROTKO[os]}
+        {liczba != null && <span className="ml-1.5 font-normal tabular-nums">{liczba}</span>}
+      </span>
+    </a>
+  );
+}
 
 /**
- * Przegląd osi (element podpisowy, jak „Achsübersicht” w prospekcie producenta): pas na każdą oś, w nim
- * bieżniki w identycznym kadrze z rozmiarami i wyróżnikami z danych. Model na kilka osi jest w każdym swoim pasie.
+ * Bieżniki według osi: filtr pigułkami z piktogramami (jak ikony osi na starej stronie) i karty z bieżnikiem
+ * ciętym krawędzią. Stan filtra jest w adresie (/#napedowa): kotwice poniżej + :has(:target) w globals.css,
+ * więc działa bez JS, z klawiatury (zwykłe linki) i po odświeżeniu. StanFiltraOsi dodaje aria-current
+ * i komunikat dla czytnika ekranu.
  */
 export function PrzegladOsi() {
-  const pasy = OSIE.map((os) => ({ os, modele: MODELE.filter((m) => osieModelu(m).includes(os)) })).filter(
-    (p) => p.modele.length,
-  );
+  const liczba = (os: Os) => MODELE.filter((m) => osieModelu(m).includes(os)).length;
   return (
-    <div className="space-y-10 md:space-y-14">
-      {pasy.map(({ os, modele }, pi) => (
-        <section key={os} id={OS_ID[os]} aria-labelledby={`os-${OS_ID[os]}`} className="scroll-mt-4">
-          <div className="flex items-baseline justify-between gap-4 border-b border-tekst pb-2">
-            <h2 id={`os-${OS_ID[os]}`} className="text-naglowek font-semibold first-letter:uppercase">
-              {OS_NAZWA[os]}
-            </h2>
-            <p className="text-cichy">{odmiana(modele.length, ["bieżnik", "bieżniki", "bieżników"])}</p>
-          </div>
-          <ul className="grid grid-cols-3 gap-x-3 gap-y-6 pt-4 sm:gap-x-5 lg:grid-cols-7">
-            {modele.map((m, i) => {
-              const rozmiary = unikalneRozmiary(m.rozmiary.filter((r) => r.osie.includes(os))).sort(porzadekRozmiarow);
-              const w = wyrozniki(m);
-              return (
-                <li key={m.slug}>
-                  <Link href={`/opony/${m.slug}`} className="group block">
-                    <div className="aspect-square overflow-hidden bg-tlo-2">
-                      <Obraz
-                        nazwa={m.obraz}
-                        alt={`Bieżnik opony MÄXX ${m.nazwa}`}
-                        sizes="(min-width: 76rem) 10rem, (min-width: 64rem) 13vw, 30vw"
-                        priorytet={pi === 0 && i < 7}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <span className="szeroki mt-2 block font-semibold text-marka group-hover:underline sm:text-wiekszy">
-                      {m.nazwa}
-                    </span>
-                  </Link>
-                  <ul className="mt-0.5 text-maly tabular-nums" aria-label={`Rozmiary ${m.nazwa}`}>
-                    {rozmiary.map((r) => (
-                      <li key={r}>{pokazRozmiar(r)}</li>
-                    ))}
-                  </ul>
-                  {w.length > 0 && <p className="mt-1 text-maly text-cichy">{w.join(", ")}</p>}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+    <section id="biezniki" aria-labelledby="biezniki-t" className="relative poswiata-lewa">
+      {OSIE_FILTRA.map((o) => (
+        <span key={o} id={OS_ID[o]} data-kotwica-osi="" className="block h-0" />
       ))}
-    </div>
+      <div className="mx-auto max-w-strona px-5 pt-14 pb-16 md:px-8 md:pt-20 md:pb-24">
+        <div className="text-center">
+          <h2 id="biezniki-t" className="text-naglowek font-bold">
+            Bieżniki według osi
+          </h2>
+          <p className="mx-auto mt-3 max-w-[46ch] text-cichy">
+            {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])}. Wybierz oś, a&nbsp;potem model, żeby
+            zobaczyć rozmiary, indeksy i&nbsp;etykietę UE.
+          </p>
+          <nav aria-label="Filtr osi" className="mt-7">
+            <ul className="mx-auto grid max-w-md grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
+              <li>
+                <PigulkaOsi os="wszystkie" href="#biezniki" filtr="biezniki" liczba={MODELE.length} />
+              </li>
+              {OSIE_FILTRA.map((o) => (
+                <li key={o}>
+                  <PigulkaOsi os={o} href={`#${OS_ID[o]}`} filtr={OS_ID[o]} liczba={liczba(o)} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <StanFiltraOsi />
+        </div>
+        <ul className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          {MODELE.map((m) => (
+            <li key={m.slug} data-osie={osieModelu(m).map((o) => OS_ID[o]).join(" ")}>
+              <KartaBieznika m={m} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

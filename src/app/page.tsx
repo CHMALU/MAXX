@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { MODELE } from "@/dane/modele";
-import { czyWszystkie, obrecz, wszystkieRozmiary } from "@/dane/pomocnicze";
-import { PrzegladOsi } from "@/components/PrzegladOsi";
+import { OS_ID, czyWszystkie, obrecz, wszystkieRozmiary } from "@/dane/pomocnicze";
+import type { Os } from "@/dane/typy";
+import { Obraz } from "@/components/Obraz";
+import { PigulkaOsi, PrzegladOsi } from "@/components/PrzegladOsi";
 import { WyborRozmiaru } from "@/components/WyborRozmiaru";
+import { PlytaRozmiarow } from "@/components/PlytaRozmiarow";
+import { ZFabryki } from "@/components/ZFabryki";
 import { Kontakt } from "@/components/Kontakt";
 import { cale, odmiana, rozmiarow } from "@/lib/format";
 import { STRONA } from "@/lib/strona";
@@ -15,9 +19,9 @@ export const metadata: Metadata = {
 const rozmiary = wszystkieRozmiary();
 const obrecze = [...new Set(rozmiary.map((r) => obrecz(r.rozmiar)))].sort((a, b) => parseFloat(a) - parseFloat(b));
 const liczbaRozmiarow = new Set(rozmiary.map((r) => r.rozmiar)).size;
+const OSIE_START: Os[] = ["prowadząca", "napędowa", "naczepa"];
 
-// Pierwszy ekran to przegląd osi (element podpisowy), nie hero: tytuł, jedno zdanie z liczbami z danych,
-// wybór rozmiaru, a zaraz pod nimi bieżniki na oś prowadzącą.
+// Pierwszy ekran jak na starej stronie: symetria, opona w świetle na środku, a pod nią wybór rozmiaru i osie.
 export default function StronaGlowna() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -30,28 +34,59 @@ export default function StronaGlowna() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-strona px-5 md:px-8">
-        <section
-          aria-labelledby="tytul"
-          className="grid gap-6 pt-7 pb-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12 md:pt-12 md:pb-12"
-        >
-          <div>
-            <h1 id="tytul" className="szeroki text-tytul leading-[1.02] font-semibold tracking-[-0.02em]">
-              Opony ciężarowe MÄXX
-            </h1>
-            <p className="mt-4 max-w-[46ch] text-wiekszy">
-              {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])} na oś prowadzącą, napędową i&nbsp;naczepę,{" "}
-              {rozmiarow(liczbaRozmiarow)} na obręcze {obrecze[0].replace(".", ",")}–{cale(obrecze.at(-1)!)}
-              {zimowe ? ", wszystkie z oznaczeniami M+S i 3PMSF" : ""}.
-            </p>
-          </div>
-          <WyborRozmiaru />
-        </section>
+      <section aria-labelledby="tytul" className="relative overflow-x-clip">
+        <div className="mx-auto max-w-strona px-5 pt-7 pb-12 text-center md:px-8 md:pt-10 md:pb-16">
+          <h1 id="tytul" className="text-tytul font-bold tracking-[-0.01em]">
+            Opony ciężarowe MÄXX
+          </h1>
+          <p className="mx-auto mt-4 max-w-[34ch] text-wiekszy text-cichy md:mt-5 md:max-w-[52ch]">
+            Z&nbsp;nami każdy kilometr to bezpieczna podróż.{" "}
+            {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])} na oś prowadzącą, napędową i&nbsp;naczepę,{" "}
+            {rozmiarow(liczbaRozmiarow)} na obręcze {obrecze[0].replace(".", ",")}–{cale(obrecze.at(-1)!)}
+            {zimowe ? ", wszystkie z oznaczeniami M+S i 3PMSF" : ""}.
+          </p>
 
-        <div className="pb-16">
-          <PrzegladOsi />
+          {/* Opona w świetle: poświata za nią, miękki cień i odblask na „podłodze”. */}
+          <div className="relative mx-auto mt-6 w-[13.5rem] md:mt-8 md:w-[18.5rem]">
+            <div
+              aria-hidden="true"
+              className="absolute top-[55%] left-1/2 size-[240%] -translate-1/2 poswiata-opona"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-link)_22%,transparent),transparent)]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-1 left-1/2 h-6 w-[92%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(0_0_0/0.9),transparent)]"
+            />
+            <Obraz
+              nazwa="opona-maxx"
+              alt="Opona ciężarowa MÄXX na naczepę, widok z boku i na bieżnik"
+              sizes="(min-width: 48rem) 18.5rem, 13.5rem"
+              priorytet
+              className="relative h-auto w-full"
+            />
+          </div>
+
+          <div className="mt-9 md:mt-11">
+            <WyborRozmiaru />
+          </div>
+          <nav aria-label="Bieżniki na oś" className="mt-4">
+            <ul className="mx-auto grid max-w-[26rem] grid-cols-3 gap-2 sm:flex sm:max-w-none sm:justify-center sm:gap-3">
+              {OSIE_START.map((o) => (
+                <li key={o}>
+                  <PigulkaOsi os={o} href={`#${OS_ID[o]}`} pionowa />
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-      </div>
+      </section>
+
+      <PrzegladOsi />
+      <PlytaRozmiarow />
+      <ZFabryki />
       <Kontakt />
     </>
   );

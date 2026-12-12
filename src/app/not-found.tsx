@@ -4,21 +4,21 @@ export const metadata = { title: "Nie ma takiej strony" };
 
 export default function NieZnaleziono() {
   return (
-    <div className="mx-auto max-w-strona px-5 py-20 md:px-8">
-      <h1 className="text-tytul font-semibold tracking-[-0.02em] leading-[1.02]">Nie ma takiej strony</h1>
-      <p className="mt-4 max-w-[52ch] text-wiekszy">
+    <div className="mx-auto max-w-strona px-5 pt-14 pb-24 text-center md:px-8 md:pt-24 md:pb-32">
+      <h1 className="text-tytul font-bold tracking-[-0.01em]">Nie ma takiej strony</h1>
+      <p className="mx-auto mt-5 max-w-[44ch] text-wiekszy text-cichy">
         Adres mógł się zmienić przy przebudowie strony. Wszystkie opony MÄXX są w&nbsp;tabeli rozmiarów.
       </p>
-      <p className="mt-8 flex flex-wrap gap-3">
+      <p className="mt-9 flex flex-wrap justify-center gap-3">
         <Link
           href="/opony"
-          className="inline-flex min-h-12 items-center bg-marka px-6 font-semibold text-bialy hover:bg-marka-ciemna"
+          className="inline-flex min-h-12 items-center rounded-pigulka bg-marka px-7 font-bold text-bialy transition-colors hover:bg-marka-hover"
         >
           Rozmiary
         </Link>
         <Link
           href="/"
-          className="inline-flex min-h-12 items-center border border-linia-mocna bg-bialy px-6 font-semibold hover:border-tekst"
+          className="inline-flex min-h-12 items-center rounded-pigulka border border-linia-mocna px-7 font-bold transition-colors hover:border-tekst"
         >
           Strona główna
         </Link>
