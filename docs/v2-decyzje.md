@@ -7,9 +7,9 @@ potem http://localhost:8113 (v2), :8112 (v1), :8111 (stara); zrzuty obok siebie:
 2. **Kadry i film producenta na stronie** (prawa): film był na pierwszym ekranie starej strony, v2 używa 11 kadrów i filmu 14,5 MB na żądanie. Rekomendacja: zostawić; w razie wątpliwości potwierdzić u dystrybutora.
 3. **Zdjęcia z prospektów** (opona we wnętrzu 2024, bieżnik 2025): v2 ich nie używa (małe, jasne wnętrze nie pasuje do nocy, „opona w lesie” wygląda na AI). Rekomendacja: nie używać, dopóki producent nie da większych.
 4. **Hasło starej strony** „Z nami każdy kilometr to bezpieczna podróż.” jako pierwsze zdanie pod h1. Rekomendacja: zostawić (ciągłość z 2023).
-5. **Logo czerwone (prospekt 2025)** zamiast niebieskiego z 2023, niebieski został jako światło. Rekomendacja: zostawić czerwone.
+5. **Logo czerwone (prospekt 2025)** zamiast niebieskiego z 2023, niebieski został jako światło. Oba niezależne przeglądy wskazały niebieski jako ciągłość ze starą stroną (stara była cała niebieska); dlatego linki nie są już niebieskie, a czerwień jest jedynym akcentem. Rekomendacja: zostawić czerwone.
 6. **Film w repo i na serwerze** (`public/film/maxx-fabryka.mp4`, 14,5 MB, wgrywany razem ze stroną) zamiast YouTube. Rekomendacja: zostawić (bez śledzenia i ciasteczek, ładuje się dopiero po kliknięciu).
-7. **Osie trzy razy blisko siebie** (nawigacja, pigułki pod oponą, filtr nad kartami; uwaga niezależnego przeglądu). Rekomendacja: zostawić pigułki pod oponą (plan v2, ikony osi ze starej strony); alternatywa: pod oponą tylko wybór rozmiaru.
+7. **Osie w pierwszym ekranie**: rozstrzygnięte przeglądem. Pigułki osi pod oponą usunięte (powtarzały nawigację i filtr nad kartami); pod oponą został tylko wybór rozmiaru. Nic do decyzji.
 8. **E-mail maxx@chmal.pl** (skrzynki nie ma na serwerze, otwarte od v1). Rekomendacja: założyć przekierowanie na skrzynkę biura albo podać adres biura.
 9. **Wdrożenie v2** zamiast v1 (`npm run wdrozenie`, tylko za Twoją zgodą). Rekomendacja: obejrzeć :8113 na telefonie i komputerze, potem wdrożyć v2, a v1 zostawić na gałęzi `main` jako historię.
 10. **Legenda „Jak czytać oznaczenia” na stronie modelu** stoi pod kontaktem (kolejność z v1); przegląd radził przenieść ją pod tabelę. Rekomendacja: zostawić (kontakt ważniejszy), link „Jak czytać oznaczenia” jest przy tabeli na `/opony`.
