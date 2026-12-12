@@ -45,7 +45,7 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
   płycie-2), obrys pól i pigułek `#6c7280` (≥ 3:1 na płycie-2), stopka `#07080a`
   (ciemniejsza od nocy). Klasy UE tylko przy wartościach. Linki w tekście: niebieski jasny `#7fb0ec`
   z podkreśleniem; fokus: obrys 3 px niebieski jasny.
-- Pismo: Lato 400/700/900 (tekst 400, nagłówki 700, liczby i nazwy modeli 900 jak w logo). Cyfry równej
+- Pismo: Lato 400/700/900 (tekst 400, nagłówki 700, liczby i nazwy modeli 900 jak w logo; h1 stron w 400: główna i lista do 56 px, nazwa modelu na stronie modelu do 64 px). Cyfry równej
   szerokości z kroju.
 - Promienie według ról: pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (karty bieżników), płyta 32 (płyta
   modelu, płyty sekcji), zdjęcie 16 (kadry z filmu), stopka 40 (górne rogi), 0 (tabele, linie).
@@ -101,3 +101,12 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
   logo i telefonu (poniżej 384 px mniejsze logo i telefon). Długie słowa niemieckie w nagłówkach tabeli z miękkim
   dzieleniem (Roll-widerstand), na telefonie skróty (Rollwid., Nasshaft.); krótsza podpowiedź w polu rozmiaru en/de.
   Obrazy OG w barwach v2: noc, niebieskie światło, logo 2023, Lato.
+- 2026-12-12 (po niezależnym przeglądzie wyglądu, sesja bez nadzoru): nazwa modelu w h1 strony modelu jak h1 głównej
+  (Lato 400, do 64 px zamiast 104 px w 900), miejsce dostaje bieżnik; bieżnik od sm najwyżej 30rem (źródło ok. 920 px,
+  wyższego nie ma), prawy bok wygasa przed linią kolumn. Baner listy rozmiarów jako jedna płyta, kadr z fabryki wygasa
+  maską w stronę tytułu (półprzezroczysta płyta nad zdjęciem dawała szew na krawędzi zdjęcia). Karty bieżników:
+  zdjęcie 140 % szerokości karty od lewej krawędzi, bieżnik wypełnia dół karty jak w 2023 (wcześniej tylko prawy dolny
+  róg, środek pusty). Pierwszy ekran: cień opony z oryginalnego zdjęcia 2023 (`scripts/cien-opony.mjs`); na telefonie
+  kadr hali niżej (aleja i światła za oponą) i jaśniejszy, przyciemniony tylko pod tekstem. Tabela rozmiarów od lg
+  (1024 px), nagłówki najwyżej w dwóch liniach; etykiety wartości na telefonie pełnymi słowami (de Roll-/widerstand).
+  Pasek osi na telefonie: szerokość pól według napisu (de „Antriebsachse”).

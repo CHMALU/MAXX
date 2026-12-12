@@ -1,6 +1,6 @@
 // Test zachowania strony: filtr osi (:target), aria-current, równe karty, pas kadrów (pauza, poza ekranem, reduced motion), film
 // w dialogu, wybór rozmiaru w pierwszym ekranie → /opony z filtrem (mysz, klawiatura, dotyk). Wersje en i de: wybór
-// rozmiaru (/en → /en/tyres?size=…, /de → /de/reifen?groesse=…), filtr osi na głównej (/en#drive-axle), filtry listy
+// rozmiaru (/en → /en/tyres?size=…, /de → /de/reifen?groesse=…), filtr osi na głównej (/en#drive-axle, /de#antriebsachse), filtry listy
 // w adresie (/de/reifen?achse=…&felge=…), polski filtr osi w adresie, przełącznik języka (odpowiednik strony).
 //   node scripts/zachowanie.mjs [adres=http://localhost:8113]   (przez ciezkie.slice, jedna przeglądarka naraz)
 import { chromium } from "playwright";

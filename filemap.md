@@ -22,21 +22,22 @@
   (klient: `aria-current` i komunikat filtra), `KartaBieznika` (karta z bieżnikiem ciętym krawędzią; wariant
   `maly`), `PiktogramOsi` (SVG ciągnika i naczepy), `WyborRozmiaru` (pigułka, formularz GET do `/opony?rozmiar=…`,
   `/en/tyres?size=…`), `PlytaRozmiarow` (pigułki rozmiarów według obręczy), `ZFabryki` + `PasFabryki` (klient: pas
-  kadrów z pauzą) + `FilmFabryki` (klient: film w `<dialog>`), `TabelaRozmiarow` (tabela, na telefonie wiersze),
+  kadrów z pauzą) + `FilmFabryki` (klient: film w `<dialog>`), `TabelaRozmiarow` (tabela od lg, poniżej wiersze z etykietami),
   `KatalogRozmiarow` (filtry rozmiar, oś, obręcz w adresie; klient), `Kontakt` (płyta), `Legenda`, `KlasaEU`,
   `Obraz` (`<picture>` AVIF/WebP), `Naglowek` (nawigacja według osi), `PrzelacznikJezyka` (klient: PL/EN/DE do
   odpowiednika strony), `LinkStrony` (klient: `aria-current` bieżącej strony), `Stopka`. Komponenty dostają język `j`.
 - `scripts/` — `obrazy.mjs` (sharp), `po-buildzie.mjs` (linki, title, description, canonical, h1, `<html lang>`,
   hreflang zwrotnie, og:*, JSON-LD), `apache-test.sh` (Docker httpd + test `.htaccess`, w tym 20 starych adresów modeli
   i adresy en/de), `zrzuty.mjs` (Playwright + axe), `zachowanie.mjs` (filtr osi, pas, film, reduced motion, wybór
-  rozmiaru, filtry i przełącznik języka w en/de; 32 testy), `lighthouse.mjs`, `og.mjs` (obrazy OG pl/en/de),
-  `og.py` (ikony), `kadr-hero.mjs` (tło pierwszego ekranu z kadru filmu), `wdrozenie.sh` (wydania, kopia, powrót, `--dry-run`), `porownanie.sh` + `porownanie.mjs` (stara, v1, v2
+  rozmiaru, filtry i przełącznik języka w en/de; 33 testy), `lighthouse.mjs`, `og.mjs` (obrazy OG pl/en/de),
+  `og.py` (ikony), `kadr-hero.mjs` (tło pierwszego ekranu z kadru filmu), `cien-opony.mjs` (cień opony na podłodze
+  pierwszego ekranu z oryginału 2023), `wdrozenie.sh` (wydania, kopia, powrót, `--dry-run`), `porownanie.sh` + `porownanie.mjs` (stara, v1, v2
   obok siebie). Przeglądarki (zrzuty, Lighthouse, zachowanie) uruchamiaj po jednej naraz.
 - `public/.htaccess` — adresy bez `.html` (także `/en`, `/en/tyres/…`), 301 ze starych adresów (`/MD5250` →
   `/opony/md5250`), cache, 404.
 - `public/og/` — obrazy udostępniania 1200×630 (pl), `og/en/`, `og/de/` (z `scripts/og.mjs`).
 - `zasoby/` — `obrazy/` (bieżniki ze starej strony, opona bez cienia, siedziba, 11 kadrów z filmu `fabryka-*`,
-  `hero-hala` z `kadr-hero.mjs`), `oryginaly/` (opona z cieniem), `marka/` (logo, M, czerwone logo 2025, niebieski znak do ikon), `biblioteka/` (wszystkie materiały marki z opisem, README).
+  `hero-hala` z `kadr-hero.mjs`, `opona-cien` z `cien-opony.mjs`), `oryginaly/` (opona z cieniem), `marka/` (logo, M, czerwone logo 2025, niebieski znak do ikon), `biblioteka/` (wszystkie materiały marki z opisem, README).
 - `public/film/maxx-fabryka.mp4` — film producenta (7 min) skompresowany ffmpeg: H.264 crf 31, AAC 64k, faststart.
 - `docs/` — `SPEC.md`, `PLAN.md`, `PLAN-v2.md`, `v2-decyzje.md`, `dane-roznice.md`, `design/kierunek.md`, `zrzuty/`,
   `porownanie/` (zrzuty trzech wersji i strona `index.html`), `lighthouse/`.
