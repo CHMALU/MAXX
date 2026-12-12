@@ -1,54 +1,62 @@
-# Kierunek wizualny: maxxopony.pl
+# Kierunek wizualny: maxxopony.pl (v2)
 
-Ostatnia zmiana: 2026-12-11. Decyduje: Dawid. **Stan: propozycja tymczasowa** (sesja bez nadzoru; lista decyzji
-w `~/Projects/prywatne/sesje-w-tle/stan/wizytowki.md`).
+Ostatnia zmiana: 2026-12-12. Decyduje: Dawid. **Stan: propozycja tymczasowa** (sesja bez nadzoru; decyzje
+w `~/Projects/prywatne/sesje-w-tle/stan/wizytowki-v2.md`). v1 (gałąź `main`) Dawid ocenił jako gorszą od starej
+strony: „wszystko kwadratowe, kwadratowe zdjęcia, bez duszy”. v2 **unowocześnia starą stronę (gałąź `legacy`)**
+(skill ui-bez-slopu, `odswiezanie.md`) i zachowuje zyski techniczne v1.
 
-## Przedmiot
-- Co to jest i dla kogo: strona marki opon ciężarowych MÄXX (marka niemiecka, produkcja w Azji) prowadzona przez
-  importera z Żar. Czyta ją zaopatrzeniowiec floty, właściciel serwisu, kierowca: porównuje koszt i parametry,
-  szuka rozmiaru na konkretną oś.
-- Główne zadania: **znaleźć** model na oś; **sprawdzić** rozmiar, indeks, głębokość bieżnika, etykietę UE;
-  **zadzwonić** do importera.
-- Najważniejsza informacja: oś → bieżnik → tabela rozmiarów; numer telefonu.
-- Słownictwo i materiały dziedziny: prospekt producenta 2025 („Der Reifen für Profis, die rechnen”, przegląd osi
-  „Achsübersicht” z kafelkami bieżników, pogłębianie i bieżnikowanie), zbliżenia bieżników ze starej strony,
-  logo MÄXX (szerokie litery, czerwień `#b4100d`).
+## Charakter starej strony (2023, zrzuty `docs/porownanie/zrzuty/stara-*`)
+| Element | Jak było | v2: zachowujemy / poprawiamy |
+|---|---|---|
+| Nastrój i kolory | prawie czarne tło `#0b0b0d`, miękkie niebieskie poświaty (koła światła) za sekcjami, biały tekst, niebieski akcent `#2C6CB8` | **zachowujemy** ciemne tło i poświaty jako światło (jak reflektor nocą); **poprawiamy**: logo i główny przycisk w czerwieni producenta 2025 (`#b4100d`, stary niebieski znak jest nieaktualny, decyzja v1), niebieski zostaje jako światło i linki pomocnicze |
+| Pierwszy ekran | symetryczny: hasło „Z nami każdy kilometr to bezpieczna podróż!”, „MÄXX \| Opony ciężarowe”, duża opona unosząca się na środku w ciemności | **zachowujemy** symetrię i oponę w świetle na środku (`zasoby/oryginaly/opona-maxx.png`); **poprawiamy**: h1 z tym, co to jest, hasło jako lead, wybór rozmiaru i osie pod oponą (zyski v1) |
+| Bieżniki | ciemne karty r12, nazwa + oś u góry, zbliżenie bieżnika wychodzi poza dolną krawędź karty (ucięte przez nią), filtr osi okrągłymi ikonami ciężarówki | **zachowujemy** karty z bieżnikiem ciętym krawędzią i filtr osi z piktogramami; **poprawiamy**: karty pionowe (nie kwadraty), rozmiary na karcie, filtr dostępny z klawiatury |
+| Film | film producenta z fabryki (7 min, 35 MB) na pierwszym ekranie | **poprawiamy**: kadry z filmu jako przesuwający się pas zdjęć (jeden zaplanowany ruch) + film na żądanie (`preload="none"`, mniejszy plik) |
+| Pismo | Lato: nagłówki 700 białe, tekst szary | **zachowujemy** Lato (Łukasz Dziedzic; cyfry równej szerokości, `skan.py font`); **poprawiamy** kontrast tekstu ≥ 4,5:1 |
+| Strona modelu | duża ciemna płyta r30: nazwa i oś po lewej, bieżnik wychodzący z lewego dolnego rogu, cechy w 2 kolumnach, tabela | **zachowujemy** płytę i bieżnik z rogu; **poprawiamy**: pełna tabela z v1, rozszyfrowany indeks, etykieta UE |
+| Kontakt | ciemna karta z formularzem | **poprawiamy**: telefony jako pigułki, zdjęcie siedziby, bez formularza (decyzja v1) |
+| Szum | licznik „8484 recenzji”, „10000+”, pusta mapa, wjazd treści (ScrollReveal) | **odpada** |
 
-## Atrybuty
+Zyski v1, które zostają: dane z prospektu 2025 (`src/dane/modele.ts`), filtry rozmiar/oś/obręcz w adresie,
+tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność, skrypt wdrożenia, polszczyzna.
+
+## Atrybuty v2
 | Atrybut | W jaki sposób? | Konsekwencja wizualna |
 |---|---|---|
-| techniczny jak karta danych | wszystko da się porównać liczbą | tabele i wiersze danych, cyfry tabelaryczne, promień 0 jak w karcie technicznej |
-| dla tych, którzy liczą | producent mówi o koszcie na kilometr i drugim życiu opony | parametry pierwszoplanowe (głębokość bieżnika, indeks), nic dekoracyjnego |
-| uporządkowany według osi | tak myśli kierowca i serwis | strona główna = przegląd osi z kafelkami bieżników, filtr osi w tabeli |
-| szybki na telefonie | czytany w terenie | bez wideo (stary film 35 MB wypada), AVIF/WebP, wiersze zamiast szerokich tabel |
+| rozpoznawalna (ta sama marka co w 2023) | ciemność, światło, opona na środku | tło prawie czarne, niebieskie poświaty, Lato, karty z bieżnikiem z krawędzi |
+| produkt w świetle | opona i bieżnik są bohaterami, jak w salonie nocą | opona na pierwszym ekranie z poświatą i cieniem, bieżniki duże, cięte krawędzią karty |
+| z fabryki, nie z katalogu | prawdziwe kadry z filmu producenta (ciepłe światło hali) | pas zdjęć z fabryki r16 o różnej szerokości, film na żądanie |
+| techniczna | dane są treścią (z v1) | tabele, cyfry, rozszyfrowane indeksy, etykieta UE |
 
-## Referencje
-| Referencja | Co bierzemy | Czego nie bierzemy |
+## Referencje v2 (skill ui-bez-slopu `wzorce.md`)
+| Referencja | Co bierzemy | Czego nie |
 |---|---|---|
-| Prospekt MÄXX 2025 („Achsübersicht”) | przegląd osi jako siatka jednakowo kadrowanych bieżników | czerwone paski pod nagłówkami, zdjęcia z torem wyścigowym |
-| Vredestein PL, katalog (`wzorce.md` skilla) | jednakowy kadr opony, liczba rozmiarów i klasy UE przy modelu | tekst w grafice, angielskie podtytuły |
-| Nokian Tyres PL, rozmiary | wiersz rozmiaru z rozszyfrowanym indeksem | wersaliki z rozstrzałem |
-| Polestar UK | siatka modeli rozdzielona liniami 1 px, promień 0 | gigantyczne linki |
+| Stara maxxopony.pl (gałąź `legacy`) | ciemność + poświaty, opona na środku, karty z bieżnikiem z krawędzi, ikony osi, płyta modelu | liczniki recenzji, wjazd treści, pusta mapa |
+| Huly | ciemne pasma z jednym dużym obrazem w świetle, poświata wychodząca poza ramkę | neon, 6 wideo w pętli |
+| Thaumatec | produkt wycięty na gradiencie w zaokrąglonej karcie, akcent tylko na faktach | 3D |
+| Bezpieczny Senior | jeden ruch z pauzą, zatrzymaniem poza ekranem i reduced-motion | — |
+| Sentry | opona stoi na słowie/krawędzi (coś przechodzi przez krawędź) | trzy kroje |
 
 ## Tokeny (źródło prawdy: `src/app/globals.css`, `@theme`)
-- Kolory: tło `#f5f5f4`, białe pola `#ffffff`, tekst `#18181b`, cichy `#52525b`, linie `#e4e4e7`,
-  czerwień MÄXX `#b4100d` (z logo w prospekcie 2025; 6,9:1 na białym), stopka grafit `#1f2328`.
-  Klasy etykiety UE tylko przy wartościach A–E.
-- Pismo: Archivo (grotesk z osią szerokości; tekst 400, nagłówki 600). Nazwy modeli i duże liczby w szerokości
-  112 % (echo szerokich liter logo MÄXX). Cyfry `tabular-nums`.
-- Promień 0 wszędzie (karta techniczna); jedyny wyjątek: znacznik klasy UE (2 px).
-- Element podpisowy: **przegląd osi** — trzy pasy (prowadząca, napędowa, naczepa), w każdym kafelki bieżników
-  w identycznym kadrze, z nazwą modelu i zakresem rozmiarów.
+- Kolory: noc `#0b0c10` (tło), płyta `#14161c`, płyta-2 `#1c1f27` (karty), linia `#2a2e38`, tekst `#f3f4f6`,
+  cichy `#a8adb8` (≥ 7:1 na nocy), światło `#2c6cb8` (poświaty, tylko jako gradient radialny o niskiej
+  nieprzezroczystości), link `#7fb0ec`, czerwień MÄXX `#b4100d` (logo, główny przycisk z białym tekstem 6,9:1),
+  czerwień jasna `#e0453c` do drobnych oznaczeń na ciemnym (≥ 4,5:1). Klasy UE tylko przy wartościach.
+- Pismo: Lato 400/700/900 (tekst 400, nagłówki 700, liczby i nazwy modeli 900 jak w logo). Cyfry równej
+  szerokości z kroju.
+- Promienie według ról: pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (karty bieżników), płyta 32 (płyta
+  modelu, płyty sekcji), zdjęcie 16 (kadry z filmu), 0 (tabele, linie).
+- Element podpisowy: opona w świetle na środku pierwszego ekranu + karty z bieżnikiem ciętym krawędzią karty.
 
 ## Wyjątki od anty-listy (świadome)
-- Promień 0 i linie 1 px: wynika z „karty technicznej” i z prospektu; nie łączymy z innymi kliszami „broadsheet”
-  (bez szeryfów, bez wersalików z rozstrzałem, bez kremowego tła).
-- Czerwień marki dla akcji i nazw modeli.
+- Prawie czarne tło i niebieskie poświaty: to charakter starej strony marki (zachowany na prośbę właściciela),
+  nie odruch; akcent jest czerwienią producenta, nie „kwaśnym” kolorem.
+- Ruch: przesuwający się pas kadrów z fabryki (jeden, z pauzą, zatrzymaniem poza ekranem, reduced-motion).
 
 ## Nie tego
-- Ciemnej strony z niebieską poświatą i licznikiem „8484 pozytywnych recenzji” jak stara strona.
-- Wideo na pierwszym ekranie, karuzel, animacji przy przewijaniu.
-- Wyglądu bliźniaczego z well-plus.pl (inny krój, inny element podpisowy, promień 0).
+- Jasnoszarej strony v1 z kwadratowymi miniaturami bieżników 7 w rzędzie.
+- Liczników recenzji, zmyślonych liczb, autoodtwarzanego filmu.
+- Neonów i gradientowego tekstu.
 
 ## Dziennik decyzji
 - 2026-12-11: logo i czerwień z prospektu 2025 (producent zmienił identyfikację; stary niebieski znak ze strony
@@ -67,3 +75,5 @@ w `~/Projects/prywatne/sesje-w-tle/stan/wizytowki.md`).
 - 2026-12-11: linie 1 px (także nad pasami osi i pod nagłówkiem tabeli), bez powiększania zdjęć po najechaniu,
   pismo 14 / 16 / 19 / 28 + tytuł i grubości 400 / 600; obrys pól `#8a8a93` (3:1), fokus w stopce biały.
 - 2026-12-11: masa opisana jako dane importera z 2023 r. (prospekt jej nie podaje), MT3590 jako prospekt 2024.
+- 2026-12-12 (v2): powrót do charakteru starej strony (powyżej). Lato zamiast Archivo (krój starej strony, cyfry
+  równe). Ciemne tło i poświaty z 2023, czerwień z logo producenta 2025. Kadry z filmu producenta zamiast „bez wideo”.
