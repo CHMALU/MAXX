@@ -46,3 +46,9 @@ Uwagi v2:
   pierwszy pomiar 79 (TBT 890 ms, hydratacja tabeli), powtórzenie 99. Główna i model na telefonie 92 (TBT 310–350 ms,
   LCP 1,6–2,0 s: opona w pierwszym ekranie i bieżnik na płycie modelu).
 - Film (14,5 MB) nie wchodzi do wagi strony: `<video>` powstaje dopiero po kliknięciu „Obejrzyj film”.
+| v2 po 2. przeglądzie | http://localhost:8092/ | telefon | 99 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 872 KiB |
+| v2 po 2. przeglądzie | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 797 KiB |
+| v2 po 2. przeglądzie | http://localhost:8092/opony | telefon | 100 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 617 KiB |
+| v2 po 2. przeglądzie | http://localhost:8092/opony | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 633 KiB |
+| v2 po 2. przeglądzie | http://localhost:8092/opony/mt3420 | telefon | 98 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 823 KiB |
+| v2 po 2. przeglądzie | http://localhost:8092/opony/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 734 KiB |
