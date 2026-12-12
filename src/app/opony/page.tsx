@@ -48,7 +48,7 @@ export default function Rozmiary() {
               className="aspect-[16/10] h-auto w-full object-cover md:aspect-[16/9]"
             />
           </div>
-          <div className="relative z-10 mx-3 -mt-16 rounded-plyta bg-plyta/90 px-6 py-7 backdrop-blur-md md:col-span-6 md:col-start-1 md:row-start-1 md:mx-0 md:mt-0 md:px-10 md:py-10">
+          <div className="relative z-10 mx-3 -mt-16 rounded-plyta bg-plyta/95 px-6 py-7 md:col-span-6 md:col-start-1 md:row-start-1 md:mx-0 md:mt-0 md:px-10 md:py-10">
             <h1 className="text-tytul font-bold tracking-[-0.01em]">Rozmiary opon MÄXX</h1>
             <p className="mt-4 max-w-[44ch] text-wiekszy text-cichy">
               Wszystkie opony MÄXX w&nbsp;jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80&nbsp;R22.5.

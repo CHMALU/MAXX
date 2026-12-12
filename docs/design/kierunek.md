@@ -40,12 +40,14 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
 ## Tokeny (źródło prawdy: `src/app/globals.css`, `@theme`)
 - Kolory: noc `#0b0c10` (tło), płyta `#14161c`, płyta-2 `#1c1f27` (karty), linia `#2a2e38`, tekst `#f3f4f6`,
   cichy `#a8adb8` (≥ 7:1 na nocy), światło `#2c6cb8` (poświaty, tylko jako gradient radialny o niskiej
-  nieprzezroczystości), link `#7fb0ec`, czerwień MÄXX `#b4100d` (logo, główny przycisk z białym tekstem 6,9:1),
-  czerwień jasna `#e0453c` do drobnych oznaczeń na ciemnym (≥ 4,5:1). Klasy UE tylko przy wartościach.
+  nieprzezroczystości), link `#7fb0ec`, czerwień MÄXX `#b4100d` (logo, główny przycisk z białym tekstem 6,9:1;
+  najechanie `#c9150f`), czerwień jasna `#ea5a4f` do drobnych oznaczeń na ciemnym (≥ 4,5:1 także na płycie-2;
+  `#e0453c` miał tylko 4,0:1 na kartach), obrys pól i pigułek `#6c7280` (≥ 3:1 na płycie-2), stopka `#07080a`
+  (ciemniejsza od nocy). Klasy UE tylko przy wartościach.
 - Pismo: Lato 400/700/900 (tekst 400, nagłówki 700, liczby i nazwy modeli 900 jak w logo). Cyfry równej
   szerokości z kroju.
 - Promienie według ról: pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (karty bieżników), płyta 32 (płyta
-  modelu, płyty sekcji), zdjęcie 16 (kadry z filmu), 0 (tabele, linie).
+  modelu, płyty sekcji), zdjęcie 16 (kadry z filmu), stopka 40 (górne rogi), 0 (tabele, linie).
 - Element podpisowy: opona w świetle na środku pierwszego ekranu + karty z bieżnikiem ciętym krawędzią karty.
 
 ## Wyjątki od anty-listy (świadome)
@@ -77,3 +79,8 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
 - 2026-12-11: masa opisana jako dane importera z 2023 r. (prospekt jej nie podaje), MT3590 jako prospekt 2024.
 - 2026-12-12 (v2): powrót do charakteru starej strony (powyżej). Lato zamiast Archivo (krój starej strony, cyfry
   równe). Ciemne tło i poświaty z 2023, czerwień z logo producenta 2025. Kadry z filmu producenta zamiast „bez wideo”.
+- 2026-12-12 (budowa v2, sesja bez nadzoru): filtr osi na głównej jako linki do `/#napedowa` z `:has(:target)` w CSS
+  (działa bez JS, z klawiatury i po odświeżeniu; JS dodaje tylko `aria-current` i komunikat). Pigułki osi
+  z piktogramami ciągnika i naczepy w stylu ikon `TRAILER_*` (pełne koło = ta oś). Film skompresowany do 14,5 MB
+  (`public/film/maxx-fabryka.mp4`), otwierany w `<dialog>`, wideo powstaje dopiero po kliknięciu. Lista `/opony`:
+  kadr z hali w ramie r32, płyta z tytułem zachodzi na jego krawędź (bez `backdrop-blur`).

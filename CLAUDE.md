@@ -28,5 +28,10 @@ Swapping one default for another (cream -> sage, cards -> zero-radius hairlines)
 Every visual decision must trace to this project's design direction; ask when it does not.
 A report that something is fixed is not evidence: verify with a screenshot, a scan or a test.
 
-Wyjątki projektu: promień 0 i linie 1 px (karta techniczna, prospekt producenta); kolory klas etykiety UE (A–E)
-tylko przy wartościach etykiety; czerwień MÄXX (#b4100d z logo) dla akcji i nazw modeli, nie dla błędów.
+Wyjątki projektu (v2, `docs/design/kierunek.md`): prawie czarne tło `#0b0c10` i niebieskie poświaty (tylko gradienty
+radialne o niskiej nieprzezroczystości) to charakter starej strony marki z 2023, zachowany na prośbę właściciela;
+akcent to czerwień MÄXX (`#b4100d` z logo 2025) na logo i głównym przycisku, nie dla błędów. Promienie według ról:
+pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (bieżniki), płyta 32, zdjęcie 16, stopka 40 (górne rogi);
+0 tylko w tabelach i liniach. Element podpisowy: opona w świetle na środku pierwszego ekranu i karty z bieżnikiem
+ciętym krawędzią karty. Jeden ruch na stronie: pas kadrów z fabryki (pauza, poza ekranem stoi, reduced motion).
+Kolory klas etykiety UE (A–E) tylko przy wartościach etykiety.
