@@ -36,31 +36,31 @@ export default function Rozmiary() {
   return (
     <>
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        {/* Nagłówek jak u Thaumateca: kadr z fabryki w ramie r32 i matowa płyta z tytułem, która zachodzi
-            na jego krawędź (telefon: płyta pod kadrem, nachodzi na jego dół). */}
-        <header className="relative mt-3 grid md:mt-4 md:grid-cols-12 md:items-center">
-          <div className="relative overflow-hidden rounded-plyta md:col-span-8 md:col-start-5 md:row-start-1">
+        {/* Nagłówek: kadr z fabryki w ramie r32 po prawej i płyta z tytułem, która zachodzi na jego lewą część,
+            wyrównana do górnej i dolnej krawędzi kadru. Telefon: kadr, a pod nim tytuł bez płyty. */}
+        <header className="relative mt-3 grid md:mt-4 md:grid-cols-12">
+          <div className="relative overflow-hidden rounded-zdjecie md:col-span-8 md:col-start-5 md:row-start-1 md:aspect-[16/9] md:self-stretch md:rounded-plyta">
             <Obraz
               nazwa="fabryka-hala-prasy-opony"
               alt="Hala fabryki producenta: rząd pras wulkanizacyjnych i opony przy linii (kadr z filmu producenta)"
               sizes="(min-width: 76rem) 48rem, (min-width: 48rem) 66vw, 92vw"
               priorytet
-              className="aspect-[2/1] h-auto w-full object-cover md:aspect-[16/9]"
+              className="aspect-[5/2] h-auto w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
             />
           </div>
-          <div className="relative z-10 mx-3 -mt-12 rounded-plyta bg-plyta/95 px-6 py-6 md:col-span-6 md:col-start-1 md:row-start-1 md:mx-0 md:mt-0 md:px-10 md:py-10">
+          <div className="relative z-10 pt-6 md:col-span-6 md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-center md:rounded-plyta md:bg-plyta/95 md:px-10 md:py-10">
             <h1 className="text-tytul font-bold tracking-[-0.01em]">Rozmiary opon MÄXX</h1>
             <p className="mt-3 max-w-[44ch] text-cichy md:mt-4 md:text-wiekszy">
               Wszystkie opony MÄXX w&nbsp;jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80&nbsp;R22.5.
             </p>
-            <p className="mt-3 max-w-[60ch] text-maly text-cichy">
-              Źródło danych: {ZRODLO_DANYCH}, MT3590 według prospektu 2024; masa: {ZRODLO_MASY}.
-            </p>
           </div>
         </header>
-        <div className="mt-10 md:mt-14">
+        <div className="mt-8 md:mt-14">
           <script dangerouslySetInnerHTML={{ __html: FILTR_WSTEPNY }} />
           <KatalogRozmiarow grupy={grupy} osie={osie} />
+          <p className="mt-8 max-w-[70ch] text-maly text-cichy">
+            Źródło danych: {ZRODLO_DANYCH}, MT3590 według prospektu 2024; masa: {ZRODLO_MASY}.
+          </p>
         </div>
         <div className="pt-14 md:pt-20">
           <Legenda />
