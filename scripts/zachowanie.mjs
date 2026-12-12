@@ -31,7 +31,8 @@ const stan = () => s.$eval(".pas-tor", (e) => getComputedStyle(e).animationPlayS
 await s.goto(B + "/", { waitUntil: "networkidle" });
 await s.evaluate(() => document.querySelector(".pas").scrollIntoView({ block: "center" }));
 await s.mouse.move(5, 5);
-await s.waitForTimeout(400);
+// IntersectionObserver zgłasza wejście na ekran asynchronicznie; przy obciążonym CPU trwa to dłużej niż 400 ms.
+await s.waitForFunction(() => getComputedStyle(document.querySelector(".pas-tor")).animationPlayState === "running", null, { timeout: 5000 }).catch(() => {});
 ok((await stan()) === "running", `pas na ekranie: ${await stan()}`);
 await s.evaluate(() => window.scrollTo(0, 0));
 await s.waitForTimeout(400);
