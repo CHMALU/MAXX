@@ -57,8 +57,9 @@ for m in modele:
             if OS[o] not in osie: osie.append(OS[o])
     plansza(m["nazwa"], ", ".join(osie), m["obraz"]).save(wyj / f"{m['slug']}.jpg", quality=86, optimize=True, progressive=True)
 
-# Ikony: litera M z logo na białym kwadracie (czytelna także na ciemnym pasku kart).
-znak = Image.open(KORZEN / "zasoby/marka/znak.png").convert("RGBA")
+# Ikony: litera M z logo na białym kwadracie (czytelna także na ciemnym pasku kart). Obrazy OG wyżej są jeszcze
+# czerwone (v1); niebieskie przyjdą z etapem SEO.
+znak = Image.open(KORZEN / "zasoby/marka/znak-niebieski.png").convert("RGBA")  # niebieski MÄXX (decyzja 5)
 def ikona(bok, margines):
     c = Image.new("RGBA", (bok, bok), (255, 255, 255, 255))
     z = znak.copy(); z.thumbnail((bok - 2 * margines, bok - 2 * margines), Image.LANCZOS)

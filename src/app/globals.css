@@ -15,10 +15,9 @@
   --color-tekst: #f3f4f6;
   --color-cichy: #a8adb8; /* ≥ 7:1 na nocy, ≥ 6:1 na płycie-2 */
   --color-swiatlo: #2c6cb8; /* tylko w poświatach (gradient radialny, niska nieprzezroczystość) */
-  --color-swiatlo-jasne: #7fb0ec; /* tylko światło: odblask pod oponą na pierwszym ekranie */
-  --color-marka: #b4100d; /* czerwień MÄXX z logo 2025: logo i główny przycisk (biały tekst 6,9:1) */
-  --color-marka-hover: #c9150f;
-  --color-marka-jasna: #ea5a4f; /* drobne oznaczenia na ciemnym: ≥ 4,5:1 także na płycie-2 */
+  --color-marka: #2c6cb8; /* niebieski MÄXX z logo 2023: logo, przyciski, aktywne stany (biały tekst 5,3:1) */
+  --color-marka-hover: #3374c4; /* jaśniejszy przy najechaniu (biały tekst 4,7:1) */
+  --color-marka-jasna: #7fb0ec; /* niebieski do tekstu na ciemnym: linki, fokus, oznaczenia (≥ 7,3:1 na płycie-2) */
   --color-bialy: #ffffff;
   --color-eu-a: #00a651;
   --color-eu-b: #8cc63f;
@@ -98,7 +97,7 @@
     font-kerning: normal;
   }
   :focus-visible {
-    outline: 3px solid var(--color-tekst);
+    outline: 3px solid var(--color-marka-jasna);
     outline-offset: 3px;
   }
   table {
@@ -192,9 +191,9 @@
 #biezniki:has(#napedowa:target) [data-filtr="napedowa"],
 #biezniki:has(#naczepa:target) [data-filtr="naczepa"],
 #biezniki:not(:has([data-kotwica-osi]:target)) [data-filtr="biezniki"] {
-  background-color: var(--color-tekst);
-  border-color: var(--color-tekst);
-  color: var(--color-noc);
+  background-color: var(--color-marka);
+  border-color: var(--color-marka);
+  color: var(--color-bialy);
 }
 
 /* Pas kadrów z fabryki: jeden zaplanowany ruch. Pauza pod kursorem i fokusem, poza ekranem i przyciskiem. */

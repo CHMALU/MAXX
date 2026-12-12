@@ -15,7 +15,7 @@ type FiltrOsi = Os | "dowolna";
 const slug = (r: string) => r.toLowerCase().replace(/[/.]/g, "-");
 
 const PRZYCISK =
-  "inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna px-4 font-bold transition-colors hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-noc";
+  "inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna px-4 font-bold transition-colors hover:border-tekst aria-pressed:border-marka aria-pressed:bg-marka aria-pressed:text-bialy";
 
 /**
  * Tabele rozmiarów pogrupowane obręczą, z filtrami: oś, obręcz, rozmiar. HTML z builda pokazuje wszystko
@@ -165,7 +165,7 @@ export function KatalogRozmiarow({ grupy, osie }: { grupy: Grupa[]; osie: Os[] }
       {!ile && (
         <p className="pt-8">
           Brak opon MÄXX w&nbsp;tym zestawieniu.{" "}
-          <button type="button" onClick={wyczysc} className="font-bold text-tekst underline decoration-cichy underline-offset-4 hover:decoration-tekst">
+          <button type="button" onClick={wyczysc} className="font-bold text-marka-jasna underline underline-offset-4 hover:decoration-2">
             Pokaż wszystkie
           </button>
         </p>

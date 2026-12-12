@@ -56,7 +56,7 @@ export default function StronaGlowna() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-swiatlo-jasne)_22%,transparent),transparent)]"
+              className="pointer-events-none absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-marka-jasna)_22%,transparent),transparent)]"
             />
             <div
               aria-hidden="true"

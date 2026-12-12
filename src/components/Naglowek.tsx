@@ -34,7 +34,7 @@ export function Naglowek() {
             <li className="border-l border-linia md:pl-8">
               <LinkStrony
                 href="/opony"
-                className="flex min-h-11 items-center justify-center whitespace-nowrap text-cichy underline-offset-8 hover:text-tekst hover:underline aria-[current=page]:font-bold aria-[current=page]:text-tekst md:justify-start"
+                className="flex min-h-11 items-center justify-center whitespace-nowrap text-cichy underline-offset-8 hover:text-tekst hover:underline aria-[current=page]:font-bold aria-[current=page]:text-tekst aria-[current=page]:underline aria-[current=page]:decoration-marka-jasna aria-[current=page]:decoration-2 md:justify-start"
               >
                 Rozmiary
               </LinkStrony>
@@ -43,7 +43,7 @@ export function Naglowek() {
         </nav>
         <a
           href={tel.href}
-          className="ml-auto inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap tabular-nums underline-offset-4 hover:underline"
+          className="ml-auto inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap tabular-nums underline-offset-4 hover:text-marka-jasna hover:underline"
         >
           <span className="hidden font-normal text-cichy sm:inline">Importer:</span>
           {tel.wyswietl}
