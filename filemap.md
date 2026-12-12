@@ -16,7 +16,7 @@
   `PlytaRozmiarow` (pigułki rozmiarów według obręczy), `ZFabryki` + `PasFabryki` (klient: pas kadrów z pauzą)
   + `FilmFabryki` (klient: film w `<dialog>`), `TabelaRozmiarow` (tabela, na telefonie wiersze),
   `KatalogRozmiarow` (filtry rozmiar, oś, obręcz w adresie; klient), `Kontakt` (płyta), `Legenda`, `KlasaEU`,
-  `Obraz` (`<picture>` AVIF/WebP), `Naglowek` (nawigacja według osi), `Stopka`.
+  `Obraz` (`<picture>` AVIF/WebP), `Naglowek` (nawigacja według osi), `LinkStrony` (klient: `aria-current` bieżącej strony), `Stopka`.
 - `scripts/` — `obrazy.mjs` (sharp), `po-buildzie.mjs` (linki, title, description, canonical, h1),
   `apache-test.sh` (Docker httpd + test `.htaccess`, w tym 20 starych adresów modeli), `zrzuty.mjs`
   (Playwright + axe), `zachowanie.mjs` (filtr osi, pas, film, reduced motion), `lighthouse.mjs`, `og.py` (OG
