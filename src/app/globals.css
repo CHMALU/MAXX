@@ -179,18 +179,19 @@
 }
 
 /*
- * Filtr osi bez JS (strona główna): adres /#napedowa celuje w kotwicę w sekcji bieżników, a :has(:target)
- * ukrywa karty innych osi i podświetla pigułkę. Działa z nawigacji, z pigułek filtra i po odświeżeniu.
+ * Filtr osi bez JS (strona główna): adres /#napedowa (/en#drive-axle, /de#hinterachse) celuje w kotwicę w sekcji
+ * bieżników, a :has(:target) ukrywa karty innych osi i podświetla pigułkę. Działa z nawigacji, z pigułek filtra
+ * i po odświeżeniu. Selektory po atrybutach data-* (te same w każdym języku), kotwice są przetłumaczone.
  */
-#biezniki:has(#prowadzaca:target) [data-osie]:not([data-osie~="prowadzaca"]),
-#biezniki:has(#napedowa:target) [data-osie]:not([data-osie~="napedowa"]),
-#biezniki:has(#naczepa:target) [data-osie]:not([data-osie~="naczepa"]) {
+[data-przeglad-osi]:has([data-kotwica-osi="prowadzaca"]:target) [data-osie]:not([data-osie~="prowadzaca"]),
+[data-przeglad-osi]:has([data-kotwica-osi="napedowa"]:target) [data-osie]:not([data-osie~="napedowa"]),
+[data-przeglad-osi]:has([data-kotwica-osi="naczepa"]:target) [data-osie]:not([data-osie~="naczepa"]) {
   display: none;
 }
-#biezniki:has(#prowadzaca:target) [data-filtr="prowadzaca"],
-#biezniki:has(#napedowa:target) [data-filtr="napedowa"],
-#biezniki:has(#naczepa:target) [data-filtr="naczepa"],
-#biezniki:not(:has([data-kotwica-osi]:target)) [data-filtr="biezniki"] {
+[data-przeglad-osi]:has([data-kotwica-osi="prowadzaca"]:target) [data-filtr="prowadzaca"],
+[data-przeglad-osi]:has([data-kotwica-osi="napedowa"]:target) [data-filtr="napedowa"],
+[data-przeglad-osi]:has([data-kotwica-osi="naczepa"]:target) [data-filtr="naczepa"],
+[data-przeglad-osi]:not(:has([data-kotwica-osi]:target)) [data-filtr="biezniki"] {
   background-color: var(--color-marka);
   border-color: var(--color-marka);
   color: var(--color-bialy);

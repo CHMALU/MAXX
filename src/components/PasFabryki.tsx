@@ -7,7 +7,17 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
  * .pas-tor); tu tylko zatrzymanie poza ekranem (IntersectionObserver) i przycisk „Zatrzymaj”. Pauza pod
  * kursorem i przy fokusie jest w CSS, a przy prefers-reduced-motion pas stoi i da się go przewinąć.
  */
-export function PasFabryki({ kadry, kopia, podpis }: { kadry: ReactNode; kopia: ReactNode; podpis: string }) {
+export function PasFabryki({
+  kadry,
+  kopia,
+  podpis,
+  napisy,
+}: {
+  kadry: ReactNode;
+  kopia: ReactNode;
+  podpis: string;
+  napisy: { zatrzymaj: string; wznow: string };
+}) {
   const pas = useRef<HTMLDivElement>(null);
   const [zatrzymany, ustawZatrzymany] = useState(false);
   const [pozaEkranem, ustawPozaEkranem] = useState(false);
@@ -48,7 +58,7 @@ export function PasFabryki({ kadry, kopia, podpis }: { kadry: ReactNode; kopia: 
             <svg viewBox="0 0 12 12" aria-hidden="true" className="size-3 fill-current">
               {zatrzymany ? <path d="M2 1l9 5-9 5z" /> : <path d="M2 1h3v10H2zM7 1h3v10H7z" />}
             </svg>
-            {zatrzymany ? "Wznów pas zdjęć" : "Zatrzymaj pas zdjęć"}
+            {zatrzymany ? napisy.wznow : napisy.zatrzymaj}
           </button>
         )}
       </figcaption>

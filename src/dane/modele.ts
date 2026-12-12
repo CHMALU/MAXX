@@ -28,7 +28,7 @@ export type { Klasa, KlasaHalasu, Model, Os, Poglebianie, Rozmiar } from "./typy
 // - zimowa: ikona „Winterreifen” (s. 8); nosnosc5t: ikona „5.000 kg Traglast” (s. 8, tabela Trailer s. 6);
 // - poglebianie: tabela „Profilübersicht” (s. 4, Nachschneidetiefe / -breite / -radius);
 // - bieżnikowanie dotyczy wszystkich opon MÄXX (s. 5: „Alle MÄXX Reifen sind … runderneuerbar”, „bis zu zweimal”),
-//   więc nie ma pola: BIEZNIKOWANIE w src/dane/pomocnicze.ts.
+//   więc nie ma pola: `model.p.bieznikowanieWartosc` w src/i18n/slownik.ts.
 // M+S i 3PMSF są w polach rozmiarów. Zdania o osiach (MFT3050, MT3420) wynikają z pól `osie`, więc wypadły.
 
 export const MODELE: Model[] = [

@@ -7,32 +7,29 @@ import { WyborRozmiaru } from "@/components/WyborRozmiaru";
 import { PlytaRozmiarow } from "@/components/PlytaRozmiarow";
 import { ZFabryki } from "@/components/ZFabryki";
 import { Kontakt } from "@/components/Kontakt";
-import { cale, odmiana, rozmiarow } from "@/lib/format";
-import { STRONA } from "@/lib/strona";
-
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { url: "/" },
-};
+import { GLOWNA, type Jezyk } from "@/i18n/adresy";
+import { slownik } from "@/i18n/slownik";
+import { zakresCali } from "@/lib/format";
+import { jsonLd, ldGlowna, metadane } from "@/lib/seo";
 
 const rozmiary = wszystkieRozmiary();
 const obrecze = [...new Set(rozmiary.map((r) => obrecz(r.rozmiar)))].sort((a, b) => parseFloat(a) - parseFloat(b));
 const liczbaRozmiarow = new Set(rozmiary.map((r) => r.rozmiar)).size;
 
+export function metaGlowna(j: Jezyk): Metadata {
+  const t = slownik(j);
+  return metadane(j, GLOWNA, { tytul: { absolute: t.meta.tytul }, opis: t.meta.opis, ogTytul: t.meta.tytul });
+}
+
 // Pierwszy ekran jak na starej stronie: symetria, opona w świetle na środku, a pod nią wybór rozmiaru. Osie wybiera
 // się w filtrze nad kartami tuż poniżej (i w nawigacji), więc pierwszy ekran ich nie powtarza.
-export default function StronaGlowna() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Brand",
-    name: "MÄXX",
-    url: STRONA.url,
-    logo: `${STRONA.url}/logo.svg`,
-  };
+export function StronaGlowna({ j }: { j: Jezyk }) {
+  const t = slownik(j);
   const zimowe = czyWszystkie("mPlusS") && czyWszystkie("pmsf");
+  const [przed, po] = t.glowna.lead(MODELE.length, liczbaRozmiarow);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ldGlowna(j))} />
       <section aria-labelledby="tytul" className="relative isolate overflow-x-clip">
         {/* Baner: hala fabryki producenta nocą (kadr z filmu, scripts/kadr-hero.mjs), aleja z rzędem pras biegnie
             do środka, a opona stoi na niej w świetle. Kadr wygasa do nocy na brzegach; od md wchodzi pod nagłówek. */}
@@ -51,16 +48,15 @@ export default function StronaGlowna() {
         </div>
         <div className="mx-auto max-w-strona px-5 pt-8 pb-8 text-center md:px-8 md:pt-12 md:pb-12">
           <h1 id="tytul" className="text-tytul font-normal tracking-[-0.005em]">
-            Opony ciężarowe MÄXX
+            {t.glowna.h1}
           </h1>
           <p className="mx-auto mt-4 max-w-[34ch] text-wiekszy text-cichy md:mt-5 md:max-w-[52ch]">
-            Z&nbsp;nami każdy kilometr to bezpieczna podróż.{" "}
-            {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])} na oś prowadzącą, napędową i&nbsp;naczepę,{" "}
-            {rozmiarow(liczbaRozmiarow)} na obręcze{" "}
+            {przed}
             <span className="whitespace-nowrap">
-              {obrecze[0].replace(".", ",")}–{cale(obrecze.at(-1)!)}
+              {zakresCali(obrecze[0], obrecze.at(-1)!, j)}
+              {po}
             </span>
-            {zimowe ? ", wszystkie z oznaczeniami M+S i 3PMSF" : ""}.
+            {zimowe ? t.glowna.zimowe : ""}.
           </p>
 
           {/* Opona w świetle: poświata za nią, miękki cień i odblask na „podłodze”. */}
@@ -79,7 +75,7 @@ export default function StronaGlowna() {
             />
             <Obraz
               nazwa="opona-maxx"
-              alt="Opona ciężarowa MÄXX z napisem marki na boku"
+              alt={t.glowna.altOpony}
               sizes="(min-width: 48rem) 18.5rem, (min-width: 40rem) 13.5rem, 10.5rem"
               priorytet
               className="relative h-auto w-full"
@@ -87,15 +83,15 @@ export default function StronaGlowna() {
           </div>
 
           <div className="mt-7 md:mt-11">
-            <WyborRozmiaru />
+            <WyborRozmiaru j={j} />
           </div>
         </div>
       </section>
 
-      <PrzegladOsi />
-      <PlytaRozmiarow />
-      <ZFabryki />
-      <Kontakt />
+      <PrzegladOsi j={j} />
+      <PlytaRozmiarow j={j} />
+      <ZFabryki j={j} />
+      <Kontakt j={j} />
     </>
   );
 }

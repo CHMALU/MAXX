@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Dwa root layouty (app/(pl) i app/[lang]), więc 404 z app/global-not-found.tsx (out/404.html).
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

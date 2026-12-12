@@ -8,7 +8,15 @@ const FILM = "/film/maxx-fabryka.mp4";
  * Film producenta na żądanie: przycisk otwiera <dialog> z <video>. Wideo powstaje dopiero po otwarciu
  * (bez pobierania filmu i plakatu wcześniej). Bez JS link prowadzi prosto do pliku MP4.
  */
-export function FilmFabryki({ plakat, opis }: { plakat: string; opis: string }) {
+export function FilmFabryki({
+  plakat,
+  opis,
+  napisy,
+}: {
+  plakat: string;
+  opis: string;
+  napisy: { obejrzyj: string; czas: string; zamknij: string };
+}) {
   const okno = useRef<HTMLDialogElement>(null);
   const [otwarte, ustawOtwarte] = useState(false);
   return (
@@ -27,7 +35,7 @@ export function FilmFabryki({ plakat, opis }: { plakat: string; opis: string }) 
             <path d="M2 1l9 5-9 5z" />
           </svg>
         </span>
-        Obejrzyj film <span className="font-normal">(7&nbsp;min)</span>
+        {napisy.obejrzyj} <span className="font-normal">{napisy.czas}</span>
       </a>
       <dialog
         ref={okno}
@@ -44,7 +52,7 @@ export function FilmFabryki({ plakat, opis }: { plakat: string; opis: string }) 
             onClick={() => okno.current?.close()}
             className="min-h-11 rounded-pigulka border border-linia-mocna px-5 font-bold hover:border-tekst"
           >
-            Zamknij
+            {napisy.zamknij}
           </button>
         </div>
         {otwarte && (

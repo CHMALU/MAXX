@@ -1,0 +1,696 @@
+// Słownik interfejsu: pl (tekst jak przed wersjami językowymi), en, de. Bez danych opon (tłumaczenia opisów modeli są
+// w src/dane/modele-tlumaczenia.ts), więc wolno go importować w komponentach klienta.
+// Terminy niemieckie z prospektów producenta (MÄXX Prospekt 2024 D, 2025 DE): Vorderachse, Hinterachse, Trailer,
+// alle Positionen, Profiltiefe, Nachschneiden, Runderneuerung, Traglast, Winterreifen, Kennung, Fern-/Nahverkehr,
+// Baustelle. Angielskie: terminy branżowe (steer/drive axle, trailer, load index, EU tyre label), prospektu en nie ma.
+// Teksty en i de do przejrzenia przez native speakera z branży (docs/v2-decyzje.md).
+import type { Os } from "@/dane/typy";
+import { dwieFormy, odmiana } from "@/lib/format";
+import type { Jezyk } from "./adresy";
+
+const N = " ";
+
+/** „a, b i c” / „a, b and c” / „a, b und c”. */
+const lista = (x: string[], i: string) => (x.length > 1 ? `${x.slice(0, -1).join(", ")} ${i} ${x.at(-1)}` : x[0]);
+const wielka = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// pl: funkcje poza obiektem, bo obiekt bez adnotacji typu nie może odwoływać się do siebie (typ Slownik bierze się z niego).
+const plBiezniki = (n: number) => odmiana(n, ["bieżnik", "bieżniki", "bieżników"]);
+const plRozmiarow = (n: number) => odmiana(n, ["rozmiar", "rozmiary", "rozmiarów"]);
+const plPozycji = (n: number) => odmiana(n, ["pozycja", "pozycje", "pozycji"]);
+const PL_OSIE: Record<Os, string> = {
+  prowadząca: "oś prowadząca",
+  napędowa: "oś napędowa",
+  naczepa: "naczepa",
+  wszystkie: "wszystkie osie",
+};
+const PL_OSIE_NA: Record<Os, string> = {
+  prowadząca: "oś prowadzącą",
+  napędowa: "oś napędową",
+  naczepa: "naczepę",
+  wszystkie: "wszystkie osie",
+};
+const plOsieW = (osie: Os[]) => lista(osie.map((o) => PL_OSIE_NA[o]), "i");
+
+const pl = {
+  locale: "pl-PL",
+  ogLocale: "pl_PL",
+  biezniki: plBiezniki,
+  rozmiarow: plRozmiarow,
+  pozycji: plPozycji,
+  obrecz: (c: string) => `Obręcz ${c}`,
+  kraj: "",
+
+  os: {
+    nazwa: PL_OSIE,
+    krotko: { prowadząca: "Prowadząca", napędowa: "Napędowa", naczepa: "Naczepa", wszystkie: "Wszystkie osie" },
+  } satisfies Record<string, Record<Os, string>>,
+  /** Osie w zdaniu po „na”: „oś prowadzącą i naczepę”. */
+  osieW: plOsieW,
+
+  meta: {
+    tytul: "Opony ciężarowe MÄXX",
+    opis: "Opony ciężarowe MÄXX na oś prowadzącą, napędową i naczepę: rozmiary, indeksy nośności, głębokość bieżnika i etykieta UE. Importer w Polsce: Hurtownia Ogumienia i Szyb Chmal w Żarach.",
+    kategoria: "Opony ciężarowe",
+  },
+  przejdzDoTresci: "Przejdź do treści",
+
+  naglowek: {
+    logo: "MÄXX, strona główna",
+    nawigacja: "Główna",
+    rozmiary: "Rozmiary",
+    importer: "Importer:",
+    jezyk: "Język",
+  },
+
+  stopka: {
+    importer: "Importer w Polsce:",
+    daneOpon: "Dane opon: prospekty producenta MÄXX 2024 i 2025.",
+    wszystkieRozmiary: "Wszystkie rozmiary",
+    mapa: "Mapa dojazdu",
+    biezniki: "Bieżniki według osi",
+  },
+
+  kontakt: {
+    tytul: "Kontakt z importerem",
+    tekst: (importer: string) =>
+      `Opony MÄXX sprowadza do Polski ${importer} z${N}Żar. Zadzwoń albo napisz: pomożemy dobrać bieżnik do osi i${N}trasy.`,
+    telefony: ["stacjonarny", "komórkowy"],
+    altSiedziby:
+      "Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi",
+    mapa: "Pokaż na mapie Google",
+    zapytajO: (model: string) => `Zapytaj o${N}${model}`,
+  },
+
+  /** `podpowiedz`: pierwsza pozycja pola (krótka, mieści się na 390 px obok przycisku), `etykieta`: nazwa pola. */
+  wyborRozmiaru: { etykieta: `Rozmiar z${N}boku opony`, podpowiedz: `Rozmiar z${N}boku opony`, pokaz: "Pokaż" },
+
+  glowna: {
+    h1: "Opony ciężarowe MÄXX",
+    /** Zdanie pod h1 dzielone zakresem obręczy (ten jest w <span> bez łamania). */
+    lead: (modeli: number, rozmiarow: number): [string, string] => [
+      `Z${N}nami każdy kilometr to bezpieczna podróż. ${plBiezniki(modeli)} na oś prowadzącą, napędową i${N}naczepę, ${plRozmiarow(rozmiarow)} na obręcze `,
+      "",
+    ],
+    zimowe: ", wszystkie z oznaczeniami M+S i 3PMSF",
+    altOpony: "Opona ciężarowa MÄXX z napisem marki na boku",
+  },
+
+  przegladOsi: {
+    tytul: "Bieżniki według osi",
+    tekst: (n: number) =>
+      `${plBiezniki(n)}. Wybierz oś, a${N}potem model, żeby zobaczyć rozmiary, indeksy i${N}etykietę UE.`,
+    filtr: "Filtr osi",
+    wszystkie: "Wszystkie",
+    komunikat: (n: number, os?: Os) => `${plBiezniki(n)}${os ? `: ${PL_OSIE[os]}` : ", wszystkie osie"}`,
+  },
+
+  plyta: {
+    tytul: "Znasz rozmiar?",
+    tekst: (rozmiarow: number, zakres: string) =>
+      `${plRozmiarow(rozmiarow)} na obręcze ${zakres}. Rozmiar znajdziesz na boku opony, np.${N}315/80${N}R22.5. Kliknij go, żeby zobaczyć modele z${N}indeksami i${N}etykietą UE.`,
+    przycisk: `Wszystkie rozmiary w${N}tabeli`,
+  },
+
+  fabryka: {
+    tytul: `Z${N}fabryki producenta`,
+    tekst: `Mieszanka gumowa, konfekcja na bębnie, prasy wulkanizacyjne, magazyn i${N}wysyłka w${N}kontenerach: kadry z${N}filmu producenta opon MÄXX.`,
+    film: "Film producenta opon MÄXX",
+    podpis: "Kadry z filmu producenta",
+    obejrzyj: "Obejrzyj film",
+    czas: `(7${N}min)`,
+    zamknij: "Zamknij",
+    zatrzymaj: "Zatrzymaj pas zdjęć",
+    wznow: "Wznów pas zdjęć",
+    kadry: {
+      "fabryka-surowce-swiatlo": "Hala w ciepłym świetle z okien, worki z surowcami",
+      "fabryka-hala-opony": "Hala z paletami pasów mieszanki gumowej",
+      "fabryka-skladanie-opony": "Pracownik przy maszynie konfekcyjnej układa warstwy gumy na bębnie",
+      "fabryka-beben-konfekcyjny": "Bęben konfekcyjny z bliska",
+      "fabryka-wulkanizacja-zblizenie": "Prasy wulkanizacyjne i surowe opony z bliska",
+      "fabryka-opona-w-formie": "Opona w otwartej formie wulkanizacyjnej",
+      "fabryka-prasy-wulkanizacyjne": "Rząd pras wulkanizacyjnych z oponami",
+      "fabryka-hala-prasy-opony": "Długa hala z rzędem pras i oponami przy linii",
+      "fabryka-hala-linia": "Linia produkcyjna w dużej hali",
+      "fabryka-opony-na-regale": "Gotowe opony na pochyłym przenośniku w hali",
+      "fabryka-kontenery-wysylka": "Ciągniki z kontenerami przed magazynem",
+    } as Record<string, string>,
+  },
+
+  karta: {
+    rozmiary: "Rozmiary",
+    wyrozniki: { budowa: "budowa", zimowa: "zimowa", nosnosc5t: `nośność 5${N}t` },
+  },
+
+  zrodla: {
+    danych: "prospekt producenta MÄXX 2025 (stan 09.2025)",
+    masy: `dane importera z${N}2023 r. (prospekt jej nie podaje)`,
+  },
+
+  rozmiary: {
+    tytul: "Rozmiary opon ciężarowych",
+    opis: (obrecze: string) =>
+      `Wszystkie rozmiary opon ciężarowych MÄXX w jednej tabeli: obręcze ${obrecze}, oś, indeksy nośności, głębokość bieżnika i etykieta UE.`,
+    ogTytul: "Rozmiary opon ciężarowych MÄXX",
+    h1: "Rozmiary opon MÄXX",
+    lead: `Wszystkie opony MÄXX w${N}jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80${N}R22.5.`,
+    altHali: "Hala fabryki producenta: rząd pras wulkanizacyjnych i opony przy linii (kadr z filmu producenta)",
+    zrodlo: (danych: string, masy: string) => `Źródło danych: ${danych}, MT3590 według prospektu 2024; masa: ${masy}.`,
+  },
+
+  katalog: {
+    rozmiar: "Rozmiar",
+    os: "Oś",
+    obrecz: "Obręcz",
+    wszystkie: "wszystkie",
+    pokazWszystkie: "Pokaż wszystkie",
+    jakCzytac: "Jak czytać oznaczenia",
+    brak: `Brak opon MÄXX w${N}tym zestawieniu.`,
+    podpis: (c: string) => `Opony MÄXX na obręcz ${c}`,
+  },
+
+  tabela: {
+    rozmiar: "Rozmiar",
+    model: "Model",
+    os: "Oś",
+    indeks: `Indeks nośności i${N}prędkości`,
+    opor: "Opór toczenia",
+    przyczepnosc: "Przyczepność na mokrym",
+    halas: "Hałas (klasa)",
+    glebokosc: "Głębokość bieżnika",
+    masa: "Masa",
+    krotko: { opor: "Opór", przyczepnosc: "Na mokrym", halas: "Hałas", glebokosc: "Głębokość" },
+    nowosc: "nowość",
+    brakEU: "Prospekt nie podaje etykiety UE.",
+    masaTel: "masa ",
+    brakDanych: "brak danych",
+  },
+
+  model: {
+    sciezka: "Ścieżka",
+    parametry: "Parametry",
+    p: {
+      os: "Oś",
+      osie: "Osie",
+      rozmiar: "Rozmiar",
+      rozmiary: "Rozmiary",
+      glebokosc: "Głębokość bieżnika",
+      oznaczenia: "Oznaczenia",
+      zimowa: "Opona zimowa",
+      zimowaTak: "tak (ikona w prospekcie)",
+      nosnosc: "Nośność",
+      nosnoscWartosc: `5000${N}kg na oponę (indeks 164)`,
+      poglebianie: "Pogłębianie bieżnika",
+      poglebianieWartosc: (g: string, s: string, p: string) =>
+        `nacięcie ${g}${N}mm, szerokość ${s}${N}mm, promień ${p}${N}mm`,
+      bieznikowanie: "Bieżnikowanie",
+      /** Prospekt 2025, s. 5: wszystkie opony MÄXX można bieżnikować, przy prawidłowej eksploatacji do dwóch razy. */
+      bieznikowanieWartosc: "do dwóch razy (dotyczy wszystkich opon MÄXX)",
+    },
+    wyrozniki: "Wyróżniki",
+    zapytaj: "Zapytaj:",
+    tabelaRozmiarow: "Tabela rozmiarów",
+    /** Nagłówek „Rozmiary MT3420”: tekst przed nazwą i po niej. */
+    rozmiaryModelu: ["Rozmiary ", ""] as [string, string],
+    wersjeIndeksu: (rozmiarow: number, pozycji: number) =>
+      `${plRozmiarow(rozmiarow)}, ${plPozycji(pozycji)}: ten sam rozmiar bywa w${N}kilku wersjach indeksu.`,
+    podpisTabeli: (model: string) => `Rozmiary opony MÄXX ${model}`,
+    zrodlo: "Źródło: ",
+    masa: "; masa: ",
+    inne: (osie: Os[]) => `Inne bieżniki na ${plOsieW(osie)}`,
+    altBieznika: (model: string) => `Bieżnik opony MÄXX ${model}`,
+    /** „Opona na oś prowadzącą i naczepę do transportu dalekobieżnego i regionalnego.” */
+    zdanie: (osie: Os[], zastosowanie?: string) =>
+      `Opona na ${plOsieW(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}.`,
+    tytul: (model: string, osie: Os[]) => `${model}, opona na ${plOsieW(osie)}`,
+    opis: (model: string, osie: Os[], zastosowanie: string | undefined, rozmiarow: number, zakres: string) =>
+      `MÄXX ${model}: opona ciężarowa na ${plOsieW(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}. ${plRozmiarow(rozmiarow)} (${zakres}) z indeksami, głębokością bieżnika i etykietą UE.`,
+  },
+
+  legenda: {
+    tytul: "Jak czytać oznaczenia",
+    wpisy: [
+      [
+        "315/80 R22.5",
+        `Szerokość opony 315${N}mm, wysokość profilu 80${N}% szerokości, budowa radialna (R), obręcz 22,5${N}cala.`,
+      ],
+      [
+        "156/150L (154/150M)",
+        `Indeks nośności dla koła pojedynczego i${N}bliźniaczego oraz symbol prędkości: 156${N}=${N}4000${N}kg, 150${N}=${N}3350${N}kg, L${N}=${N}do 120${N}km/h. W${N}nawiasie drugi dopuszczalny zestaw (M${N}=${N}do 130${N}km/h).`,
+      ],
+      [
+        "Opór toczenia, przyczepność na mokrym, hałas",
+        `Wartości z${N}etykiety UE: klasy od A (najlepsza) do E, hałas zewnętrzny w${N}decybelach i${N}jego klasa (A–C). Kreska oznacza, że prospekt nie podaje wartości.`,
+      ],
+      [
+        `M+S i${N}3PMSF`,
+        `M+S: opona do błota i${N}śniegu. 3PMSF (płatek śniegu na tle góry): opona przeszła test przyczepności na śniegu.`,
+      ],
+      [
+        "Masa",
+        `Masa opony w${N}kilogramach według danych importera z${N}2023${N}r. Prospekt producenta jej nie podaje.`,
+      ],
+    ] as [string, string][],
+  },
+};
+
+export type Slownik = typeof pl;
+
+const en: Slownik = {
+  locale: "en-GB",
+  ogLocale: "en_GB",
+  biezniki: (n) => dwieFormy(n, ["tread pattern", "tread patterns"]),
+  rozmiarow: (n) => dwieFormy(n, ["size", "sizes"]),
+  pozycji: (n) => dwieFormy(n, ["entry", "entries"]),
+  obrecz: (c) => `Rim ${c}`,
+  kraj: ", Poland",
+
+  os: {
+    nazwa: { prowadząca: "steer axle", napędowa: "drive axle", naczepa: "trailer", wszystkie: "all positions" },
+    krotko: { prowadząca: "Steer axle", napędowa: "Drive axle", naczepa: "Trailer", wszystkie: "All positions" },
+  },
+  osieW: (osie) => lista(osie.map((o) => en.os.nazwa[o]), "and"),
+
+  meta: {
+    tytul: "MÄXX truck tyres",
+    opis: "MÄXX truck tyres for steer axles, drive axles and trailers: sizes, load indices, tread depth and EU tyre label. Importer in Poland: Hurtownia Ogumienia i Szyb Chmal in Żary.",
+    kategoria: "Truck tyres",
+  },
+  przejdzDoTresci: "Skip to content",
+
+  naglowek: {
+    logo: "MÄXX, home",
+    nawigacja: "Main",
+    rozmiary: "Sizes",
+    importer: "Importer:",
+    jezyk: "Language",
+  },
+
+  stopka: {
+    importer: "Importer in Poland:",
+    daneOpon: "Tyre data: MÄXX manufacturer brochures 2024 and 2025.",
+    wszystkieRozmiary: "All sizes",
+    mapa: "Directions",
+    biezniki: "Tread patterns by axle",
+  },
+
+  kontakt: {
+    tytul: "Contact the importer",
+    tekst: (importer) =>
+      `The importer of MÄXX tyres in Poland is ${importer}, based in Żary. You can reach the importer by phone or e-mail.`,
+    telefony: ["landline", "mobile"],
+    altSiedziby: "Chmal company building on ul. Gospodarcza in Żary: service hall with six doors and the customer office",
+    mapa: "Show on Google Maps",
+    zapytajO: (model) => `Enquire about ${model}`,
+  },
+
+  wyborRozmiaru: { etykieta: "Size from the tyre sidewall", podpowiedz: "Choose tyre size", pokaz: "Show" },
+
+  glowna: {
+    h1: "MÄXX truck tyres",
+    lead: (modeli, rozmiarow) => [
+      `${en.biezniki(modeli)} for steer axles, drive axles and trailers, ${en.rozmiarow(rozmiarow)} for `,
+      " rims",
+    ],
+    zimowe: ", all marked M+S and 3PMSF",
+    altOpony: "MÄXX truck tyre with the brand name on the sidewall",
+  },
+
+  przegladOsi: {
+    tytul: "Tread patterns by axle",
+    tekst: (n) => `${en.biezniki(n)}. Choose an axle, then a model to see its sizes, load indices and EU tyre label.`,
+    filtr: "Axle filter",
+    wszystkie: "All",
+    komunikat: (n, os) => `${en.biezniki(n)}${os ? `: ${en.os.nazwa[os]}` : ", all axles"}`,
+  },
+
+  plyta: {
+    tytul: "Know your size?",
+    tekst: (rozmiarow, zakres) =>
+      `${en.rozmiarow(rozmiarow)} for ${zakres} rims. You will find the size on the tyre sidewall, e.g. 315/80${N}R22.5. Click it to see the models with load indices and EU tyre label.`,
+    przycisk: "All sizes in one table",
+  },
+
+  fabryka: {
+    tytul: "From the manufacturer’s factory",
+    tekst:
+      "Rubber compound, tyre building on the drum, curing presses, warehouse and shipping in containers: stills from the MÄXX tyre manufacturer’s film.",
+    film: "Film by the MÄXX tyre manufacturer",
+    podpis: "Stills from the manufacturer’s film",
+    obejrzyj: "Watch the film",
+    czas: `(7${N}min)`,
+    zamknij: "Close",
+    zatrzymaj: "Pause the photo strip",
+    wznow: "Resume the photo strip",
+    kadry: {
+      "fabryka-surowce-swiatlo": "Hall in warm light from the windows, sacks of raw materials",
+      "fabryka-hala-opony": "Hall with pallets of rubber compound strips",
+      "fabryka-skladanie-opony": "Worker at a tyre building machine laying rubber plies on the drum",
+      "fabryka-beben-konfekcyjny": "Tyre building drum close up",
+      "fabryka-wulkanizacja-zblizenie": "Curing presses and green tyres close up",
+      "fabryka-opona-w-formie": "Tyre in an open curing mould",
+      "fabryka-prasy-wulkanizacyjne": "Row of curing presses with tyres",
+      "fabryka-hala-prasy-opony": "Long hall with a row of presses and tyres along the line",
+      "fabryka-hala-linia": "Production line in a large hall",
+      "fabryka-opony-na-regale": "Finished tyres on an inclined conveyor in the hall",
+      "fabryka-kontenery-wysylka": "Tractor units with containers in front of the warehouse",
+    },
+  },
+
+  karta: {
+    rozmiary: "Sizes",
+    wyrozniki: { budowa: "construction", zimowa: "winter", nosnosc5t: `5${N}t load capacity` },
+  },
+
+  zrodla: {
+    danych: "MÄXX manufacturer brochure 2025 (as of 09.2025)",
+    masy: "importer data from 2023 (not given in the brochure)",
+  },
+
+  rozmiary: {
+    tytul: "Truck tyre sizes",
+    opis: (obrecze) =>
+      `All MÄXX truck tyre sizes in one table: ${obrecze} rims, axle, load indices, tread depth and EU tyre label.`,
+    ogTytul: "MÄXX truck tyre sizes",
+    h1: "MÄXX tyre sizes",
+    lead: `All MÄXX tyres in one table. You will find the size on the tyre sidewall, e.g. 315/80${N}R22.5.`,
+    altHali:
+      "Manufacturer’s factory hall: a row of curing presses and tyres along the line (still from the manufacturer’s film)",
+    zrodlo: (danych, masy) => `Data source: ${danych}; MT3590 according to the 2024 brochure; weight: ${masy}.`,
+  },
+
+  katalog: {
+    rozmiar: "Size",
+    os: "Axle",
+    obrecz: "Rim",
+    wszystkie: "all",
+    pokazWszystkie: "Show all",
+    jakCzytac: "How to read the markings",
+    brak: "No MÄXX tyres match this selection.",
+    podpis: (c) => `MÄXX tyres for ${c} rims`,
+  },
+
+  tabela: {
+    rozmiar: "Size",
+    model: "Model",
+    os: "Axle",
+    indeks: "Load index and speed symbol",
+    opor: "Rolling resistance",
+    przyczepnosc: "Wet grip",
+    halas: "Noise (class)",
+    glebokosc: "Tread depth",
+    masa: "Weight",
+    krotko: { opor: "Rolling res.", przyczepnosc: "Wet grip", halas: "Noise", glebokosc: "Depth" },
+    nowosc: "new",
+    brakEU: "The brochure gives no EU label.",
+    masaTel: "weight ",
+    brakDanych: "no data",
+  },
+
+  model: {
+    sciezka: "Breadcrumb",
+    parametry: "Specifications",
+    p: {
+      os: "Axle",
+      osie: "Axles",
+      rozmiar: "Size",
+      rozmiary: "Sizes",
+      glebokosc: "Tread depth",
+      oznaczenia: "Markings",
+      zimowa: "Winter tyre",
+      zimowaTak: "yes (icon in the brochure)",
+      nosnosc: "Load capacity",
+      nosnoscWartosc: `5,000${N}kg per tyre (load index 164)`,
+      poglebianie: "Regrooving",
+      poglebianieWartosc: (g, s, p) => `depth ${g}${N}mm, width ${s}${N}mm, radius ${p}${N}mm`,
+      bieznikowanie: "Retreading",
+      bieznikowanieWartosc: "up to twice (applies to all MÄXX tyres)",
+    },
+    wyrozniki: "Features",
+    zapytaj: "Enquire:",
+    tabelaRozmiarow: "Size table",
+    rozmiaryModelu: ["", " sizes"],
+    wersjeIndeksu: (rozmiarow, pozycji) =>
+      `${en.rozmiarow(rozmiarow)}, ${en.pozycji(pozycji)}: the same size can come in several load index versions.`,
+    podpisTabeli: (model) => `MÄXX ${model} tyre sizes`,
+    zrodlo: "Source: ",
+    masa: "; weight: ",
+    inne: (osie) => `Other ${en.osieW(osie)} tread patterns`,
+    altBieznika: (model) => `Tread pattern of the MÄXX ${model} tyre`,
+    zdanie: (osie, zastosowanie) => `${wielka(en.osieW(osie))} tyre${zastosowanie ? ` ${zastosowanie}` : ""}.`,
+    tytul: (model, osie) => `${model} – ${en.osieW(osie)} truck tyre`,
+    opis: (model, osie, zastosowanie, rozmiarow, zakres) =>
+      `MÄXX ${model}: ${en.osieW(osie)} truck tyre${zastosowanie ? ` ${zastosowanie}` : ""}. ${en.rozmiarow(rozmiarow)} (${zakres}) with load index, speed symbol, tread depth and EU tyre label.`,
+  },
+
+  legenda: {
+    tytul: "How to read the markings",
+    wpisy: [
+      [
+        "315/80 R22.5",
+        `Tyre width 315${N}mm, aspect ratio 80% of the width, radial construction (R), rim diameter 22.5${N}inches.`,
+      ],
+      [
+        "156/150L (154/150M)",
+        `Load index for single and dual fitment and speed symbol: 156${N}=${N}4,000${N}kg, 150${N}=${N}3,350${N}kg, L${N}=${N}up to 120${N}km/h. In brackets: a second permitted combination (M${N}=${N}up to 130${N}km/h).`,
+      ],
+      [
+        "Rolling resistance, wet grip, noise",
+        "Values from the EU tyre label: classes from A (best) to E, external rolling noise in decibels and its class (A–C). A dash means the brochure gives no value.",
+      ],
+      [
+        "M+S and 3PMSF",
+        "M+S: mud and snow tyre. 3PMSF (three-peak mountain snowflake): the tyre has passed a snow traction test.",
+      ],
+      [
+        "Weight",
+        "Tyre weight in kilograms according to the importer’s data from 2023. The manufacturer’s brochure does not give it.",
+      ],
+    ],
+  },
+};
+
+// Miękkie dzielenie (­) w długich słowach, które stoją w wąskich kolumnach tabeli i siatki.
+const S = "­";
+
+const de: Slownik = {
+  locale: "de-DE",
+  ogLocale: "de_DE",
+  biezniki: (n) => dwieFormy(n, ["Profil", "Profile"]),
+  rozmiarow: (n) => dwieFormy(n, ["Größe", "Größen"]),
+  pozycji: (n) => dwieFormy(n, ["Eintrag", "Einträge"]),
+  obrecz: (c) => `Felge ${c}`,
+  kraj: ", Polen",
+
+  os: {
+    nazwa: { prowadząca: "Vorderachse", napędowa: "Hinterachse", naczepa: "Trailer", wszystkie: "alle Positionen" },
+    krotko: { prowadząca: "Vorderachse", napędowa: "Hinterachse", naczepa: "Trailer", wszystkie: "Alle Positionen" },
+  },
+  osieW: (osie) => lista(osie.map((o) => de.os.nazwa[o]), "und"),
+
+  meta: {
+    tytul: "MÄXX LKW-Reifen",
+    opis: "MÄXX LKW-Reifen für Vorderachse, Hinterachse und Trailer: Größen, Lastindex, Profiltiefe und EU-Reifenlabel. Importeur in Polen: Hurtownia Ogumienia i Szyb Chmal in Żary.",
+    kategoria: "LKW-Reifen",
+  },
+  przejdzDoTresci: "Zum Inhalt springen",
+
+  naglowek: {
+    logo: "MÄXX, Startseite",
+    nawigacja: "Hauptnavigation",
+    rozmiary: "Größen",
+    importer: "Importeur:",
+    jezyk: "Sprache",
+  },
+
+  stopka: {
+    importer: "Importeur in Polen:",
+    daneOpon: "Reifendaten: MÄXX Herstellerprospekte 2024 und 2025.",
+    wszystkieRozmiary: "Alle Größen",
+    mapa: "Anfahrt",
+    biezniki: "Profile nach Achse",
+  },
+
+  kontakt: {
+    tytul: "Kontakt zum Importeur",
+    tekst: (importer) =>
+      `Importeur der MÄXX Reifen in Polen ist ${importer} mit Sitz in Żary. Sie erreichen den Importeur telefonisch oder per E-Mail.`,
+    telefony: ["Festnetz", "Mobil"],
+    altSiedziby:
+      "Gebäude der Firma Chmal in der ul. Gospodarcza in Żary: Servicehalle mit sechs Toren und Kundenbüro",
+    mapa: "In Google Maps anzeigen",
+    zapytajO: (model) => `Anfrage zu ${model}`,
+  },
+
+  wyborRozmiaru: { etykieta: "Größe von der Reifenflanke", podpowiedz: "Reifengröße wählen", pokaz: "Anzeigen" },
+
+  glowna: {
+    h1: "MÄXX LKW-Reifen",
+    lead: (modeli, rozmiarow) => [
+      `${de.biezniki(modeli)} für Vorderachse, Hinterachse und Trailer, ${de.rozmiarow(rozmiarow)} für Felgen `,
+      "",
+    ],
+    zimowe: ", alle mit M+S- und 3PMSF-Kennung",
+    altOpony: "MÄXX LKW-Reifen mit Markenschriftzug auf der Flanke",
+  },
+
+  przegladOsi: {
+    tytul: "Profile nach Achse",
+    tekst: (n) =>
+      `${de.biezniki(n)}. Wählen Sie eine Achse und dann ein Profil, um Größen, Indizes und EU-Reifenlabel zu sehen.`,
+    filtr: "Achsfilter",
+    wszystkie: "Alle",
+    komunikat: (n, os) => `${de.biezniki(n)}${os ? `: ${de.os.nazwa[os]}` : ", alle Achsen"}`,
+  },
+
+  plyta: {
+    tytul: "Reifengröße bekannt?",
+    tekst: (rozmiarow, zakres) =>
+      `${de.rozmiarow(rozmiarow)} für Felgen ${zakres}. Die Größe steht auf der Reifenflanke, z.${N}B. 315/80${N}R22.5. Klicken Sie darauf, um die Profile mit Indizes und EU-Reifenlabel zu sehen.`,
+    przycisk: "Alle Größen in der Tabelle",
+  },
+
+  fabryka: {
+    tytul: "Aus dem Werk des Herstellers",
+    tekst:
+      "Gummimischung, Reifenaufbau auf der Trommel, Vulkanisationspressen, Lager und Versand in Containern: Bilder aus dem Film des MÄXX Reifenherstellers.",
+    film: "Film des MÄXX Reifenherstellers",
+    podpis: "Bilder aus dem Film des Herstellers",
+    obejrzyj: "Film ansehen",
+    czas: `(7${N}Min.)`,
+    zamknij: "Schließen",
+    zatrzymaj: "Bildleiste anhalten",
+    wznow: "Bildleiste fortsetzen",
+    kadry: {
+      "fabryka-surowce-swiatlo": "Halle im warmen Licht der Fenster, Säcke mit Rohstoffen",
+      "fabryka-hala-opony": "Halle mit Paletten voller Streifen aus Gummimischung",
+      "fabryka-skladanie-opony": "Mitarbeiter an der Reifenaufbaumaschine legt Gummilagen auf die Trommel",
+      "fabryka-beben-konfekcyjny": "Reifenaufbautrommel aus der Nähe",
+      "fabryka-wulkanizacja-zblizenie": "Vulkanisationspressen und Reifenrohlinge aus der Nähe",
+      "fabryka-opona-w-formie": "Reifen in der offenen Vulkanisationsform",
+      "fabryka-prasy-wulkanizacyjne": "Reihe von Vulkanisationspressen mit Reifen",
+      "fabryka-hala-prasy-opony": "Lange Halle mit einer Reihe von Pressen und Reifen an der Linie",
+      "fabryka-hala-linia": "Produktionslinie in einer großen Halle",
+      "fabryka-opony-na-regale": "Fertige Reifen auf einem schrägen Förderband in der Halle",
+      "fabryka-kontenery-wysylka": "Sattelzugmaschinen mit Containern vor dem Lager",
+    },
+  },
+
+  karta: {
+    rozmiary: "Größen",
+    wyrozniki: { budowa: "Baustelle", zimowa: "Winterreifen", nosnosc5t: `5${N}t Traglast` },
+  },
+
+  zrodla: {
+    danych: "MÄXX Herstellerprospekt 2025 (Stand: 09-2025)",
+    masy: "Angaben des Importeurs von 2023 (nicht im Prospekt)",
+  },
+
+  rozmiary: {
+    tytul: "LKW-Reifengrößen",
+    opis: (obrecze) =>
+      `Alle Größen der MÄXX LKW-Reifen in einer Tabelle: Felgen ${obrecze}, Achse, Lastindex, Profiltiefe und EU-Reifenlabel.`,
+    ogTytul: "MÄXX LKW-Reifengrößen",
+    h1: "MÄXX Reifengrößen",
+    lead: `Alle MÄXX Reifen in einer Tabelle. Die Größe steht auf der Reifenflanke, z.${N}B. 315/80${N}R22.5.`,
+    altHali:
+      "Werkshalle des Herstellers: Reihe von Vulkanisationspressen und Reifen an der Linie (Bild aus dem Film des Herstellers)",
+    zrodlo: (danych, masy) => `Datenquelle: ${danych}; MT3590 nach dem Prospekt 2024; Gewicht: ${masy}.`,
+  },
+
+  katalog: {
+    rozmiar: "Größe",
+    os: "Achse",
+    obrecz: "Felge",
+    wszystkie: "alle",
+    pokazWszystkie: "Alle anzeigen",
+    jakCzytac: "So lesen Sie die Kennzeichnung",
+    brak: "Keine MÄXX Reifen für diese Auswahl.",
+    podpis: (c) => `MÄXX Reifen für Felge ${c}`,
+  },
+
+  tabela: {
+    rozmiar: "Größe",
+    model: "Profil",
+    os: "Achse",
+    indeks: "Last- und Geschwindigkeitsindex",
+    opor: `Roll${S}wider${S}stand`,
+    przyczepnosc: `Nass${S}haftung`,
+    halas: `Roll${S}geräusch (Klasse)`,
+    glebokosc: `Profil${S}tiefe`,
+    masa: "Gewicht",
+    krotko: { opor: "Rollwid.", przyczepnosc: "Nasshaft.", halas: "Geräusch", glebokosc: "Tiefe" },
+    nowosc: "neu",
+    brakEU: "Der Prospekt nennt kein EU-Reifenlabel.",
+    masaTel: "Gewicht ",
+    brakDanych: "keine Angabe",
+  },
+
+  model: {
+    sciezka: "Navigationspfad",
+    parametry: "Technische Daten",
+    p: {
+      os: "Achse",
+      osie: "Achsen",
+      rozmiar: "Größe",
+      rozmiary: "Größen",
+      glebokosc: "Profiltiefe",
+      oznaczenia: "Kennung",
+      zimowa: "Winterreifen",
+      zimowaTak: "ja (Symbol im Prospekt)",
+      nosnosc: "Traglast",
+      nosnoscWartosc: `5.000${N}kg pro Reifen (Lastindex 164)`,
+      poglebianie: "Nachschneiden",
+      poglebianieWartosc: (g, s, p) => `Tiefe ${g}${N}mm, Breite ${s}${N}mm, Radius ${p}${N}mm`,
+      bieznikowanie: "Runderneuerung",
+      bieznikowanieWartosc: "bis zu zweimal (gilt für alle MÄXX Reifen)",
+    },
+    wyrozniki: "Merkmale",
+    zapytaj: "Anfrage:",
+    tabelaRozmiarow: "Größentabelle",
+    rozmiaryModelu: ["Größen ", ""],
+    wersjeIndeksu: (rozmiarow, pozycji) =>
+      `${de.rozmiarow(rozmiarow)}, ${de.pozycji(pozycji)}: Dieselbe Größe gibt es teils in mehreren Indexvarianten.`,
+    podpisTabeli: (model) => `Größen des MÄXX ${model}`,
+    zrodlo: "Quelle: ",
+    masa: "; Gewicht: ",
+    inne: (osie) => `Weitere Profile für ${de.osieW(osie)}`,
+    altBieznika: (model) => `Profil des MÄXX ${model}`,
+    zdanie: (osie, zastosowanie) => `Reifen für ${de.osieW(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}.`,
+    tytul: (model, osie) => `${model} – LKW-Reifen für ${de.osieW(osie)}`,
+    opis: (model, osie, zastosowanie, rozmiarow, zakres) =>
+      `MÄXX ${model}: LKW-Reifen für ${de.osieW(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}. ${de.rozmiarow(rozmiarow)} (${zakres}) mit Last- und Geschwindigkeitsindex, Profiltiefe und EU-Reifenlabel.`,
+  },
+
+  legenda: {
+    tytul: "So lesen Sie die Kennzeichnung",
+    wpisy: [
+      [
+        "315/80 R22.5",
+        `Reifenbreite 315${N}mm, Querschnittsverhältnis 80${N}% der Breite, Radialbauweise (R), Felgendurchmesser 22,5${N}Zoll.`,
+      ],
+      [
+        "156/150L (154/150M)",
+        `Lastindex für Einzel- und Zwillingsbereifung und Geschwindigkeitsindex: 156${N}=${N}4.000${N}kg, 150${N}=${N}3.350${N}kg, L${N}=${N}bis 120${N}km/h. In Klammern eine zweite zulässige Kombination (M${N}=${N}bis 130${N}km/h).`,
+      ],
+      [
+        "Rollwiderstand, Nasshaftung, Rollgeräusch",
+        "Werte vom EU-Reifenlabel: Klassen von A (beste) bis E, externes Rollgeräusch in Dezibel und seine Klasse (A–C). Ein Strich bedeutet, dass der Prospekt keinen Wert nennt.",
+      ],
+      [
+        "M+S und 3PMSF",
+        "M+S: Matsch und Schnee. 3PMSF (Schneeflockensymbol mit Bergpiktogramm): Der Reifen hat einen Traktionstest auf Schnee bestanden.",
+      ],
+      [
+        "Gewicht",
+        "Reifengewicht in Kilogramm nach Angaben des Importeurs von 2023. Der Herstellerprospekt nennt es nicht.",
+      ],
+    ],
+  },
+};
+
+export const SLOWNIK: Record<Jezyk, Slownik> = { pl, en, de };
+export const slownik = (j: Jezyk) => SLOWNIK[j];
+
+/** Nazwy języków w przełączniku (każda w swoim języku). */
+export const NAZWA_JEZYKA: Record<Jezyk, string> = { pl: "polski", en: "English", de: "Deutsch" };

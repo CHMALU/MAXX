@@ -1,38 +1,38 @@
 import { Obraz } from "@/components/Obraz";
+import { type Jezyk, KOTWICE } from "@/i18n/adresy";
+import { slownik } from "@/i18n/slownik";
 import { IMPORTER } from "@/lib/strona";
 import { sierotki } from "@/lib/typografia";
 
 /** Kontakt z importerem: ciemna płyta r32 ze światłem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
-export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) {
+export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
+  const t = slownik(j).kontakt;
   return (
     <section
-      id="kontakt"
+      id={KOTWICE[j].kontakt}
       aria-labelledby="kontakt-tytul"
       className="mx-auto max-w-strona scroll-mt-4 px-5 py-14 md:px-8 md:py-20"
     >
       <div className="grid gap-10 rounded-plyta plyta-swiatlo px-6 py-9 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-14 md:p-14">
         <div>
           <h2 id="kontakt-tytul" className="text-naglowek font-bold">
-            {tytul}
+            {tytul ?? t.tytul}
           </h2>
-          <p className="mt-3 max-w-[46ch] text-cichy">
-            Opony MÄXX sprowadza do Polski {sierotki(IMPORTER.nazwa)} z&nbsp;Żar. Zadzwoń albo napisz: pomożemy dobrać
-            bieżnik do osi i&nbsp;trasy.
-          </p>
+          <p className="mt-3 max-w-[46ch] text-cichy">{t.tekst(sierotki(IMPORTER.nazwa))}</p>
           <ul className="mt-8 space-y-3">
-            {IMPORTER.telefony.map((t, i) => (
-              <li key={t.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {IMPORTER.telefony.map((tel, i) => (
+              <li key={tel.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <a
-                  href={t.href}
+                  href={tel.href}
                   className={`inline-flex min-h-13 min-w-[14rem] items-center justify-center rounded-pigulka px-6 text-wiekszy font-bold tabular-nums transition-colors max-sm:w-full ${
                     i === 0
                       ? "bg-marka text-bialy hover:bg-marka-hover"
                       : "border border-linia-mocna hover:border-tekst"
                   }`}
                 >
-                  {t.wyswietl}
+                  {tel.wyswietl}
                 </a>
-                <span className="text-cichy max-sm:w-full max-sm:text-center">{t.opis}</span>
+                <span className="text-cichy max-sm:w-full max-sm:text-center">{t.telefony[i]}</span>
               </li>
             ))}
           </ul>
@@ -48,7 +48,7 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
         <figure>
           <Obraz
             nazwa="siedziba-zary"
-            alt="Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi"
+            alt={t.altSiedziby}
             sizes="(min-width: 76rem) 30rem, (min-width: 48rem) 40vw, 90vw"
             className="aspect-[2/1] h-auto w-full rounded-zdjecie object-cover"
           />
@@ -57,12 +57,13 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
               <span className="font-bold text-tekst">{sierotki(IMPORTER.nazwa)}</span>
               <br />
               {IMPORTER.ulica}, {IMPORTER.kodMiasto}
+              {slownik(j).kraj}
             </address>
             <a
               href={IMPORTER.mapa}
               className="mt-1 inline-block py-1 text-marka-jasna underline decoration-1 underline-offset-4 hover:decoration-2"
             >
-              Pokaż na mapie Google
+              {t.mapa}
             </a>
           </figcaption>
         </figure>

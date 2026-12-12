@@ -1,19 +1,23 @@
 import type { Rozmiar } from "@/dane/typy";
+import type { Jezyk } from "@/i18n/adresy";
 
-const NBSP = " ";
+const NBSP = "\u00a0";
 const BRAK = "–";
+const LOCALE: Record<Jezyk, string> = { pl: "pl-PL", en: "en-GB", de: "de-DE" };
 
-/** „315/80R22.5” → „315/80 R22.5” (twarda spacja; kropka zostaje, bo to oznaczenie z boku opony, nie liczba). */
+/** „315/80R22.5” → „315/80 R22.5” (twarda spacja; kropka zostaje we wszystkich językach, bo to oznaczenie z boku opony). */
 export const pokazRozmiar = (r: string) => r.replace(/R/, `${NBSP}R`);
 
-/** Liczby w tekście po polsku: przecinek dziesiętny. */
-export const liczba = (n: number) => n.toLocaleString("pl-PL", { minimumFractionDigits: n % 1 ? 1 : 0 });
+/** Liczby w tekście: pl „15,5”, en „15.5”, de „15,5”; tysiące: pl „4000”, en „4,000”, de „4.000”. */
+export const liczba = (n: number, j: Jezyk = "pl") =>
+  n.toLocaleString(LOCALE[j], { minimumFractionDigits: n % 1 ? 1 : 0 });
 
-export const glebokosc = (r: Rozmiar) => (r.glebokosc == null ? BRAK : `${liczba(r.glebokosc)}${NBSP}mm`);
+export const glebokosc = (r: Rozmiar, j: Jezyk = "pl") =>
+  r.glebokosc == null ? BRAK : `${liczba(r.glebokosc, j)}${NBSP}mm`;
 export const halas = (r: Rozmiar) => (r.halas == null ? BRAK : `${r.halas}${NBSP}dB`);
 export const indeks = (r: Rozmiar) => (r.indeksAlt ? `${r.indeks} (${r.indeksAlt})` : r.indeks);
 
-/** Odmiana liczebnika: odmiana(5, ["rozmiar", "rozmiary", "rozmiarów"]) → „5 rozmiarów”. */
+/** Odmiana liczebnika po polsku: odmiana(5, ["rozmiar", "rozmiary", "rozmiarów"]) → „5 rozmiarów”. */
 export function odmiana(n: number, [jeden, kilka, wiele]: [string, string, string]) {
   const j = n % 10;
   const d = n % 100;
@@ -22,24 +26,23 @@ export function odmiana(n: number, [jeden, kilka, wiele]: [string, string, strin
   return `${n}${NBSP}${wiele}`;
 }
 
+/** Odmiana w en i de (dwie formy): dwieFormy(1, ["size", "sizes"]) → „1 size”. */
+export const dwieFormy = (n: number, [jeden, wiele]: [string, string]) => `${n}${NBSP}${n === 1 ? jeden : wiele}`;
+
 /** Liczba różnych rozmiarów (ten sam rozmiar w kilku wersjach PR liczy się raz). */
-export const rozmiarow = (rozmiary: Rozmiar[] | number) =>
-  odmiana(typeof rozmiary === "number" ? rozmiary : new Set(rozmiary.map((r) => r.rozmiar)).size, [
-    "rozmiar",
-    "rozmiary",
-    "rozmiarów",
-  ]);
+export const ileRozmiarow = (rozmiary: Rozmiar[]) => new Set(rozmiary.map((r) => r.rozmiar)).size;
 
-/** Liczba wierszy tabeli (rozmiar + PR + indeks). */
-export const pozycji = (n: number) => odmiana(n, ["pozycja", "pozycje", "pozycji"]);
+/** Średnica obręczy: „22.5” → pl i de „22,5″”, en „22.5″”. */
+export const cale = (obrecz: string, j: Jezyk = "pl") => `${j === "en" ? obrecz : obrecz.replace(".", ",")}″`;
 
-/** Średnica obręczy po polsku: „22.5” → „22,5″”. */
-export const cale = (obrecz: string) => `${obrecz.replace(".", ",")}″`;
+/** Zakres średnic obręczy „17,5–22,5″” (en „17.5–22.5″”). */
+export const zakresCali = (od: string, d: string, j: Jezyk = "pl") =>
+  od === d ? cale(od, j) : `${j === "en" ? od : od.replace(".", ",")}–${cale(d, j)}`;
 
 /** Zakres średnic obręczy modelu, np. „17,5–22,5″”. */
-export function zakresObreczy(rozmiary: Rozmiar[]) {
+export function zakresObreczy(rozmiary: Rozmiar[], j: Jezyk = "pl") {
   const sr = [...new Set(rozmiary.map((r) => r.rozmiar.split("R")[1]))].sort((a, b) => parseFloat(a) - parseFloat(b));
-  return sr.length === 1 ? cale(sr[0]) : `${sr[0].replace(".", ",")}–${cale(sr.at(-1)!)}`;
+  return zakresCali(sr[0], sr.at(-1)!, j);
 }
 
 /** Kotwica wiersza rozmiaru: „315/80R22.5” → „r-315-80r22-5”. */

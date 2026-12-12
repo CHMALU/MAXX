@@ -57,16 +57,18 @@ export const NOSNOSC_KG: Record<number, number> = {
 export const PREDKOSC_KMH: Record<string, number> = { F: 80, G: 90, J: 100, K: 110, L: 120, M: 130, N: 140 };
 
 /**
- * „156/150L” → „4000/3350 kg, do 120 km/h”; „160K” → „4500 kg, do 110 km/h”.
+ * „156/150L” → „4000/3350 kg, do 120 km/h”; „160K” → „4500 kg, do 110 km/h” (en „4,000/3,350 kg, up to 120 km/h”,
+ * de „4.000/3.350 kg, bis 120 km/h”).
  * Zwraca undefined, gdy kodu nie da się rozszyfrować (wtedy pokazujemy sam kod).
  */
-export function rozszyfruj(kod: string): string | undefined {
+export function rozszyfruj(kod: string, j: "pl" | "en" | "de" = "pl"): string | undefined {
   const m = kod.trim().match(/^(\d{3})(?:\/(\d{3}))?\s*([A-Z])$/i);
   if (!m) return undefined;
   const p = NOSNOSC_KG[+m[1]];
   const b = m[2] ? NOSNOSC_KG[+m[2]] : undefined;
   const v = PREDKOSC_KMH[m[3].toUpperCase()];
   if (!p || (m[2] && !b) || !v) return undefined;
-  const kg = (n: number) => n.toLocaleString("pl-PL");
-  return `${kg(p)}${b ? `/${kg(b)}` : ""} kg, do ${v} km/h`;
+  const kg = (n: number) => n.toLocaleString({ pl: "pl-PL", en: "en-GB", de: "de-DE" }[j]);
+  const az = { pl: "do", en: "up to", de: "bis" }[j];
+  return `${kg(p)}${b ? `/${kg(b)}` : ""} kg, ${az} ${v} km/h`;
 }

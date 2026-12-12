@@ -1,15 +1,16 @@
 import { MODELE } from "@/dane/modele";
-import { OS_ID, OS_KROTKO, osieModelu } from "@/dane/pomocnicze";
+import { osieModelu } from "@/dane/pomocnicze";
 import type { Os } from "@/dane/typy";
+import { type Jezyk, KOTWICE, OS_DATA } from "@/i18n/adresy";
+import { slownik } from "@/i18n/slownik";
 import { KartaBieznika } from "@/components/KartaBieznika";
 import { PiktogramOsi } from "@/components/PiktogramOsi";
 import { StanFiltraOsi } from "@/components/StanFiltraOsi";
-import { odmiana } from "@/lib/format";
 
 const OSIE_FILTRA: Os[] = ["prowadząca", "napędowa", "naczepa"];
 
 /** Pigułka osi z piktogramem (filtr w sekcji bieżników). */
-function PigulkaOsi({ os, href, filtr, liczba }: { os: Os; href: string; filtr?: string; liczba?: number }) {
+function PigulkaOsi({ os, napis, href, filtr, liczba }: { os: Os; napis: string; href: string; filtr?: string; liczba?: number }) {
   return (
     <a
       href={href}
@@ -18,7 +19,7 @@ function PigulkaOsi({ os, href, filtr, liczba }: { os: Os; href: string; filtr?:
     >
       <PiktogramOsi os={os} className="h-6 w-auto shrink-0" />
       <span>
-        {os === "wszystkie" ? "Wszystkie" : OS_KROTKO[os]}
+        {napis}
         {liczba != null && <span className="ml-1.5 font-normal tabular-nums">{liczba}</span>}
       </span>
     </a>
@@ -27,44 +28,62 @@ function PigulkaOsi({ os, href, filtr, liczba }: { os: Os; href: string; filtr?:
 
 /**
  * Bieżniki według osi: filtr pigułkami z piktogramami (jak ikony osi na starej stronie) i karty z bieżnikiem
- * ciętym krawędzią. Stan filtra jest w adresie (/#napedowa): kotwice poniżej + :has(:target) w globals.css,
- * więc działa bez JS, z klawiatury (zwykłe linki) i po odświeżeniu. StanFiltraOsi dodaje aria-current
- * i komunikat dla czytnika ekranu.
+ * ciętym krawędzią. Stan filtra jest w adresie (/#napedowa, /en#drive-axle): kotwice poniżej + :has(:target)
+ * w globals.css (po atrybutach data-*, te same w każdym języku), więc działa bez JS, z klawiatury (zwykłe linki)
+ * i po odświeżeniu. StanFiltraOsi dodaje aria-current i komunikat dla czytnika ekranu.
  */
-export function PrzegladOsi() {
+export function PrzegladOsi({ j }: { j: Jezyk }) {
+  const t = slownik(j);
+  const k = KOTWICE[j];
   const liczba = (os: Os) => MODELE.filter((m) => osieModelu(m).includes(os)).length;
+  // Komunikaty po zmianie filtra (liczby z danych, jak karty poniżej) i kotwice z adresu → klucz filtra.
+  const komunikaty: Record<string, string> = { biezniki: t.przegladOsi.komunikat(MODELE.length) };
+  const kotwice: Record<string, string> = {};
+  for (const o of OSIE_FILTRA) {
+    komunikaty[OS_DATA[o]] = t.przegladOsi.komunikat(liczba(o), o);
+    kotwice[k.osie[o]] = OS_DATA[o];
+  }
   return (
-    <section id="biezniki" aria-labelledby="biezniki-t" className="relative poswiata-lewa">
+    <section id={k.biezniki} data-przeglad-osi="" aria-labelledby="biezniki-t" className="relative poswiata-lewa">
       {OSIE_FILTRA.map((o) => (
-        <span key={o} id={OS_ID[o]} data-kotwica-osi="" className="block h-0" />
+        <span key={o} id={k.osie[o]} data-kotwica-osi={OS_DATA[o]} className="block h-0" />
       ))}
       <div className="mx-auto max-w-strona px-5 pt-12 pb-16 md:px-8 md:pt-16 md:pb-24">
         <div className="text-center">
           <h2 id="biezniki-t" className="text-naglowek font-bold">
-            Bieżniki według osi
+            {t.przegladOsi.tytul}
           </h2>
-          <p className="mx-auto mt-3 max-w-[46ch] text-cichy">
-            {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])}. Wybierz oś, a&nbsp;potem model, żeby
-            zobaczyć rozmiary, indeksy i&nbsp;etykietę UE.
-          </p>
-          <nav aria-label="Filtr osi" className="mt-7">
+          <p className="mx-auto mt-3 max-w-[46ch] text-cichy">{t.przegladOsi.tekst(MODELE.length)}</p>
+          <nav aria-label={t.przegladOsi.filtr} className="mt-7">
             <ul className="mx-auto grid max-w-md grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
               <li>
-                <PigulkaOsi os="wszystkie" href="#biezniki" filtr="biezniki" liczba={MODELE.length} />
+                <PigulkaOsi
+                  os="wszystkie"
+                  napis={t.przegladOsi.wszystkie}
+                  href={`#${k.biezniki}`}
+                  filtr="biezniki"
+                  liczba={MODELE.length}
+                />
               </li>
               {OSIE_FILTRA.map((o) => (
                 <li key={o}>
-                  <PigulkaOsi os={o} href={`#${OS_ID[o]}`} filtr={OS_ID[o]} liczba={liczba(o)} />
+                  <PigulkaOsi
+                    os={o}
+                    napis={t.os.krotko[o]}
+                    href={`#${k.osie[o]}`}
+                    filtr={OS_DATA[o]}
+                    liczba={liczba(o)}
+                  />
                 </li>
               ))}
             </ul>
           </nav>
-          <StanFiltraOsi />
+          <StanFiltraOsi kotwice={kotwice} komunikaty={komunikaty} />
         </div>
         <ul className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
           {MODELE.map((m) => (
-            <li key={m.slug} data-osie={osieModelu(m).map((o) => OS_ID[o]).join(" ")}>
-              <KartaBieznika m={m} />
+            <li key={m.slug} data-osie={osieModelu(m).map((o) => OS_DATA[o]).join(" ")}>
+              <KartaBieznika m={m} j={j} />
             </li>
           ))}
         </ul>

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Model, Rozmiar } from "@/dane/typy";
-import { OS_NAZWA } from "@/dane/osie";
 import { KlasaEU } from "@/components/KlasaEU";
 import { rozszyfruj } from "@/dane/indeksy";
+import { type Jezyk, modelu, rozmiarSlug, sciezka } from "@/i18n/adresy";
+import { slownik } from "@/i18n/slownik";
 import { glebokosc, kotwicaRozmiaru, liczba, pokazRozmiar } from "@/lib/format";
 
 type Wiersz = Rozmiar & { model?: Model };
@@ -15,8 +16,6 @@ const KOM = "md:py-2.5 md:pr-4 md:align-top";
 const ETYK =
   "max-md:before:block max-md:before:text-maly max-md:before:text-cichy max-md:before:content-[attr(data-l)]";
 const NBSP = " ";
-// Ten sam zapis co rozmiarSlug w src/dane/pomocnicze.ts; atrybuty data-* czyta wstępny filtr na /opony.
-const slug = (r: string) => r.toLowerCase().replace(/[/.]/g, "-");
 
 const halasZKlasa = (r: Rozmiar) =>
   r.halas == null ? "–" : `${r.halas}${NBSP}dB${r.klasaHalasu ? `${NBSP}(${r.klasaHalasu})` : ""}`;
@@ -26,16 +25,20 @@ const halasZKlasa = (r: Rozmiar) =>
  * wierszowi każdego rozmiaru id do linków. Kolumna masy tylko, gdy którykolwiek wiersz ją ma.
  */
 export function TabelaRozmiarow({
+  j,
   wiersze,
   podpis,
   zModelem = false,
   kotwice = false,
 }: {
+  j: Jezyk;
   wiersze: Wiersz[];
   podpis: string;
   zModelem?: boolean;
   kotwice?: boolean;
 }) {
+  const t = slownik(j);
+  const k = t.tabela;
   const zMasa = wiersze.some((r) => r.masa != null);
   const byly = new Set<string>();
   return (
@@ -58,34 +61,34 @@ export function TabelaRozmiarow({
       <thead role="rowgroup" className="max-md:sr-only">
         <tr role="row" className="border-b border-tekst align-bottom text-maly">
           <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
-            Rozmiar
+            {k.rozmiar}
           </th>
           {zModelem && (
             <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
-              Model
+              {k.model}
             </th>
           )}
           <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
-            Oś
+            {k.os}
           </th>
           <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
-            Indeks nośności i&nbsp;prędkości
+            {k.indeks}
           </th>
           <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
-            Opór toczenia
+            {k.opor}
           </th>
           <th role="columnheader" scope="col" className="py-2 pr-4 font-bold">
-            Przyczepność na mokrym
+            {k.przyczepnosc}
           </th>
           <th role="columnheader" scope="col" className="py-2 pr-4 text-right font-bold">
-            Hałas (klasa)
+            {k.halas}
           </th>
           <th role="columnheader" scope="col" className={`py-2 text-right font-bold ${zMasa ? "pr-4" : ""}`}>
-            Głębokość bieżnika
+            {k.glebokosc}
           </th>
           {zMasa && (
             <th role="columnheader" scope="col" className="py-2 text-right font-bold">
-              Masa
+              {k.masa}
             </th>
           )}
         </tr>
@@ -94,7 +97,7 @@ export function TabelaRozmiarow({
         {wiersze.map((r, i) => {
           const id = kotwice && !byly.has(r.rozmiar) ? kotwicaRozmiaru(r.rozmiar) : undefined;
           byly.add(r.rozmiar);
-          const opis = rozszyfruj(r.indeks);
+          const opis = rozszyfruj(r.indeks, j);
           const brakEU = !r.opor && !r.przyczepnosc && r.halas == null;
           return (
             <tr
@@ -102,7 +105,7 @@ export function TabelaRozmiarow({
               id={id}
               role="row"
               data-wiersz=""
-              data-rozmiar={slug(r.rozmiar)}
+              data-rozmiar={rozmiarSlug(r.rozmiar)}
               data-osie={r.osie.join(" ")}
               className="scroll-mt-4 border-b border-linia last:border-b-0 hover:bg-plyta target:bg-plyta-2 target:outline target:outline-2 target:outline-marka-jasna max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1 max-md:py-3.5 max-md:last:border-b"
             >
@@ -112,12 +115,12 @@ export function TabelaRozmiarow({
                 className={`${KOM} font-bold whitespace-nowrap max-md:col-span-2 max-md:text-wiekszy`}
               >
                 {pokazRozmiar(r.rozmiar)}
-                {r.nowosc && <span className="ml-2 align-middle text-maly font-bold text-marka-jasna">nowość</span>}
+                {r.nowosc && <span className="ml-2 align-middle text-maly font-bold text-marka-jasna">{k.nowosc}</span>}
               </th>
               {zModelem && r.model && (
                 <td role="cell" className={`${KOM} whitespace-nowrap max-md:col-span-2 max-md:text-right`}>
                   <Link
-                    href={`/opony/${r.model.slug}`}
+                    href={sciezka(j, modelu(r.model.slug))}
                     className="-my-2 inline-block py-2 font-black tracking-[0.01em] underline decoration-marka-jasna decoration-2 underline-offset-4 hover:text-marka-jasna max-md:text-wiekszy"
                   >
                     {r.model.nazwa}
@@ -128,7 +131,7 @@ export function TabelaRozmiarow({
                 role="cell"
                 className={`${KOM} max-md:col-span-2 max-md:text-right max-md:text-cichy ${zModelem ? "max-md:col-start-3 max-md:row-start-2" : ""}`}
               >
-                {r.osie.map((o) => OS_NAZWA[o]).join(", ")}
+                {r.osie.map((o) => t.os.nazwa[o]).join(", ")}
               </td>
               <td
                 role="cell"
@@ -144,19 +147,19 @@ export function TabelaRozmiarow({
                   colSpan={3}
                   className={`${KOM} text-maly text-cichy max-md:col-span-3 max-md:row-start-4 max-md:mt-1`}
                 >
-                  Prospekt nie podaje etykiety UE.
+                  {k.brakEU}
                 </td>
               ) : (
                 <>
-                  <td role="cell" data-l="Opór" className={`${KOM} max-md:row-start-4 max-md:mt-1 ${ETYK}`}>
-                    <KlasaEU klasa={r.opor} />
+                  <td role="cell" data-l={k.krotko.opor} className={`${KOM} max-md:row-start-4 max-md:mt-1 ${ETYK}`}>
+                    <KlasaEU klasa={r.opor} brak={k.brakDanych} />
                   </td>
-                  <td role="cell" data-l="Na mokrym" className={`${KOM} max-md:row-start-4 max-md:mt-1 ${ETYK}`}>
-                    <KlasaEU klasa={r.przyczepnosc} />
+                  <td role="cell" data-l={k.krotko.przyczepnosc} className={`${KOM} max-md:row-start-4 max-md:mt-1 ${ETYK}`}>
+                    <KlasaEU klasa={r.przyczepnosc} brak={k.brakDanych} />
                   </td>
                   <td
                     role="cell"
-                    data-l="Hałas"
+                    data-l={k.krotko.halas}
                     className={`${KOM} whitespace-nowrap max-md:row-start-4 max-md:mt-1 md:text-right ${ETYK}`}
                   >
                     {halasZKlasa(r)}
@@ -165,18 +168,18 @@ export function TabelaRozmiarow({
               )}
               <td
                 role="cell"
-                data-l="Głębokość"
+                data-l={k.krotko.glebokosc}
                 className={`whitespace-nowrap max-md:row-start-4 max-md:mt-1 md:py-2.5 md:text-right md:align-top ${zMasa ? "md:pr-4" : ""} ${ETYK}`}
               >
-                {glebokosc(r)}
+                {glebokosc(r, j)}
               </td>
               {zMasa && (
                 <td
                   role="cell"
                   className={`whitespace-nowrap max-md:col-span-2 max-md:col-start-3 max-md:text-right max-md:text-cichy md:py-2.5 md:text-right md:align-top ${zModelem ? "max-md:row-start-3" : "max-md:row-start-2"}`}
                 >
-                  <span className="md:hidden">masa </span>
-                  {r.masa == null ? "–" : `${liczba(r.masa)}${NBSP}kg`}
+                  <span className="md:hidden">{k.masaTel}</span>
+                  {r.masa == null ? "–" : `${liczba(r.masa, j)}${NBSP}kg`}
                 </td>
               )}
             </tr>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Model } from "@/dane/typy";
-import { OS_NAZWA, osieModelu, unikalneRozmiary, wyrozniki } from "@/dane/pomocnicze";
+import { osieModelu, unikalneRozmiary, wyrozniki } from "@/dane/pomocnicze";
+import { type Jezyk, modelu, sciezka } from "@/i18n/adresy";
+import { slownik } from "@/i18n/slownik";
 import { Obraz } from "@/components/Obraz";
 import { pokazRozmiar, porzadekRozmiarow } from "@/lib/format";
 
@@ -11,13 +13,14 @@ import { pokazRozmiar, porzadekRozmiarow } from "@/lib/format";
  * bieżniki mają tę samą wielkość i stoją na tej samej wysokości. Górna krawędź zdjęcia (prosto ucięty kadr,
  * w MF4550 i MT3590 z jasnym tłem) wygasa maską. `maly`: wariant do „Inne bieżniki” na stronie modelu.
  */
-export function KartaBieznika({ m, maly = false }: { m: Model; maly?: boolean }) {
+export function KartaBieznika({ m, j, maly = false }: { m: Model; j: Jezyk; maly?: boolean }) {
+  const t = slownik(j);
   const osie = osieModelu(m);
   const rozmiary = unikalneRozmiary(m.rozmiary).sort(porzadekRozmiarow);
-  const w = wyrozniki(m);
+  const w = wyrozniki(m, j);
   return (
     <Link
-      href={`/opony/${m.slug}`}
+      href={sciezka(j, modelu(m.slug))}
       className="group relative flex h-full flex-col overflow-hidden rounded-karta karta-swiatlo outline-offset-4 transition-colors hover:bg-linia"
     >
       <div className={maly ? "min-h-[5.25rem] px-4 pt-4" : "min-h-[10.75rem] px-4 pt-4 sm:min-h-[10rem] sm:px-6 sm:pt-6"}>
@@ -25,10 +28,10 @@ export function KartaBieznika({ m, maly = false }: { m: Model; maly?: boolean })
           {m.nazwa}
         </h3>
         <p className="mt-1.5 text-maly text-cichy first-letter:uppercase">
-          {osie.map((o) => OS_NAZWA[o]).join(", ")}
+          {osie.map((o) => t.os.nazwa[o]).join(", ")}
         </p>
         {!maly && (
-          <ul className="mt-3 text-maly font-bold tabular-nums" aria-label="Rozmiary">
+          <ul className="mt-3 text-maly font-bold tabular-nums" aria-label={t.karta.rozmiary}>
             {rozmiary.map((r) => (
               <li key={r}>{pokazRozmiar(r)}</li>
             ))}
