@@ -65,7 +65,7 @@ export default function StronaGlowna() {
             />
             <Obraz
               nazwa="opona-maxx"
-              alt="Opona ciężarowa MÄXX na naczepę, widok z boku i na bieżnik"
+              alt="Opona ciężarowa MÄXX z napisem marki na boku"
               sizes="(min-width: 48rem) 18.5rem, 13.5rem"
               priorytet
               className="relative h-auto w-full"

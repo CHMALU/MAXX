@@ -38,3 +38,11 @@ Uwagi:
 | v2 | http://localhost:8092/opony/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 733 KiB |
 | v2 | http://localhost:8092/opony | telefon | 79 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 607 KiB |
 | v2 | http://localhost:8092/opony | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.005 | Total size was 632 KiB |
+| v2 (powtórzenie) | http://localhost:8092/opony | telefon | 99 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 607 KiB |
+| v2 (powtórzenie) | http://localhost:8092/opony | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.005 | Total size was 632 KiB |
+
+Uwagi v2:
+- Pomiar przy obciążonym laptopie (load average 12–15 na 16 rdzeniach, równolegle inne sesje). `/opony` telefon:
+  pierwszy pomiar 79 (TBT 890 ms, hydratacja tabeli), powtórzenie 99. Główna i model na telefonie 92 (TBT 310–350 ms,
+  LCP 1,6–2,0 s: opona w pierwszym ekranie i bieżnik na płycie modelu).
+- Film (14,5 MB) nie wchodzi do wagi strony: `<video>` powstaje dopiero po kliknięciu „Obejrzyj film”.

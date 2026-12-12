@@ -154,7 +154,7 @@ export default async function StronaModelu({ params }: Props) {
           </section>
 
           {/* Telefon: bieżnik pod nazwą, cięty bokami płyty, dół wygaszony. Desktop: lewy dolny róg płyty. */}
-          <div className="relative order-2 mt-6 h-56 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:h-72 md:order-none md:col-start-1 md:row-start-2 md:mt-0 md:h-auto md:min-h-[19rem] md:[mask-image:none]">
+          <div className="relative order-2 mt-6 h-56 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:h-72 md:order-none md:col-start-1 md:row-start-2 md:h-auto md:mt-4 md:min-h-[22rem] md:[mask-image:none]">
             <Obraz
               nazwa={m.obraz}
               alt={`Bieżnik opony MÄXX ${m.nazwa}`}
