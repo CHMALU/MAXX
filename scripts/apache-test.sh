@@ -66,6 +66,15 @@ sprawdz /robots.txt 200
 sprawdz /nie-ma-takiej 404
 sprawdz /opony/mx0000 404
 sprawdz /.htaccess 403
+sprawdz /logo.svg 301 /logo-2026.svg
+sprawdz /logo-2026.svg 200
+# Film w tle pierwszego ekranu: typ i zapytania o zakres (Safari bez 206 nie odtworzy filmu)
+for F in hero-hala-720.webm hero-hala-720.mp4 hero-hala-360.webm hero-hala-360.mp4; do
+  NAGL=$(curl -s -o /dev/null -D - -r 0-1023 "http://localhost:$PORT/film/$F")
+  TYP=$([[ $F == *.webm ]] && echo video/webm || echo video/mp4)
+  if grep -q '^HTTP/1.1 206' <<<"$NAGL" && grep -qi "^content-type: $TYP" <<<"$NAGL"; then echo "ok   /film/$F: 206, $TYP"
+  else echo "BŁĄD /film/$F: brak 206 albo zły typ"; BLEDY=$((BLEDY + 1)); fi
+done
 curl -s "http://localhost:$PORT/en/nie-ma" | grep -q 'Nie ma takiej strony' && echo "ok   404: strona out/404.html" || { echo "BŁĄD 404 bez treści"; BLEDY=$((BLEDY + 1)); }
 # Nagłówki: cache dla zasobów _next i brak cache dla HTML
 curl -sI "http://localhost:$PORT/opony" | grep -i '^cache-control: no-cache' >/dev/null && echo "ok   HTML: Cache-Control no-cache" || { echo "BŁĄD HTML bez no-cache"; BLEDY=$((BLEDY + 1)); }

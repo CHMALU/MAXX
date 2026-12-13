@@ -1,5 +1,5 @@
 // Test zachowania strony: filtr osi (:target), aria-current, równe karty, pas kadrów (pauza, poza ekranem, reduced motion), film
-// w dialogu, wybór rozmiaru w pierwszym ekranie → /opony z filtrem (mysz, klawiatura, dotyk). Wersje en i de: wybór
+// w dialogu, film w tle pierwszego ekranu (wariant 720/360, pauza, poza ekranem, reduced motion, Save-Data), wybór rozmiaru w pierwszym ekranie → /opony z filtrem (mysz, klawiatura, dotyk). Wersje en i de: wybór
 // rozmiaru (/en → /en/tyres?size=…, /de → /de/reifen?groesse=…), filtr osi na głównej (/en#drive-axle, /de#antriebsachse), filtry listy
 // w adresie (/de/reifen?achse=…&felge=…), polski filtr osi w adresie, przełącznik języka (odpowiednik strony).
 //   node scripts/zachowanie.mjs [adres=http://localhost:8113]   (przez ciezkie.slice, jedna przeglądarka naraz)
@@ -221,6 +221,56 @@ await sw.click('a[hreflang="de"][lang="de"]');
 await sw.waitForLoadState("networkidle");
 ok(new URL(sw.url()).pathname === "/de/reifen/mt3420" && (await sw.getAttribute("html", "lang")) === "de", `przełącznik EN → DE: ${new URL(sw.url()).pathname}`);
 await wejscie.close();
+// Film w tle pierwszego ekranu (FilmHero): rusza po załadowaniu, wariant według szerokości, pauza przyciskiem
+// i poza ekranem; przy reduced motion i Save-Data go nie ma (zostaje zdjęcie).
+const filmHero = (str) =>
+  str.evaluate(() => {
+    const v = document.querySelector("section[aria-labelledby=tytul] video");
+    return v && { src: v.currentSrc.split("/").pop(), gra: !v.paused, t: v.currentTime, op: getComputedStyle(v).opacity };
+  });
+const czekajNaFilm = (str) =>
+  str
+    .waitForFunction(() => {
+      const v = document.querySelector("section[aria-labelledby=tytul] video");
+      return v && !v.paused && v.currentTime > 0.5 && getComputedStyle(v).opacity === "1";
+    }, null, { timeout: 10000 })
+    .catch(() => {});
+for (const [szer, wys, plik] of [[1440, 900, "hero-hala-720.webm"], [390, 844, "hero-hala-360.webm"]]) {
+  const c = await przegl.newContext({ viewport: { width: szer, height: wys } });
+  const f = await c.newPage();
+  f.on("pageerror", (e) => bledy.push(e.message));
+  await f.goto(B + "/", { waitUntil: "networkidle" });
+  await czekajNaFilm(f);
+  const a = await filmHero(f);
+  ok(a?.src === plik && a.gra && a.op === "1", `film w tle ${szer} px: ${JSON.stringify(a)}`);
+  ok(!!(await f.$('section[aria-labelledby=tytul] img[src*="hero-hala"]')), `film w tle ${szer} px: zdjęcie hali pod filmem (LCP)`);
+  if (szer === 1440) {
+    await f.click('button[aria-label="Zatrzymaj film w tle"]');
+    await f.waitForTimeout(300);
+    const z = await filmHero(f);
+    ok(!z.gra && !!(await f.$('button[aria-label="Wznów film w tle"]')), `film w tle: przycisk Zatrzymaj (${JSON.stringify(z)})`);
+    await f.click('button[aria-label="Wznów film w tle"]');
+    await f.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await f.waitForFunction(() => document.querySelector("section[aria-labelledby=tytul] video").paused, null, { timeout: 5000 }).catch(() => {});
+    ok(!(await filmHero(f)).gra, "film w tle poza ekranem stoi");
+    await f.evaluate(() => window.scrollTo(0, 0));
+    await f.waitForFunction(() => !document.querySelector("section[aria-labelledby=tytul] video").paused, null, { timeout: 5000 }).catch(() => {});
+    ok((await filmHero(f)).gra, "film w tle po powrocie na ekran gra");
+  }
+  await c.close();
+}
+for (const [opis, opcje, skrypt] of [
+  ["reduced motion", { reducedMotion: "reduce" }, null],
+  ["Save-Data", {}, () => Object.defineProperty(navigator, "connection", { value: { saveData: true } })],
+]) {
+  const c = await przegl.newContext({ viewport: { width: 1440, height: 900 }, ...opcje });
+  if (skrypt) await c.addInitScript(skrypt);
+  const f = await c.newPage();
+  await f.goto(B + "/", { waitUntil: "networkidle" });
+  await f.waitForTimeout(1500);
+  ok((await filmHero(f)) === null && !(await f.$('button[aria-label="Zatrzymaj film w tle"]')), `film w tle przy ${opis}: brak (zostaje zdjęcie)`);
+  await c.close();
+}
 ok(!bledy.length, `konsola: ${bledy.join(" | ") || "czysto"}`);
 await przegl.close();
 console.log(wynik.join("\n"));

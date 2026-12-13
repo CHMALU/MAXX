@@ -78,7 +78,7 @@ export function ldGlowna(j: Jezyk) {
           telephone: t.href.replace("tel:", ""),
           contactType: "sales",
         })),
-        brand: { "@type": "Brand", name: STRONA.nazwa, logo: `${STRONA.url}/logo.svg` },
+        brand: { "@type": "Brand", name: STRONA.nazwa, logo: `${STRONA.url}/logo-2026.svg` },
       },
     ],
   };

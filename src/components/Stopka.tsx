@@ -13,7 +13,7 @@ export function Stopka({ j }: { j: Jezyk }) {
       <div className="mx-auto flex max-w-strona flex-col gap-8 px-5 pt-12 pb-10 md:flex-row md:items-start md:justify-between md:px-8 md:pt-14">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
-          <img src="/logo.svg" alt="MÄXX" width={166} height={30} className="h-6 w-auto" />
+          <img src="/logo-2026.svg" alt="MÄXX" width={166} height={30} className="h-6 w-auto" />
           <p className="mt-5 max-w-[42ch]">
             {t.stopka.importer} {sierotki(IMPORTER.nazwa)}, {IMPORTER.ulica},{" "}
             <span className="whitespace-nowrap">{IMPORTER.kodMiasto}</span>

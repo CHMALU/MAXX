@@ -21,7 +21,7 @@ export function Naglowek({ j }: { j: Jezyk }) {
       <div className="mx-auto flex max-w-strona flex-wrap items-center gap-x-3 gap-y-1 px-5 pt-3 max-[24rem]:gap-x-2 md:gap-x-10 md:px-8 md:py-5">
         <Link href={glowna} className="shrink-0 py-2" aria-label={t.naglowek.logo}>
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
-          <img src="/logo.svg" alt="" width={166} height={30} className="h-5 w-auto max-[24rem]:h-4 md:h-6" />
+          <img src="/logo-2026.svg" alt="" width={166} height={30} className="h-5 w-auto max-[24rem]:h-4 md:h-6" />
         </Link>
         {/* Telefon: pasek 4 pól pod logo, szerokość pola według napisu, wolne miejsce po równo (de „Antriebsachse”
             mieści się na 360 px); od md: linki w jednym rzędzie. */}

@@ -42,8 +42,10 @@ Wyjątki projektu (v2, `docs/design/kierunek.md`): prawie czarne tło `#0b0c10` 
 radialne o niskiej nieprzezroczystości) to charakter starej strony marki z 2023, zachowany na prośbę właściciela;
 kolor marki i akcji to niebieski MÄXX z logo 2023 (`#2c6cb8`: logo, przyciski, aktywne filtry; `#7fb0ec`: linki
 i fokus), ten sam co światło poświat (decyzja Dawida; czerwone logo 2025 tylko w `zasoby/marka`). Pierwszy ekran:
-kadr hali z filmu producenta w nocnym tonie (`scripts/kadr-hero.mjs`) za oponą. Promienie według ról:
+kadr hali z filmu producenta w nocnym tonie (`scripts/kadr-hero.mjs`) za oponą, a na nim po załadowaniu pętla z tego
+filmu w tym samym tonie (`FilmHero`, `scripts/film-hero.mjs`; uwaga Dawida 13.12). Promienie według ról:
 pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (bieżniki), płyta 32, zdjęcie 16, stopka 40 (górne rogi);
 0 tylko w tabelach i liniach. Element podpisowy: opona w świetle na środku pierwszego ekranu i karty z bieżnikiem
-ciętym krawędzią karty. Jeden ruch na stronie: pas kadrów z fabryki (pauza, poza ekranem stoi, reduced motion).
+ciętym krawędzią karty. Ruch: film w tle pierwszego ekranu i pas kadrów z fabryki (oba z pauzą, poza ekranem stoją, przy reduced motion
+ich nie ma; film też nie przy Save-Data). Logo: `public/logo-2026.svg` (wersja w nazwie, `/logo.svg` → 301).
 Kolory klas etykiety UE (A–E) tylko przy wartościach etykiety.

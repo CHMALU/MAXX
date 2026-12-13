@@ -21,7 +21,7 @@
 - `src/components/` — `PrzegladOsi` (bieżniki według osi na głównej, filtr `/#os`, `PigulkaOsi`), `StanFiltraOsi`
   (klient: `aria-current` i komunikat filtra), `KartaBieznika` (karta z bieżnikiem ciętym krawędzią; wariant
   `maly`), `PiktogramOsi` (SVG ciągnika i naczepy), `WyborRozmiaru` (pigułka, formularz GET do `/opony?rozmiar=…`,
-  `/en/tyres?size=…`), `PlytaRozmiarow` (pigułki rozmiarów według obręczy), `ZFabryki` + `PasFabryki` (klient: pas
+  `/en/tyres?size=…`), `PlytaRozmiarow` (pigułki rozmiarów według obręczy), `FilmHero` (klient: film w tle pierwszego ekranu na posterze, pauza, poza ekranem stoi, bez filmu przy reduced motion i Save-Data), `ZFabryki` + `PasFabryki` (klient: pas
   kadrów z pauzą) + `FilmFabryki` (klient: film w `<dialog>`), `TabelaRozmiarow` (tabela od lg, poniżej wiersze z etykietami),
   `KatalogRozmiarow` (filtry rozmiar, oś, obręcz w adresie; klient), `Kontakt` (płyta), `Legenda`, `KlasaEU`,
   `Obraz` (`<picture>` AVIF/WebP), `Naglowek` (nawigacja według osi), `PrzelacznikJezyka` (klient: PL/EN/DE do
@@ -30,7 +30,7 @@
   hreflang zwrotnie, og:*, JSON-LD), `apache-test.sh` (Docker httpd + test `.htaccess`, w tym 20 starych adresów modeli
   i adresy en/de), `zrzuty.mjs` (Playwright + axe), `zachowanie.mjs` (filtr osi, pas, film, reduced motion, wybór
   rozmiaru, filtry i przełącznik języka w en/de; 33 testy), `lighthouse.mjs`, `og.mjs` (obrazy OG pl/en/de),
-  `og.py` (ikony), `kadr-hero.mjs` (tło pierwszego ekranu z kadru filmu), `cien-opony.mjs` (cień opony na podłodze
+  `og.py` (ikony), `kadr-hero.mjs` (tło pierwszego ekranu z kadru filmu), `film-hero.mjs` (pętla filmu w tle pierwszego ekranu w tonie postera, `public/film/hero-hala-{720,360}.{mp4,webm}`), `kontrast-filmu.mjs` (kontrast h1 i leadu na filmie w całej pętli), `cien-opony.mjs` (cień opony na podłodze
   pierwszego ekranu z oryginału 2023), `wdrozenie.sh` (wydania, kopia, powrót, `--dry-run`), `porownanie.sh` + `porownanie.mjs` (stara, v1, v2
   obok siebie). Przeglądarki (zrzuty, Lighthouse, zachowanie) uruchamiaj po jednej naraz.
 - `public/.htaccess` — adresy bez `.html` (także `/en`, `/en/tyres/…`), 301 ze starych adresów (`/MD5250` →

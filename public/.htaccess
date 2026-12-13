@@ -37,6 +37,8 @@ RewriteRule ^MT3590(\.html)?$ /opony/mt3590 [R=301,L,NC]
 # Strona referencji (skany listów) nie jest przenoszona: decyzja Dawida, na razie strona główna.
 RewriteRule ^reference(\.html)?$ / [R=301,L,NC]
 RewriteRule ^index(\.html)?$ / [R=301,L]
+# Logo z wersją w nazwie (stara kopia /logo.svg z pamięci przeglądarki nie wraca); stary adres dla odnośników z zewnątrz.
+RewriteRule ^logo\.svg$ /logo-2026.svg [R=301,L]
 
 # /strona.html -> /strona (tak samo działała stara strona)
 RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?] [NC]
@@ -77,4 +79,5 @@ AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application
 AddType image/avif .avif
 AddType image/webp .webp
 AddType video/mp4 .mp4
+AddType video/webm .webm
 AddType application/manifest+json .webmanifest

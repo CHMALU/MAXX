@@ -111,6 +111,7 @@ const pl = {
     ],
     zimowe: ", wszystkie z oznaczeniami M+S i 3PMSF",
     altOpony: "Opona ciężarowa MÄXX z napisem marki na boku",
+    film: { zatrzymaj: "Zatrzymaj film w tle", wznow: "Wznów film w tle" },
   },
 
   przegladOsi: {
@@ -332,6 +333,7 @@ const en: Slownik = {
     ],
     zimowe: ", all marked M+S and 3PMSF",
     altOpony: "MÄXX truck tyre with the brand name on the sidewall",
+    film: { zatrzymaj: "Pause the background video", wznow: "Play the background video" },
   },
 
   przegladOsi: {
@@ -554,6 +556,7 @@ const de: Slownik = {
     ],
     zimowe: ", alle mit M+S- und 3PMSF-Kennzeichnung",
     altOpony: "MÄXX-LKW-Reifen mit Markenschriftzug auf der Flanke",
+    film: { zatrzymaj: "Hintergrundvideo anhalten", wznow: "Hintergrundvideo fortsetzen" },
   },
 
   przegladOsi: {

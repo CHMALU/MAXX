@@ -1,5 +1,5 @@
 // Obrazy udostępniania (Open Graph, 1200×630) w barwach v2: noc #0b0c10, niebieskie światło i logo MÄXX z 2023
-// (#2c6cb8, public/logo.svg), Lato (krój strony). Główna: kadr hali z pierwszego ekranu (zasoby/obrazy/hero-hala.jpg)
+// (#2c6cb8, public/logo-2026.svg), Lato (krój strony). Główna: kadr hali z pierwszego ekranu (zasoby/obrazy/hero-hala.jpg)
 // i opona w świetle; model: nazwa w Lato 900 i bieżnik cięty prawą i dolną krawędzią (jak karty bieżników).
 // Wynik jest w repo; uruchamiane ręcznie (sharp + librsvg, Lato z systemu: /usr/share/fonts/truetype/lato):
 //   node scripts/og.mjs   → public/og/*.jpg (pl), public/og/en/*.jpg, public/og/de/*.jpg
@@ -41,8 +41,8 @@ const KOLEJNOSC_OSI = ["prowadząca", "napędowa", "naczepa", "wszystkie"];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const wielka = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// Logo 2023 (niebieskie) jako grupa SVG: ścieżki z public/logo.svg, przeskalowane do wysokości 42 px.
-const logoSvg = fs.readFileSync("public/logo.svg", "utf8");
+// Logo 2023 (niebieskie) jako grupa SVG: ścieżki z public/logo-2026.svg, przeskalowane do wysokości 42 px.
+const logoSvg = fs.readFileSync("public/logo-2026.svg", "utf8");
 const logoTresc = logoSvg.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
 const logo = (x, y, wys) => {
   const s = wys / 30; // viewBox 70 70 166 30

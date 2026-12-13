@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MODELE } from "@/dane/modele";
 import { czyWszystkie, obrecz, wszystkieRozmiary } from "@/dane/pomocnicze";
+import { FilmHero } from "@/components/FilmHero";
 import { Obraz } from "@/components/Obraz";
 import { PrzegladOsi } from "@/components/PrzegladOsi";
 import { WyborRozmiaru } from "@/components/WyborRozmiaru";
@@ -33,13 +34,18 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ldGlowna(j))} />
       <section aria-labelledby="tytul" className="relative isolate overflow-x-clip">
         {/* Baner: hala fabryki producenta nocą (kadr z filmu, scripts/kadr-hero.mjs), aleja z rzędem pras biegnie
-            do środka, a opona stoi na niej w świetle. Kadr wygasa do nocy na brzegach; od md wchodzi pod nagłówek.
-            Telefon: kadr niżej (podłoga alei i światła za oponą), jaśniejszy, a przyciemnienie tylko pod tekstem
-            (kontrast leadu ≥ 5:1, zmierzony na zrzucie bez tekstu), więc hala jest czytelna wokół opony; dół wygasa
-            maską do tła strony (bez krawędzi nad sekcją bieżników). */}
-        <div
-          aria-hidden="true"
+            do środka, a opona stoi na niej w świetle. Na zdjęciu (poster i element LCP) po załadowaniu strony
+            rusza pętla z tego samego filmu w tym samym tonie (FilmHero, scripts/film-hero.mjs): prasy, formy, hale;
+            przy reduced motion i Save-Data zostaje zdjęcie. Kadr wygasa do nocy na brzegach; od md wchodzi pod
+            nagłówek. Telefon: kadr niżej (podłoga alei i światła za oponą), jaśniejszy, a przyciemnienie tylko pod
+            tekstem (kontrast leadu ≥ 5:1, zmierzony na zrzucie bez tekstu), więc hala jest czytelna wokół opony; dół
+            wygasa maską do tła strony (bez krawędzi nad sekcją bieżników). */}
+        <FilmHero
           className="pointer-events-none absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden [mask-composite:intersect] [mask-image:radial-gradient(ellipse_150%_90%_at_50%_50%,#000_50%,transparent_100%),linear-gradient(to_bottom,#000_72%,transparent)] md:-top-24 md:[mask-image:radial-gradient(ellipse_78%_72%_at_50%_42%,#000_45%,transparent_100%)]"
+          napisy={t.glowna.film}
+          nakladka={
+            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_75%,transparent)_30%,color-mix(in_srgb,var(--color-noc)_50%,transparent)_40%,transparent_52%)] md:bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_55%,transparent)_30%,transparent_55%,color-mix(in_srgb,var(--color-noc)_70%,transparent)_100%)]" />
+          }
         >
           <Obraz
             nazwa="hero-hala"
@@ -48,8 +54,7 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
             priorytet
             className="absolute inset-0 size-full object-cover object-[56%_70%] brightness-130 md:left-[-24%] md:w-[124%] md:max-w-none md:object-[64%_46%] md:brightness-100"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_75%,transparent)_30%,color-mix(in_srgb,var(--color-noc)_50%,transparent)_40%,transparent_52%)] md:bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_55%,transparent)_30%,transparent_55%,color-mix(in_srgb,var(--color-noc)_70%,transparent)_100%)]" />
-        </div>
+        </FilmHero>
         <div className="mx-auto max-w-strona px-5 pt-8 pb-8 text-center md:px-8 md:pt-12 md:pb-12">
           <h1 id="tytul" className="text-tytul font-normal tracking-[-0.005em]">
             {bezLamaniaMarki(t.glowna.h1)}

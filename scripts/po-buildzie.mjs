@@ -42,6 +42,7 @@ const typy = {};
 let seo = 0;
 
 let linki = 0;
+let naglowki = 0;
 for (const plik of html) {
   const t = fs.readFileSync(plik, "utf8");
   const strona =
@@ -62,6 +63,14 @@ for (const plik of html) {
         if (!istnieje(u)) bledy.push(`${strona}: brak ${u}`);
       }
     }
+  // Nagłówki: słowa z sąsiednich elementów nie mogą się skleić w tekście strony (np. „WellPlusopony” w h1, które
+  // wyszukiwarka i czytnik ekranu czytają jako jedno słowo). Litera, same znaczniki bez <br> i znowu litera =
+  // sklejenie; <wbr> jest celowo w środku słowa.
+  for (const m of t.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    naglowki++;
+    const s = m[2].match(/[\p{L}\p{N}](?:<(?!br\b|wbr\b)[^>]*>)+[\p{L}\p{N}]/u);
+    if (s) bledy.push(`${strona}: sklejone słowa w <${m[1]}>: „${m[2].replace(/<br\b[^>]*>/g, " ").replace(/<[^>]*>/g, "")}”`);
+  }
   if (plik.endsWith("404.html") || plik.includes("_not-found")) continue;
   if (!/<title>[^<]{10,}<\/title>/.test(t)) bledy.push(`${strona}: brak <title>`);
   if (!/<meta name="description" content="[^"]{50,}"/.test(t)) bledy.push(`${strona}: brak/krótki opis`);
@@ -105,6 +114,7 @@ for (const plik of html) {
   seo++;
 }
 console.log(`po-buildzie: ${html.length} stron, ${linki} linków i zasobów sprawdzonych`);
+console.log(`nagłówki: ${naglowki} sprawdzonych pod kątem sklejonych słów`);
 console.log(`SEO: ${seo} stron (lang, canonical, hreflang zwrotnie, og); JSON-LD: ${JSON.stringify(typy)}`);
 if (bledy.length) {
   console.error(bledy.join("\n"));
