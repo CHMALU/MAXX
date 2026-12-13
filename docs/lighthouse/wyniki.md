@@ -67,3 +67,9 @@ Uwagi i18n (2026-12-12): pomiar przy load average 13–14 na 16 rdzeniach (równ
 | po-poprawkach-wygladu | http://localhost:8092/de/reifen/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 753 KiB |
 | po-poprawkach-wygladu | http://localhost:8092/en/tyres | telefon | 98 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 646 KiB |
 | po-poprawkach-wygladu | http://localhost:8092/en/tyres | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.005 | Total size was 663 KiB |
+| pakiet-tlumaczen | http://localhost:8092/ | telefon | 100 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 942 KiB |
+| pakiet-tlumaczen | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 1,016 KiB |
+| pakiet-tlumaczen | http://localhost:8092/de/reifen/mt3420 | telefon | 99 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 866 KiB |
+| pakiet-tlumaczen | http://localhost:8092/de/reifen/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 753 KiB |
+| pakiet-tlumaczen | http://localhost:8092/en/tyres | telefon | 100 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 647 KiB |
+| pakiet-tlumaczen | http://localhost:8092/en/tyres | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 664 KiB |

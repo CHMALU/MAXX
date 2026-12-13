@@ -47,11 +47,13 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
           </p>
         </div>
         <figure>
+          {/* Zdjęcie dzienne siedziby było najjaśniejszym elementem ciemnej strony (przegląd końcowy): lekko
+              przygaszone i mniej nasycone filtrem CSS, bez zmiany pliku (treść zdjęcia bez zmian). */}
           <Obraz
             nazwa="siedziba-zary"
             alt={t.altSiedziby}
             sizes="(min-width: 76rem) 30rem, (min-width: 48rem) 40vw, 90vw"
-            className="aspect-[2/1] h-auto w-full rounded-zdjecie object-cover"
+            className="aspect-[2/1] h-auto w-full rounded-zdjecie object-cover brightness-[0.86] saturate-[0.8]"
           />
           <figcaption className="mt-4 text-cichy">
             <address className="not-italic">
