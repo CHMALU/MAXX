@@ -137,7 +137,7 @@ export function FilmHero({
               onClick={() => ustawZatrzymany((z) => !z)}
               aria-label={zatrzymany ? napisy.wznow : napisy.zatrzymaj}
               title={zatrzymany ? napisy.wznow : napisy.zatrzymaj}
-              className="pointer-events-auto inline-flex size-11 items-center justify-center rounded-pigulka text-cichy transition-colors hover:text-tekst"
+              className="pointer-events-auto inline-flex size-11 items-center justify-center rounded-pigulka border border-linia-mocna/70 bg-noc/50 text-cichy transition-colors hover:border-tekst hover:text-tekst"
             >
               <svg viewBox="0 0 12 12" aria-hidden="true" className="size-3 fill-current">
                 {zatrzymany ? <path d="M2 1l9 5-9 5z" /> : <path d="M2 1h3v10H2zM7 1h3v10H7z" />}

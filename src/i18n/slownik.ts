@@ -116,8 +116,9 @@ const pl = {
     zapytajO: (model: string) => `Zapytaj o${N}${model}`,
     gdzieKupic: {
       tytul: "Gdzie kupić",
-      firmy: ["Firmy:", `hurtowy portal B2B z${N}oponami ciężarowymi oponyipc.pl`],
-      indywidualni: ["Klienci indywidualni:", `opony ciężarowe w${N}sklepie internetowym zielonaopona.pl`],
+      firmy: ["Firmy:", "oponyipc.pl, hurtowy portal B2B"],
+      indywidualni: ["Klienci indywidualni:", `zielonaopona.pl, sklep internetowy z${N}oponami ciężarowymi`],
+      jezykStron: "",
     },
   },
 
@@ -351,8 +352,9 @@ const en: Slownik = {
     zapytajO: (model) => `Enquire about ${model}`,
     gdzieKupic: {
       tytul: "Where to buy",
-      firmy: ["Businesses:", "B2B trade portal for truck tyres oponyipc.pl"],
-      indywidualni: ["Private customers:", "truck tyres in the zielonaopona.pl online shop"],
+      firmy: ["Businesses:", "oponyipc.pl, B2B wholesale portal"],
+      indywidualni: ["Private customers:", "zielonaopona.pl, online shop with truck tyres"],
+      jezykStron: "Both websites are in Polish.",
     },
   },
 
@@ -588,14 +590,15 @@ const de: Slownik = {
     zapytajO: (model) => `Anfrage zu ${model}`,
     gdzieKupic: {
       tytul: "Bezugsquellen",
-      firmy: ["Gewerbekunden:", "B2B-Großhandelsportal für LKW-Reifen oponyipc.pl"],
-      indywidualni: ["Privatkunden:", "LKW-Reifen im Onlineshop zielonaopona.pl"],
+      firmy: ["Gewerbekunden:", "oponyipc.pl, B2B-Großhandelsportal"],
+      indywidualni: ["Privatkunden:", "zielonaopona.pl, Onlineshop mit LKW-Reifen"],
+      jezykStron: "Beide Websites sind auf Polnisch.",
     },
   },
 
   wyborRozmiaru: {
     etykieta: "Reifengröße (siehe Reifenflanke)",
-    podpowiedz: "Reifengröße (siehe Reifenflanke)",
+    podpowiedz: "Reifengröße wählen",
     pokaz: "Anzeigen",
   },
 

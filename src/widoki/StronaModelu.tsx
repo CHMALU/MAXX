@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MODELE } from "@/dane/modele";
 import { ARTYKULY, PORADNIK_TEKSTY } from "@/dane/poradnik";
+import { KartyArtykulow } from "@/widoki/Poradnik";
 import { zastosowanie, zrodloModelu } from "@/dane/modele-tlumaczenia";
 import { model as znajdz, osieModelu, unikalneRozmiary, wyrozniki, zakresGlebokosci } from "@/dane/pomocnicze";
 import { Obraz } from "@/components/Obraz";
@@ -10,7 +11,7 @@ import { KartaBieznika } from "@/components/KartaBieznika";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
 import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
-import { artykulu, GLOWNA, type Jezyk, KOTWICE, modelu, sciezka } from "@/i18n/adresy";
+import { GLOWNA, type Jezyk, KOTWICE, modelu, sciezka } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { ileRozmiarow, pokazRozmiar, porzadekRozmiarow, zakresObreczy } from "@/lib/format";
 import { sierotki } from "@/lib/typografia";
@@ -224,19 +225,9 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
           <h2 id="z-poradnika" className="text-naglowek font-bold">
             {PORADNIK_TEKSTY.naStronieModelu}
           </h2>
-          <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-5">
-            {ARTYKULY.filter((a) => a.modele.includes(m.slug)).map((a) => (
-              <li key={a.slug}>
-                <Link
-                  href={sciezka("pl", artykulu(a.slug))}
-                  className="group block h-full rounded-karta bg-plyta-2 p-5 transition-colors hover:bg-[#222631] md:p-6"
-                >
-                  <span className="block text-wiekszy font-bold group-hover:underline">{a.tytul}</span>
-                  <span className="mt-2 block text-cichy">{a.lead}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6">
+            <KartyArtykulow artykuly={ARTYKULY.filter((a) => a.modele.includes(m.slug))} poziom="h3" />
+          </div>
         </nav>
       )}
 

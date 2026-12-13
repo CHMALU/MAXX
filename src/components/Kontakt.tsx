@@ -3,7 +3,6 @@ import { type Jezyk, KOTWICE } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { IMPORTER, SKLEPY } from "@/lib/strona";
 import { bezLamaniaMarki } from "@/lib/marka";
-import { sierotki } from "@/lib/typografia";
 
 /** Kontakt z importerem: ciemna płyta r32 ze światłem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
 export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
@@ -19,7 +18,7 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
           <h2 id="kontakt-tytul" className="text-naglowek font-bold">
             {tytul ?? t.tytul}
           </h2>
-          <p className="mt-3 max-w-[46ch] text-cichy">{bezLamaniaMarki(t.tekst(sierotki(IMPORTER.nazwa)))}</p>
+          <p className="mt-3 max-w-[46ch] text-cichy">{bezLamaniaMarki(t.tekst(IMPORTER.nazwaWTekscie))}</p>
           <ul className="mt-8 space-y-3">
             {IMPORTER.telefony.map((tel, i) => (
               <li key={tel.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -60,6 +59,7 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
                 </li>
               ))}
             </ul>
+            {t.gdzieKupic.jezykStron && <p className="mt-2 text-maly text-cichy">{t.gdzieKupic.jezykStron}</p>}
           </div>
         </div>
         <figure>
@@ -69,11 +69,11 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
             nazwa="siedziba-zary"
             alt={t.altSiedziby}
             sizes="(min-width: 76rem) 30rem, (min-width: 48rem) 40vw, 90vw"
-            className="aspect-[2/1] h-auto w-full rounded-zdjecie object-cover brightness-[0.86] saturate-[0.8]"
+            className="aspect-[3/1] h-auto w-full rounded-zdjecie object-cover brightness-[0.86] saturate-[0.8]"
           />
           <figcaption className="mt-4 text-cichy">
             <address className="not-italic">
-              <span className="font-bold text-tekst">{sierotki(IMPORTER.nazwa)}</span>
+              <span className="font-bold text-tekst">{IMPORTER.nazwaWTekscie}</span>
               <br />
               {/* Kod pocztowy bez łamania po łączniku („68-/200”). */}
               {IMPORTER.ulica}, <span className="whitespace-nowrap">{IMPORTER.kodMiasto}</span>

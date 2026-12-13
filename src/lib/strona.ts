@@ -15,6 +15,8 @@ export const SKLEPY = {
 
 export const IMPORTER = {
   nazwa: "Hurtownia Ogumienia i Szyb Chmal sp.j.",
+  /** Do tekstu na stronie: bez łamania po „i” i przed „sp.j.” (we wszystkich językach); `nazwa` do danych strukturalnych. */
+  nazwaWTekscie: "Hurtownia Ogumienia i\u00a0Szyb Chmal\u00a0sp.j.",
   ulica: "ul. Gospodarcza 11",
   kod: "68-200",
   miasto: "Żary",

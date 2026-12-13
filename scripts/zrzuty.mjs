@@ -57,14 +57,17 @@ for (const s of sciezki) {
     await strona.goto(baza + s, { waitUntil: "networkidle" });
     await strona.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) {
-        window.scrollTo(0, y);
+        window.scrollTo({ top: y, behavior: "instant" });
         await new Promise((r) => setTimeout(r, 80));
       }
-      window.scrollTo(0, 0);
+      // instant: przy scroll-behavior: smooth zrzut wychodził w połowie powrotu na górę (przegląd 13.12).
+      window.scrollTo({ top: 0, behavior: "instant" });
     });
     // Leniwe obrazy muszą się doczytać, inaczej na długich zrzutach zostają dziury.
     await strona.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager")));
     await strona.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 });
+    // decoding="async": obraz wczytany, ale jeszcze nie zdekodowany, wychodzi na zrzucie pusty.
+    await strona.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
     await strona.waitForTimeout(300);
     // PNG z paletą: tekst zostaje ostry, a plik jest kilka razy mniejszy (zrzuty są w repo).
     const zrzut = await strona.screenshot({ fullPage: true });

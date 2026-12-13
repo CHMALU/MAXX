@@ -6,7 +6,7 @@
 export const PORADNIK_TEKSTY = {
   tytul: "Poradnik",
   metaTytul: "Poradnik: oznaczenia opon ciężarowych i dobór do osi",
-  lead: "Jak czytać oznaczenia opon ciężarowych i\u00a0jaką oponę wybrać na oś prowadzącą, napędową i\u00a0naczepę. Na przykładach opon MÄXX, z\u00a0danymi z\u00a0prospektów producenta.",
+  lead: "Jak czytać oznaczenia opon ciężarowych i\u00a0jaką oponę wybrać na oś prowadzącą, napędową i\u00a0naczepę. Pokazujemy to na przykładach opon MÄXX, z\u00a0danymi z\u00a0prospektów producenta.",
   metaOpis:
     "Poradnik MÄXX o oponach ciężarowych: rozmiar, indeks nośności i prędkości, M+S, 3PMSF, etykieta UE oraz dobór opony na oś prowadzącą, napędową i naczepę.",
   czytaj: "Czytaj",
@@ -23,6 +23,8 @@ export type Artykul = {
   lead: string;
   /** Modele opisane w artykule: z ich stron prowadzi link do artykułu. */
   modele: string[];
+  /** Karty pod artykułem („Opony z tego poradnika”): kilka modeli z przykładów, nie cały katalog. */
+  polecane: string[];
   /** Markdown (src/lib/markdown.tsx). */
   tresc: string;
 };
@@ -30,6 +32,7 @@ export type Artykul = {
 export const ARTYKULY: Artykul[] = [
   {
     slug: "jak-czytac-oznaczenia-opon",
+    polecane: ["mf4250", "md5250", "md5550", "mt3420", "mt3022", "mft3520"],
     tytul: "Jak czytać oznaczenia opon ciężarowych",
     metaOpis:
       "Co znaczą rozmiar, indeks nośności i prędkości, M+S, 3PMSF i etykieta UE na oponie ciężarowej. Objaśnienia na przykładach opon MÄXX.",
@@ -123,6 +126,7 @@ Według prospektu wszystkie opony MÄXX można bieżnikować, do dwóch razy prz
   },
   {
     slug: "opona-na-os-prowadzaca-napedowa-naczepe",
+    polecane: ["mf4250", "mft3030", "md5250", "md6500", "mt3022", "mt3220"],
     tytul: "Opona na oś prowadzącą, napędową czy naczepę?",
     metaOpis:
       "Czym różnią się opony na oś prowadzącą, napędową i naczepę oraz jak dobrać bieżnik do pozycji i trasy. Przykłady modeli MÄXX z każdej grupy.",
@@ -198,6 +202,8 @@ Na naczepę prospekt podaje też MT3420 i MFT3050. Pełne zestawienie: [opony M
 | Opór toczenia (etykieta UE) | C–D | D–E | B–D |
 | Liczba modeli MÄXX | 7 | 7 | 9 |
 
+MT3420 i MFT3050 liczymy w dwóch kolumnach, bo producent podaje je na oś prowadzącą i na naczepę. MFT3520 też jest w obu: rozmiar 385/65 R22.5 na oś prowadzącą, 445/65 R22.5 na naczepę. Dlatego liczby nie sumują się do 20.
+
 ## Jak wybrać oponę do swojej pozycji
 
 1. **Rozmiar i indeks.** Zacznij od oznaczenia z boku obecnych opon (jak je odczytać, piszemy w artykule [Jak czytać oznaczenia opon ciężarowych](/poradnik/jak-czytac-oznaczenia-opon)). Nośność z indeksu ma odpowiadać naciskowi osi.
@@ -206,7 +212,7 @@ Na naczepę prospekt podaje też MT3420 i MFT3050. Pełne zestawienie: [opony M
 4. **Zima i wyjazdy.** Jeśli jeździsz tam, gdzie wymagany jest symbol 3PMSF (np. w Niemczech na osiach napędowych i przednich skrętnych), sprawdź go przy wybranym rozmiarze. Nie mają go MF4550, MT3021 i MT3220.
 5. **Koszty eksploatacji.** Klasa oporu toczenia wpływa na zużycie paliwa. Sprawdź też, czy prospekt podaje dla modelu parametry pogłębiania (ma je 11 modeli MÄXX). Bieżnikować można wszystkie opony MÄXX, do dwóch razy przy właściwej eksploatacji.
 
-Wszystkie opony napędowe MÄXX na obręcz 22,5″ są w [tabeli rozmiarów z filtrem osi i obręczy](/opony?os=napędowa&obrecz=22.5). Jeśli nie masz pewności, który bieżnik pasuje do twojej osi i trasy, [zadzwoń albo napisz do importera](/#kontakt).`,
+Tabelę rozmiarów można zawęzić jednocześnie do osi i obręczy, np. do [opon napędowych na obręcz 22,5″](/opony?os=napędowa&obrecz=22.5). Jeśli nie masz pewności, który bieżnik pasuje do twojej osi i trasy, [zadzwoń albo napisz do importera](#kontakt).`,
   },
 ];
 

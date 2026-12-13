@@ -3,7 +3,6 @@ import { GLOWNA, type Jezyk, KOTWICE, PORADNIK, ROZMIARY, sciezka } from "@/i18n
 import { slownik } from "@/i18n/slownik";
 import { bezLamaniaMarki } from "@/lib/marka";
 import { IMPORTER } from "@/lib/strona";
-import { sierotki } from "@/lib/typografia";
 
 /** Stopka: ciemniejsza od strony, górne rogi zaokrąglone. Pełny kontakt jest w płycie Kontakt nad nią. */
 export function Stopka({ j }: { j: Jezyk }) {
@@ -15,7 +14,7 @@ export function Stopka({ j }: { j: Jezyk }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
           <img src="/logo-2026.svg" alt="MÄXX" width={166} height={30} className="h-6 w-auto" />
           <p className="mt-5 max-w-[42ch]">
-            {t.stopka.importer} {sierotki(IMPORTER.nazwa)}, {IMPORTER.ulica},{" "}
+            {t.stopka.importer} {IMPORTER.nazwaWTekscie}, {IMPORTER.ulica},{" "}
             <span className="whitespace-nowrap">{IMPORTER.kodMiasto}</span>
             {t.kraj}.
           </p>

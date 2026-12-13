@@ -79,3 +79,7 @@ Uwagi i18n (2026-12-12): pomiar przy load average 13–14 na 16 rdzeniach (równ
 | poprawki-13-12 | http://localhost:8092/poradnik/jak-czytac-oznaczenia-opon | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 668 KiB |
 | poprawki-13-12 | http://localhost:8092/de/reifen/mt3420 | telefon | 99 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 676 KiB |
 | poprawki-13-12 | http://localhost:8092/de/reifen/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 759 KiB |
+| po-przegladzie-13-12 | http://localhost:8092/ | telefon | 100 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 1,160 KiB |
+| po-przegladzie-13-12 | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 1,463 KiB |
+| po-przegladzie-13-12 | http://localhost:8092/poradnik/opona-na-os-prowadzaca-napedowa-naczepe | telefon | 100 | 100 | 100 | 100 | 0.9 s | 0 | Total size was 648 KiB |
+| po-przegladzie-13-12 | http://localhost:8092/poradnik/opona-na-os-prowadzaca-napedowa-naczepe | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 743 KiB |

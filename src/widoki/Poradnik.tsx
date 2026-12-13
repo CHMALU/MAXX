@@ -37,7 +37,7 @@ function Okruszki({ a }: { a?: DaneArtykulu }) {
 }
 
 /** Karty artykułów na płycie: cała karta jest odnośnikiem (link w nagłówku rozciągnięty na kartę). */
-function KartyArtykulow({ artykuly, poziom }: { artykuly: DaneArtykulu[]; poziom: "h2" | "h3" }) {
+export function KartyArtykulow({ artykuly, poziom }: { artykuly: DaneArtykulu[]; poziom: "h2" | "h3" }) {
   const N = poziom;
   return (
     <ul className="grid gap-4 md:grid-cols-2 md:gap-5">
@@ -84,7 +84,7 @@ export function Poradnik() {
 
 /** /poradnik/<slug>: treść, opony z artykułu (karty bieżników z linkami do modeli), inne teksty, kontakt. */
 export function Artykul({ a }: { a: DaneArtykulu }) {
-  const modele = a.modele.map((s) => MODELE.find((m) => m.slug === s)).filter((m) => m !== undefined);
+  const modele = a.polecane.map((s) => MODELE.find((m) => m.slug === s)).filter((m) => m !== undefined);
   const inne = ARTYKULY.filter((x) => x.slug !== a.slug);
   return (
     <>
@@ -92,7 +92,7 @@ export function Artykul({ a }: { a: DaneArtykulu }) {
       <article className="mx-auto max-w-strona px-5 md:px-8">
         <Okruszki a={a} />
         <header className="mt-6 max-w-[68ch] md:mt-10">
-          <h1 className="text-tytul font-normal tracking-[-0.005em]">{a.tytul}</h1>
+          <h1 className="text-tytul font-normal tracking-[-0.005em] text-balance">{a.tytul}</h1>
           <p className="mt-4 text-wiekszy text-cichy">{a.lead}</p>
         </header>
         <div className="artykul mt-8 md:mt-10">
