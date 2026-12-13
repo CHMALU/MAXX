@@ -73,3 +73,9 @@ Uwagi i18n (2026-12-12): pomiar przy load average 13–14 na 16 rdzeniach (równ
 | pakiet-tlumaczen | http://localhost:8092/de/reifen/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 753 KiB |
 | pakiet-tlumaczen | http://localhost:8092/en/tyres | telefon | 100 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 647 KiB |
 | pakiet-tlumaczen | http://localhost:8092/en/tyres | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 664 KiB |
+| poprawki-13-12 | http://localhost:8092/ | telefon | 98 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 1,160 KiB |
+| poprawki-13-12 | http://localhost:8092/ | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 1,463 KiB |
+| poprawki-13-12 | http://localhost:8092/poradnik/jak-czytac-oznaczenia-opon | telefon | 99 | 100 | 100 | 100 | 0.9 s | 0 | Total size was 668 KiB |
+| poprawki-13-12 | http://localhost:8092/poradnik/jak-czytac-oznaczenia-opon | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 668 KiB |
+| poprawki-13-12 | http://localhost:8092/de/reifen/mt3420 | telefon | 99 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 676 KiB |
+| poprawki-13-12 | http://localhost:8092/de/reifen/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 759 KiB |

@@ -18,6 +18,9 @@
   po atrybutach data-*, pas kadrów i reduced motion).
 - `src/widoki/` — `Szkielet.tsx` (`<html lang>`, font Lato, metadane wspólne, nagłówek, stopka), `StronaGlowna.tsx`,
   `StronaRozmiarow.tsx` (filtr wstępny z adresu w języku), `StronaModelu.tsx`; każdy z funkcją metadanych.
+- Poradnik (tylko pl): `src/dane/poradnik.ts` (artykuły w Markdown + teksty interfejsu), `src/lib/markdown.tsx`
+  (renderer, kopia z wellplus), `src/widoki/Poradnik.tsx` (lista i artykuł), trasy `src/app/(pl)/poradnik/`;
+  źródła faktów: `docs/poradnik-zrodla.md`. Linki „Gdzie kupić”: `SKLEPY` w `src/lib/strona.ts`.
 - `src/components/` — `PrzegladOsi` (bieżniki według osi na głównej, filtr `/#os`, `PigulkaOsi`), `StanFiltraOsi`
   (klient: `aria-current` i komunikat filtra), `KartaBieznika` (karta z bieżnikiem ciętym krawędzią; wariant
   `maly`), `PiktogramOsi` (SVG ciągnika i naczepy), `WyborRozmiaru` (pigułka, formularz GET do `/opony?rozmiar=…`,

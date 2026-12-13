@@ -89,8 +89,16 @@
   body {
     background-color: var(--color-noc);
     background-image:
-      radial-gradient(46rem 32rem at 92% -6rem, color-mix(in srgb, var(--color-swiatlo) 18%, transparent), transparent 70%),
-      radial-gradient(38rem 32rem at -4rem 34rem, color-mix(in srgb, var(--color-swiatlo) 12%, transparent), transparent 70%);
+      radial-gradient(
+        46rem 32rem at 92% -6rem,
+        color-mix(in srgb, var(--color-swiatlo) 18%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        38rem 32rem at -4rem 34rem,
+        color-mix(in srgb, var(--color-swiatlo) 12%, transparent),
+        transparent 70%
+      );
     background-repeat: no-repeat;
     font-family: var(--font-sans);
     font-size: var(--text-tresc);
@@ -221,5 +229,92 @@
   .pas-kopia,
   .pas-przycisk {
     display: none !important;
+  }
+}
+
+/* Artykuł poradnika (src/lib/markdown.tsx renderuje sam HTML): wiersz ok. 68 znaków, nagłówki Lato 700 jak w sekcjach,
+   linki jasnoniebieskie podkreślone (jak e-mail w kontakcie), tabele jak tabela rozmiarów: płyta-2, linie, bez
+   zaokrągleń w samej tabeli. */
+@layer components {
+  .artykul {
+    max-width: 68ch;
+    font-size: var(--text-wiekszy);
+    line-height: 1.7;
+  }
+  .artykul > * + * {
+    margin-top: 1.1em;
+  }
+  .artykul h2 {
+    margin-top: 2.2em;
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+    line-height: 1.25;
+    font-weight: 700;
+    scroll-margin-top: 1rem;
+  }
+  .artykul h2 + * {
+    margin-top: 0.6em;
+  }
+  .artykul a {
+    color: var(--color-marka-jasna);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .artykul a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .artykul strong {
+    font-weight: 700;
+  }
+  .artykul ul,
+  .artykul ol {
+    padding-left: 1.4em;
+  }
+  .artykul ul {
+    list-style: disc;
+  }
+  .artykul ol {
+    list-style: decimal;
+  }
+  .artykul li + li {
+    margin-top: 0.45em;
+  }
+  .artykul li::marker {
+    color: var(--color-marka-jasna);
+  }
+  .artykul-tabela {
+    overflow-x: auto;
+    border-radius: var(--radius-karta);
+    background: var(--color-plyta-2);
+    font-size: var(--text-maly);
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .artykul-tabela:focus-visible {
+    outline: 2px solid var(--color-marka-jasna);
+    outline-offset: 2px;
+  }
+  .artykul table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+  }
+  .artykul th,
+  .artykul td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-linia);
+  }
+  .artykul thead th {
+    font-weight: 700;
+    color: var(--color-cichy);
+    border-bottom-color: var(--color-linia-mocna);
+  }
+  .artykul tbody th {
+    font-weight: 700;
+  }
+  .artykul tbody tr:last-child > * {
+    border-bottom: 0;
   }
 }

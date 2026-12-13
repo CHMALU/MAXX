@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GLOWNA, type Jezyk, KOTWICE, ROZMIARY, sciezka } from "@/i18n/adresy";
+import { GLOWNA, type Jezyk, KOTWICE, PORADNIK, ROZMIARY, sciezka } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { bezLamaniaMarki } from "@/lib/marka";
 import { IMPORTER } from "@/lib/strona";
@@ -19,30 +19,50 @@ export function Stopka({ j }: { j: Jezyk }) {
             <span className="whitespace-nowrap">{IMPORTER.kodMiasto}</span>
             {t.kraj}.
           </p>
+          {/* Link do importera przy jego nazwie, opisowy (nie goła domena). */}
+          <p className="mt-1">
+            <a
+              href={IMPORTER.www}
+              className="inline-block py-1.5 underline decoration-1 underline-offset-4 hover:text-tekst"
+            >
+              {t.stopka.stronaImportera}
+            </a>
+          </p>
           <p className="mt-3 text-maly">{bezLamaniaMarki(t.stopka.daneOpon)}</p>
         </div>
-        <ul className="flex flex-col gap-y-1 md:flex-row md:gap-x-8">
+        <ul className="flex flex-col gap-y-1 md:flex-row md:flex-wrap md:justify-end md:gap-x-8">
           <li>
-            <Link href={sciezka(j, ROZMIARY)} className="inline-block py-1.5 hover:text-tekst hover:underline">
+            <Link
+              href={sciezka(j, ROZMIARY)}
+              className="inline-block py-1.5 whitespace-nowrap hover:text-tekst hover:underline"
+            >
               {t.stopka.wszystkieRozmiary}
             </Link>
           </li>
           <li>
-            <a href={IMPORTER.mapa} className="inline-block py-1.5 hover:text-tekst hover:underline">
+            <a href={IMPORTER.mapa} className="inline-block py-1.5 whitespace-nowrap hover:text-tekst hover:underline">
               {t.stopka.mapa}
             </a>
           </li>
           <li>
             {/* Zwykłe <a>, nie <Link>: fragment ma ustawić :target (filtr osi). */}
-            <a href={`${sciezka(j, GLOWNA)}#${KOTWICE[j].biezniki}`} className="inline-block py-1.5 hover:text-tekst hover:underline">
+            <a
+              href={`${sciezka(j, GLOWNA)}#${KOTWICE[j].biezniki}`}
+              className="inline-block py-1.5 whitespace-nowrap hover:text-tekst hover:underline"
+            >
               {t.stopka.biezniki}
             </a>
           </li>
-          <li>
-            <a href={IMPORTER.www} className="inline-block py-1.5 hover:text-tekst hover:underline">
-              chmal.pl
-            </a>
-          </li>
+          {j === "pl" && (
+            <li>
+              <Link
+                href={sciezka("pl", PORADNIK)}
+                className="inline-block py-1.5 whitespace-nowrap hover:text-tekst hover:underline"
+              >
+                Poradnik
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </footer>

@@ -39,6 +39,8 @@ const alternatywy = (t) =>
       .filter(([l]) => l),
   );
 const typy = {};
+/** Strony poradnika (tylko pl, bez hreflang). */
+const poradnik = [];
 let seo = 0;
 
 let linki = 0;
@@ -69,7 +71,10 @@ for (const plik of html) {
   for (const m of t.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/g)) {
     naglowki++;
     const s = m[2].match(/[\p{L}\p{N}](?:<(?!br\b|wbr\b)[^>]*>)+[\p{L}\p{N}]/u);
-    if (s) bledy.push(`${strona}: sklejone słowa w <${m[1]}>: „${m[2].replace(/<br\b[^>]*>/g, " ").replace(/<[^>]*>/g, "")}”`);
+    if (s)
+      bledy.push(
+        `${strona}: sklejone słowa w <${m[1]}>: „${m[2].replace(/<br\b[^>]*>/g, " ").replace(/<[^>]*>/g, "")}”`,
+      );
   }
   if (plik.endsWith("404.html") || plik.includes("_not-found")) continue;
   if (!/<title>[^<]{10,}<\/title>/.test(t)) bledy.push(`${strona}: brak <title>`);
@@ -86,15 +91,24 @@ for (const plik of html) {
   const can = t.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (can !== ja) bledy.push(`${strona}: canonical ${can}, oczekiwano ${ja}`);
   const alt = alternatywy(t);
-  for (const k of ["pl", "en", "de", "x-default"])
-    if (!alt[k]?.startsWith(`${BAZA}`)) bledy.push(`${strona}: brak hreflang ${k} z pełnym adresem`);
-  if (alt[j] !== ja) bledy.push(`${strona}: hreflang ${j} nie wskazuje na siebie (${alt[j]})`);
+  // Poradnik jest tylko po polsku: bez hreflang (nie ma wersji, na które mógłby wskazywać), Article z polami.
+  if (/^\/poradnik(\/|$)/.test(strona)) {
+    poradnik.push(ja);
+    if (Object.keys(alt).length) bledy.push(`${strona}: hreflang na stronie tylko po polsku`);
+    if (/og:locale:alternate/.test(t)) bledy.push(`${strona}: og:locale:alternate na stronie tylko po polsku`);
+    if (strona !== "/poradnik" && !/"@type":"Article"/.test(t)) bledy.push(`${strona}: brak JSON-LD Article`);
+  } else
+    for (const k of ["pl", "en", "de", "x-default"])
+      if (!alt[k]?.startsWith(`${BAZA}`)) bledy.push(`${strona}: brak hreflang ${k} z pełnym adresem`);
+  if (!poradnik.includes(ja) && alt[j] !== ja)
+    bledy.push(`${strona}: hreflang ${j} nie wskazuje na siebie (${alt[j]})`);
   if (alt["x-default"] !== alt.en) bledy.push(`${strona}: x-default ≠ en`);
   for (const k of ["pl", "en", "de"]) {
     if (!alt[k]) continue;
     const cel = plikAdresu(alt[k]);
     if (!fs.existsSync(cel)) bledy.push(`${strona}: hreflang ${k} → brak strony ${alt[k]}`);
-    else if (alternatywy(fs.readFileSync(cel, "utf8"))[j] !== ja) bledy.push(`${strona}: brak zwrotnego hreflang z ${alt[k]}`);
+    else if (alternatywy(fs.readFileSync(cel, "utf8"))[j] !== ja)
+      bledy.push(`${strona}: brak zwrotnego hreflang z ${alt[k]}`);
   }
   const og = (w) => t.match(new RegExp(`<meta property="og:${w}" content="([^"]*)"`))?.[1];
   if (og("locale") !== LOCALE[j]) bledy.push(`${strona}: og:locale ${og("locale")}`);
@@ -106,7 +120,14 @@ for (const plik of html) {
   for (const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       const d = JSON.parse(m[1]);
-      for (const w of d["@graph"] ?? [d]) typy[w["@type"]] = (typy[w["@type"]] ?? 0) + 1;
+      for (const w of d["@graph"] ?? [d]) {
+        typy[w["@type"]] = (typy[w["@type"]] ?? 0) + 1;
+        if (w["@type"] === "Article") {
+          for (const p of ["headline", "description", "url", "author", "publisher", "inLanguage"])
+            if (!w[p]) bledy.push(`${strona}: Article bez ${p}`);
+          if (w.url !== ja) bledy.push(`${strona}: Article.url ≠ canonical`);
+        }
+      }
     } catch (e) {
       bledy.push(`${strona}: JSON-LD nie parsuje się (${e.message})`);
     }
@@ -115,7 +136,18 @@ for (const plik of html) {
 }
 console.log(`po-buildzie: ${html.length} stron, ${linki} linków i zasobów sprawdzonych`);
 console.log(`nagłówki: ${naglowki} sprawdzonych pod kątem sklejonych słów`);
-console.log(`SEO: ${seo} stron (lang, canonical, hreflang zwrotnie, og); JSON-LD: ${JSON.stringify(typy)}`);
+// Sitemap: strony z wersjami mają po 4 xhtml:link, poradnik żadnego; zbiór adresów = strony z canonical.
+const mapa = fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
+const wpisy = [...mapa.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+for (const w of wpisy) {
+  const loc = w.match(/<loc>([^<]+)/)[1];
+  const ile = (w.match(/<xhtml:link /g) ?? []).length;
+  if (ile !== (poradnik.includes(loc) ? 0 : 4)) bledy.push(`sitemap: ${ile} xhtml:link przy ${loc}`);
+}
+if (wpisy.length !== seo) bledy.push(`sitemap: ${wpisy.length} wpisów, stron z SEO ${seo}`);
+console.log(
+  `SEO: ${seo} stron (lang, canonical, hreflang zwrotnie, og), w tym ${poradnik.length} poradnika (tylko pl); sitemap ${wpisy.length} wpisów; JSON-LD: ${JSON.stringify(typy)}`,
+);
 if (bledy.length) {
   console.error(bledy.join("\n"));
   process.exit(1);

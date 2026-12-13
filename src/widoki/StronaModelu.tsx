@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MODELE } from "@/dane/modele";
+import { ARTYKULY, PORADNIK_TEKSTY } from "@/dane/poradnik";
 import { zastosowanie, zrodloModelu } from "@/dane/modele-tlumaczenia";
 import { model as znajdz, osieModelu, unikalneRozmiary, wyrozniki, zakresGlebokosci } from "@/dane/pomocnicze";
 import { Obraz } from "@/components/Obraz";
@@ -9,7 +10,7 @@ import { KartaBieznika } from "@/components/KartaBieznika";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
 import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
-import { GLOWNA, type Jezyk, KOTWICE, modelu, sciezka } from "@/i18n/adresy";
+import { artykulu, GLOWNA, type Jezyk, KOTWICE, modelu, sciezka } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { ileRozmiarow, pokazRozmiar, porzadekRozmiarow, zakresObreczy } from "@/lib/format";
 import { sierotki } from "@/lib/typografia";
@@ -99,7 +100,10 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ldModelu(j, m, osie[0], opisModelu(j, slug)))} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(ldModelu(j, m, osie[0], opisModelu(j, slug)))}
+      />
       <div className="mx-auto max-w-strona px-5 md:px-8">
         <nav aria-label={tm.sciezka} className="pt-3 text-maly text-cichy md:pt-2">
           <Link href={glowna} className="inline-block py-2 hover:text-tekst hover:underline">
@@ -122,8 +126,12 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
         <div className="mt-3 grid overflow-hidden rounded-plyta plyta-swiatlo md:mt-4 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div className="order-1 px-6 pt-9 md:order-none md:col-start-1 md:row-start-1 md:px-12 md:pt-12">
             <h1 className="text-model font-normal tracking-[-0.005em]">{m.nazwa}</h1>
-            <p className="mt-4 text-wiekszy font-bold first-letter:uppercase">{osie.map((o) => t.os.nazwa[o]).join(", ")}</p>
-            <p className="mt-1 max-w-[38ch] text-cichy">{tm.zdanie(osie, zast && j === "pl" ? sierotki(zast) : zast)}</p>
+            <p className="mt-4 text-wiekszy font-bold first-letter:uppercase">
+              {osie.map((o) => t.os.nazwa[o]).join(", ")}
+            </p>
+            <p className="mt-1 max-w-[38ch] text-cichy">
+              {tm.zdanie(osie, zast && j === "pl" ? sierotki(zast) : zast)}
+            </p>
             {fakty.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label={tm.wyrozniki}>
                 {fakty.map((f) => (
@@ -209,6 +217,28 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
       <div className="mx-auto max-w-strona px-5 md:px-8">
         <Legenda j={j} />
       </div>
+
+      {/* Poradnik jest tylko po polsku: artykuły, które opisują ten model. */}
+      {j === "pl" && ARTYKULY.some((a) => a.modele.includes(m.slug)) && (
+        <nav aria-labelledby="z-poradnika" className="mx-auto max-w-strona px-5 pt-14 md:px-8 md:pt-20">
+          <h2 id="z-poradnika" className="text-naglowek font-bold">
+            {PORADNIK_TEKSTY.naStronieModelu}
+          </h2>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-5">
+            {ARTYKULY.filter((a) => a.modele.includes(m.slug)).map((a) => (
+              <li key={a.slug}>
+                <Link
+                  href={sciezka("pl", artykulu(a.slug))}
+                  className="group block h-full rounded-karta bg-plyta-2 p-5 transition-colors hover:bg-[#222631] md:p-6"
+                >
+                  <span className="block text-wiekszy font-bold group-hover:underline">{a.tytul}</span>
+                  <span className="mt-2 block text-cichy">{a.lead}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {inne.length > 0 && (
         <nav aria-labelledby="inne" className="mx-auto max-w-strona px-5 pt-14 pb-16 md:px-8 md:pt-20 md:pb-24">

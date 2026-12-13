@@ -19,8 +19,17 @@ const N = " ";
 const lista = (x: string[], i: string) => (x.length > 1 ? `${x.slice(0, -1).join(", ")} ${i} ${x.at(-1)}` : x[0]);
 
 /** en: oś jako przymiotnik („steer and trailer tyre”, „Other drive patterns”); rzeczowniki w `os.nazwa`. */
-const EN_PRZYM: Record<Os, string> = { prowadząca: "steer", napędowa: "drive", naczepa: "trailer", wszystkie: "all-position" };
-const enPrzym = (osie: Os[]) => lista(osie.map((o) => EN_PRZYM[o]), "and");
+const EN_PRZYM: Record<Os, string> = {
+  prowadząca: "steer",
+  napędowa: "drive",
+  naczepa: "trailer",
+  wszystkie: "all-position",
+};
+const enPrzym = (osie: Os[]) =>
+  lista(
+    osie.map((o) => EN_PRZYM[o]),
+    "and",
+  );
 /** de: osie z rodzajnikiem w zdaniach („für die Lenkachse und den Trailer”); w nagłówkach i tytułach bez. */
 const DE_OSIE_Z_RODZAJNIKIEM: Record<Os, string> = {
   prowadząca: "die Lenkachse",
@@ -28,7 +37,11 @@ const DE_OSIE_Z_RODZAJNIKIEM: Record<Os, string> = {
   naczepa: "den Trailer",
   wszystkie: "alle Positionen",
 };
-const deOsieZRodzajnikiem = (osie: Os[]) => lista(osie.map((o) => DE_OSIE_Z_RODZAJNIKIEM[o]), "und");
+const deOsieZRodzajnikiem = (osie: Os[]) =>
+  lista(
+    osie.map((o) => DE_OSIE_Z_RODZAJNIKIEM[o]),
+    "und",
+  );
 const wielka = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // pl: funkcje poza obiektem, bo obiekt bez adnotacji typu nie może odwoływać się do siebie (typ Slownik bierze się z niego).
@@ -47,7 +60,11 @@ const PL_OSIE_NA: Record<Os, string> = {
   naczepa: "naczepę",
   wszystkie: "wszystkie osie",
 };
-const plOsieW = (osie: Os[]) => lista(osie.map((o) => PL_OSIE_NA[o]), "i");
+const plOsieW = (osie: Os[]) =>
+  lista(
+    osie.map((o) => PL_OSIE_NA[o]),
+    "i",
+  );
 
 const pl = {
   locale: "pl-PL",
@@ -86,6 +103,7 @@ const pl = {
     wszystkieRozmiary: "Wszystkie rozmiary",
     mapa: "Mapa dojazdu",
     biezniki: "Bieżniki według osi",
+    stronaImportera: "Strona importera: chmal.pl",
   },
 
   kontakt: {
@@ -93,10 +111,14 @@ const pl = {
     tekst: (importer: string) =>
       `Opony MÄXX sprowadza do Polski ${importer} z${N}Żar. Zadzwoń albo napisz: pomożemy dobrać bieżnik do osi i${N}trasy.`,
     telefony: ["stacjonarny", "komórkowy"],
-    altSiedziby:
-      "Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi",
+    altSiedziby: "Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi",
     mapa: "Pokaż na mapie Google",
     zapytajO: (model: string) => `Zapytaj o${N}${model}`,
+    gdzieKupic: {
+      tytul: "Gdzie kupić",
+      firmy: ["Firmy:", `hurtowy portal B2B z${N}oponami ciężarowymi oponyipc.pl`],
+      indywidualni: ["Klienci indywidualni:", `opony ciężarowe w${N}sklepie internetowym zielonaopona.pl`],
+    },
   },
 
   /** `podpowiedz`: pierwsza pozycja pola (krótka, mieści się na 390 px obok przycisku), `etykieta`: nazwa pola. */
@@ -288,7 +310,11 @@ const en: Slownik = {
     nazwa: { prowadząca: "steer axle", napędowa: "drive axle", naczepa: "trailer", wszystkie: "all positions" },
     krotko: { prowadząca: "Steer axle", napędowa: "Drive axle", naczepa: "Trailer", wszystkie: "All positions" },
   },
-  osieW: (osie) => lista(osie.map((o) => en.os.nazwa[o]), "and"),
+  osieW: (osie) =>
+    lista(
+      osie.map((o) => en.os.nazwa[o]),
+      "and",
+    ),
 
   meta: {
     tytul: "MÄXX truck tyres",
@@ -311,6 +337,7 @@ const en: Slownik = {
     wszystkieRozmiary: "All sizes",
     mapa: "Directions",
     biezniki: "Tread patterns by axle",
+    stronaImportera: "Importer’s website: chmal.pl",
   },
 
   kontakt: {
@@ -318,9 +345,15 @@ const en: Slownik = {
     tekst: (importer) =>
       `The importer of MÄXX tyres in Poland is ${importer}, based in Żary. Contact by phone or email.`,
     telefony: ["landline", "mobile"],
-    altSiedziby: "Chmal company building on ul. Gospodarcza in Żary: service hall with six bay doors and the customer office",
+    altSiedziby:
+      "Chmal company building on ul. Gospodarcza in Żary: service hall with six bay doors and the customer office",
     mapa: "Show on Google Maps",
     zapytajO: (model) => `Enquire about ${model}`,
+    gdzieKupic: {
+      tytul: "Where to buy",
+      firmy: ["Businesses:", "B2B trade portal for truck tyres oponyipc.pl"],
+      indywidualni: ["Private customers:", "truck tyres in the zielonaopona.pl online shop"],
+    },
   },
 
   wyborRozmiaru: { etykieta: "Tyre size (see sidewall)", podpowiedz: "Tyre size (see sidewall)", pokaz: "Show" },
@@ -508,9 +541,18 @@ const de: Slownik = {
 
   os: {
     nazwa: { prowadząca: "Lenkachse", napędowa: "Antriebsachse", naczepa: "Trailer", wszystkie: "alle Positionen" },
-    krotko: { prowadząca: "Lenkachse", napędowa: `Antriebs${S}achse`, naczepa: "Trailer", wszystkie: "Alle Positionen" },
+    krotko: {
+      prowadząca: "Lenkachse",
+      napędowa: `Antriebs${S}achse`,
+      naczepa: "Trailer",
+      wszystkie: "Alle Positionen",
+    },
   },
-  osieW: (osie) => lista(osie.map((o) => de.os.nazwa[o]), "und"),
+  osieW: (osie) =>
+    lista(
+      osie.map((o) => de.os.nazwa[o]),
+      "und",
+    ),
 
   meta: {
     tytul: "MÄXX-LKW-Reifen",
@@ -533,6 +575,7 @@ const de: Slownik = {
     wszystkieRozmiary: "Alle Größen",
     mapa: "Anfahrt",
     biezniki: "Profile nach Achse",
+    stronaImportera: "Website des Importeurs: chmal.pl",
   },
 
   kontakt: {
@@ -540,13 +583,21 @@ const de: Slownik = {
     tekst: (importer) =>
       `Importeur der MÄXX-Reifen in Polen ist ${importer} mit Sitz in Żary. Sie erreichen den Importeur telefonisch oder per E-Mail.`,
     telefony: ["Festnetz", "Mobil"],
-    altSiedziby:
-      "Gebäude der Firma Chmal in der ul. Gospodarcza in Żary: Servicehalle mit sechs Toren und Kundenbüro",
+    altSiedziby: "Gebäude der Firma Chmal in der ul. Gospodarcza in Żary: Servicehalle mit sechs Toren und Kundenbüro",
     mapa: "In Google Maps anzeigen",
     zapytajO: (model) => `Anfrage zu ${model}`,
+    gdzieKupic: {
+      tytul: "Bezugsquellen",
+      firmy: ["Gewerbekunden:", "B2B-Großhandelsportal für LKW-Reifen oponyipc.pl"],
+      indywidualni: ["Privatkunden:", "LKW-Reifen im Onlineshop zielonaopona.pl"],
+    },
   },
 
-  wyborRozmiaru: { etykieta: "Reifengröße (siehe Reifenflanke)", podpowiedz: "Reifengröße (siehe Reifenflanke)", pokaz: "Anzeigen" },
+  wyborRozmiaru: {
+    etykieta: "Reifengröße (siehe Reifenflanke)",
+    podpowiedz: "Reifengröße (siehe Reifenflanke)",
+    pokaz: "Anzeigen",
+  },
 
   glowna: {
     h1: "MÄXX-LKW-Reifen",
@@ -644,7 +695,12 @@ const de: Slownik = {
     halas: `Roll${S}geräusch (Klasse)`,
     glebokosc: `Profil${S}tiefe`,
     masa: "Gewicht",
-    krotko: { opor: `Roll${S}widerstand`, przyczepnosc: `Nass${S}haftung`, halas: "Geräusch", glebokosc: `Profil${S}tiefe` },
+    krotko: {
+      opor: `Roll${S}widerstand`,
+      przyczepnosc: `Nass${S}haftung`,
+      halas: "Geräusch",
+      glebokosc: `Profil${S}tiefe`,
+    },
     nowosc: "neu",
     brakEU: "Der Prospekt enthält keine Angaben zum EU-Reifenlabel.",
     masaTel: "Gewicht ",

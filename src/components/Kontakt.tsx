@@ -1,7 +1,7 @@
 import { Obraz } from "@/components/Obraz";
 import { type Jezyk, KOTWICE } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
-import { IMPORTER } from "@/lib/strona";
+import { IMPORTER, SKLEPY } from "@/lib/strona";
 import { bezLamaniaMarki } from "@/lib/marka";
 import { sierotki } from "@/lib/typografia";
 
@@ -45,6 +45,22 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
               {IMPORTER.email}
             </a>
           </p>
+          <div className="mt-8 border-t border-linia pt-6">
+            <h3 className="text-wiekszy font-bold">{t.gdzieKupic.tytul}</h3>
+            <ul className="mt-3 space-y-2">
+              {(["firmy", "indywidualni"] as const).map((k) => (
+                <li key={k}>
+                  <span className="text-cichy">{t.gdzieKupic[k][0]}</span>{" "}
+                  <a
+                    href={SKLEPY[k]}
+                    className="text-marka-jasna underline decoration-1 underline-offset-4 hover:decoration-2"
+                  >
+                    {t.gdzieKupic[k][1]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <figure>
           {/* Zdjęcie dzienne siedziby było najjaśniejszym elementem ciemnej strony (przegląd końcowy): lekko

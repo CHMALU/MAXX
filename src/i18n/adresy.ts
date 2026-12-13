@@ -14,7 +14,15 @@ export const X_DEFAULT: Jezyk = "en";
 /** Segment listy rozmiarów i stron modeli: /opony/mt3420, /en/tyres/mt3420, /de/reifen/mt3420. */
 export const SEGMENT_OPON: Record<Jezyk, string> = { pl: "opony", en: "tyres", de: "reifen" };
 
-export type Strona = { typ: "glowna" } | { typ: "rozmiary" } | { typ: "model"; slug: string };
+export type Strona =
+  | { typ: "glowna" }
+  | { typ: "rozmiary" }
+  | { typ: "model"; slug: string }
+  /** Poradnik jest tylko po polsku: w innym języku adres prowadzi na stronę główną tego języka (przełącznik). */
+  | { typ: "poradnik" }
+  | { typ: "artykul"; slug: string };
+export const PORADNIK: Strona = { typ: "poradnik" };
+export const artykulu = (slug: string): Strona => ({ typ: "artykul", slug });
 export const GLOWNA: Strona = { typ: "glowna" };
 export const ROZMIARY: Strona = { typ: "rozmiary" };
 export const modelu = (slug: string): Strona => ({ typ: "model", slug });
@@ -23,6 +31,8 @@ export const modelu = (slug: string): Strona => ({ typ: "model", slug });
 export function sciezka(j: Jezyk, s: Strona): string {
   const prefiks = j === "pl" ? "" : `/${j}`;
   if (s.typ === "glowna") return prefiks || "/";
+  if (s.typ === "poradnik" || s.typ === "artykul")
+    return j !== "pl" ? prefiks : `/poradnik${s.typ === "artykul" ? `/${s.slug}` : ""}`;
   const lista = `${prefiks}/${SEGMENT_OPON[j]}`;
   return s.typ === "rozmiary" ? lista : `${lista}/${s.slug}`;
 }
@@ -46,6 +56,7 @@ export function rozpoznaj(p: string): { j: Jezyk; s: Strona } {
   const cz = p.split(/[?#]/)[0].split("/").filter(Boolean);
   const j: Jezyk = cz[0] === "en" || cz[0] === "de" ? cz[0] : "pl";
   if (j !== "pl") cz.shift();
+  if (j === "pl" && cz[0] === "poradnik" && cz.length <= 2) return { j, s: cz[1] ? artykulu(cz[1]) : PORADNIK };
   if (cz[0] !== SEGMENT_OPON[j] || cz.length > 2) return { j, s: GLOWNA };
   return { j, s: cz[1] ? modelu(cz[1]) : ROZMIARY };
 }

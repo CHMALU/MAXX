@@ -23,6 +23,7 @@ Siostrzana strona z tym samym układem technicznym: `~/Websites/wellplus`.
   (brak tłumaczenia = błąd builda). Terminy niemieckie z prospektu producenta, poza pozycjami osi: strona pisze branżowo
   Lenkachse / Antriebsachse (prospekt: Vorderachse / Hinterachse); łącznik w złożeniach z marką (MÄXX-Reifen), jedno
   słowo „Kennzeichnung”. Teksty en/de czeka przegląd native speakera (`docs/v2-decyzje.md`, decyzja 13).
+- Poradnik (`/poradnik`) jest tylko po polsku (`src/dane/poradnik.ts`): bez hreflang, en/de bez odpowiednika.
 - SEO: `src/lib/seo.ts` (canonical, hreflang z x-default, pełny Open Graph, JSON-LD); `scripts/po-buildzie.mjs`
   sprawdza to po każdym buildzie. Obrazy OG: `node scripts/og.mjs`.
 

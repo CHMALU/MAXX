@@ -33,6 +33,13 @@ sprawdz /index.html 301 /
 sprawdz /opony 200
 sprawdz /opony.html 301 /opony
 sprawdz /opony/ 301 /opony
+# Poradnik (tylko pl)
+sprawdz /poradnik 200
+sprawdz /poradnik/ 301 /poradnik
+sprawdz /poradnik/jak-czytac-oznaczenia-opon 200
+sprawdz /poradnik/opona-na-os-prowadzaca-napedowa-naczepe 200
+sprawdz /poradnik/jak-czytac-oznaczenia-opon.html 301 /poradnik/jak-czytac-oznaczenia-opon
+sprawdz /en/poradnik 404
 sprawdz /opony/md5250 200
 sprawdz /opony/md5250.html 301 /opony/md5250
 sprawdz /reference.html 301 /

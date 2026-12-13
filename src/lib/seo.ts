@@ -3,7 +3,20 @@
 // i x-default, pełne URL-e; openGraph łączy się płytko, więc każda strona dostaje pełny obiekt przez spread).
 import type { Metadata } from "next";
 import type { Model, Os } from "@/dane/typy";
-import { adres, GLOWNA, JEZYKI, type Jezyk, KOTWICE, modelu, type Strona, wersje } from "@/i18n/adresy";
+import type { Artykul } from "@/dane/poradnik";
+import { PORADNIK_TEKSTY } from "@/dane/poradnik";
+import {
+  adres,
+  artykulu,
+  GLOWNA,
+  JEZYKI,
+  type Jezyk,
+  KOTWICE,
+  modelu,
+  PORADNIK,
+  type Strona,
+  wersje,
+} from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { IMPORTER, STRONA } from "./strona";
 
@@ -35,6 +48,27 @@ export function metadane(
       description: opis,
       url: adres(j, s),
       images: [{ url: obrazOg(j, obraz), width: 1200, height: 630, alt: ogTytul }],
+    },
+  };
+}
+
+/**
+ * Metadane strony poradnika (tylko pl): canonical bez hreflang (nie ma wersji w innych językach), Open Graph bez
+ * alternatywnych lokalizacji, typ „article” dla artykułu.
+ */
+export function metadanePoradnika(s: Strona, { tytul, opis }: { tytul: string; opis: string }): Metadata {
+  return {
+    title: tytul,
+    description: opis,
+    alternates: { canonical: adres("pl", s) },
+    openGraph: {
+      ...ogWspolne("pl"),
+      type: s.typ === "artykul" ? "article" : "website",
+      alternateLocale: [],
+      title: tytul,
+      description: opis,
+      url: adres("pl", s),
+      images: [{ url: obrazOg("pl", "maxx"), width: 1200, height: 630, alt: tytul }],
     },
   };
 }
@@ -118,6 +152,42 @@ export function ldModelu(j: Jezyk, m: Model, os: Os, opis: string) {
       },
     ],
   };
+}
+
+/** Poradnik (lista): BreadcrumbList jak widoczna ścieżka. */
+export const ldPoradnik = () => ({ "@context": "https://schema.org", "@graph": [okruszkiPoradnika()] });
+
+/** Artykuł poradnika: Article (bez dat: teksty nie są wpisami z datą) + BreadcrumbList. */
+export function ldArtykul(a: Artykul) {
+  const url = adres("pl", artykulu(a.slug));
+  const importer = { "@type": "Organization", name: IMPORTER.nazwa, url: IMPORTER.www };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#artykul`,
+        headline: a.tytul,
+        description: a.metaOpis,
+        inLanguage: "pl",
+        url,
+        mainEntityOfPage: url,
+        image: `${STRONA.url}${obrazOg("pl", "maxx")}`,
+        author: importer,
+        publisher: importer,
+      },
+      okruszkiPoradnika(a),
+    ],
+  };
+}
+
+function okruszkiPoradnika(a?: Artykul) {
+  const lista: { "@type": string; position: number; name: string; item: string }[] = [
+    { "@type": "ListItem", position: 1, name: STRONA.nazwa, item: adres("pl", GLOWNA) },
+    { "@type": "ListItem", position: 2, name: PORADNIK_TEKSTY.tytul, item: adres("pl", PORADNIK) },
+  ];
+  if (a) lista.push({ "@type": "ListItem", position: 3, name: a.tytul, item: adres("pl", artykulu(a.slug)) });
+  return { "@type": "BreadcrumbList", itemListElement: lista };
 }
 
 /** <script type="application/ld+json"> z zabezpieczeniem „</” w tekstach. */
