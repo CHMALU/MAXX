@@ -2,6 +2,7 @@ import { Obraz } from "@/components/Obraz";
 import { type Jezyk, KOTWICE } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { IMPORTER } from "@/lib/strona";
+import { bezLamaniaMarki } from "@/lib/marka";
 import { sierotki } from "@/lib/typografia";
 
 /** Kontakt z importerem: ciemna płyta r32 ze światłem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
@@ -18,7 +19,7 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
           <h2 id="kontakt-tytul" className="text-naglowek font-bold">
             {tytul ?? t.tytul}
           </h2>
-          <p className="mt-3 max-w-[46ch] text-cichy">{t.tekst(sierotki(IMPORTER.nazwa))}</p>
+          <p className="mt-3 max-w-[46ch] text-cichy">{bezLamaniaMarki(t.tekst(sierotki(IMPORTER.nazwa)))}</p>
           <ul className="mt-8 space-y-3">
             {IMPORTER.telefony.map((tel, i) => (
               <li key={tel.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">

@@ -5,6 +5,7 @@ import type { Os } from "@/dane/typy";
 import type { WierszZModelem } from "@/dane/pomocnicze";
 import { type Jezyk, KOTWICE, OS_W_ADRESIE, PARAMETRY, rozmiarSlug as slug } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
+import { bezLamaniaMarki } from "@/lib/marka";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
 import { PiktogramOsi } from "@/components/PiktogramOsi";
 import { cale, kotwicaObreczy, pokazRozmiar, porzadekRozmiarow } from "@/lib/format";
@@ -167,7 +168,7 @@ export function KatalogRozmiarow({ j, grupy, osie }: { j: Jezyk; grupy: Grupa[];
       ))}
       {!ile && (
         <p className="pt-8">
-          {k.brak}{" "}
+          {bezLamaniaMarki(k.brak)}{" "}
           <button type="button" onClick={wyczysc} className="font-bold text-marka-jasna underline underline-offset-4 hover:decoration-2">
             {k.pokazWszystkie}
           </button>

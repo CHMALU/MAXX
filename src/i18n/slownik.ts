@@ -2,8 +2,12 @@
 // w src/dane/modele-tlumaczenia.ts), więc wolno go importować w komponentach klienta.
 // Terminy niemieckie: pozycje osi branżowo Lenkachse (prowadząca) i Antriebsachse (napędowa), choć prospekt producenta
 // (MÄXX Prospekt 2024 D, 2025 DE) pisze Vorderachse/Hinterachse; z prospektu: Trailer, alle Positionen, Profiltiefe,
-// Nachschneiden, Runderneuerung, Traglast, Winterreifen, Fern-/Nahverkehr, Baustelle. Jedno słowo „Kennzeichnung”
-// (prospekt: „M+S-/3PMSF-Kennung”), łącznik w złożeniach z marką („MÄXX-Reifen”, „MÄXX-Herstellerprospekt”). Angielskie: terminy branżowe (steer/drive axle, trailer, load index, EU tyre label), prospektu en nie ma.
+// Nachschneiden, Runderneuerung, Traglast, Winterreifen, Fernverkehr, Baustelle. Regionalverkehr zamiast „Nahverkehr”
+// (w prospekcie tylko podpis ikony; w zdaniu „Fern- und Regionalverkehr”). „Betriebskennung” = indeks nośności
+// i prędkości. Jedno słowo „Kennzeichnung” (prospekt: „M+S-/3PMSF-Kennung”), łącznik w złożeniach z marką
+// („MÄXX-Reifen”, „MÄXX-Herstellerprospekt”; na stronie bez łamania po łączniku: src/lib/marka.tsx).
+// Angielskie: terminy branżowe (steer/drive axle, trailer, load index, EU tyre label), prospektu en nie ma; oś
+// jako przymiotnik w tytułach i zdaniach („steer and trailer tyre”, EN_PRZYM).
 // Teksty en i de do przejrzenia przez native speakera z branży (docs/v2-decyzje.md).
 import type { Os } from "@/dane/typy";
 import { dwieFormy, odmiana } from "@/lib/format";
@@ -13,6 +17,18 @@ const N = " ";
 
 /** „a, b i c” / „a, b and c” / „a, b und c”. */
 const lista = (x: string[], i: string) => (x.length > 1 ? `${x.slice(0, -1).join(", ")} ${i} ${x.at(-1)}` : x[0]);
+
+/** en: oś jako przymiotnik („steer and trailer tyre”, „Other drive patterns”); rzeczowniki w `os.nazwa`. */
+const EN_PRZYM: Record<Os, string> = { prowadząca: "steer", napędowa: "drive", naczepa: "trailer", wszystkie: "all-position" };
+const enPrzym = (osie: Os[]) => lista(osie.map((o) => EN_PRZYM[o]), "and");
+/** de: osie z rodzajnikiem w zdaniach („für die Lenkachse und den Trailer”); w nagłówkach i tytułach bez. */
+const DE_OSIE_Z_RODZAJNIKIEM: Record<Os, string> = {
+  prowadząca: "die Lenkachse",
+  napędowa: "die Antriebsachse",
+  naczepa: "den Trailer",
+  wszystkie: "alle Positionen",
+};
+const deOsieZRodzajnikiem = (osie: Os[]) => lista(osie.map((o) => DE_OSIE_Z_RODZAJNIKIEM[o]), "und");
 const wielka = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // pl: funkcje poza obiektem, bo obiekt bez adnotacji typu nie może odwoływać się do siebie (typ Slownik bierze się z niego).
@@ -109,7 +125,7 @@ const pl = {
   plyta: {
     tytul: "Znasz rozmiar?",
     tekst: (rozmiarow: number, zakres: string) =>
-      `${plRozmiarow(rozmiarow)} na obręcze ${zakres}. Rozmiar znajdziesz na boku opony, np.${N}315/80${N}R22.5. Kliknij go, żeby zobaczyć modele z${N}indeksami i${N}etykietą UE.`,
+      `${plRozmiarow(rozmiarow)} na obręcze ${zakres}. Rozmiar znajdziesz na boku opony, np.${N}315/80${N}R22.5. Kliknij swój rozmiar, żeby zobaczyć modele z${N}indeksami i${N}etykietą UE.`,
     przycisk: `Wszystkie rozmiary w${N}tabeli`,
   },
 
@@ -150,8 +166,8 @@ const pl = {
 
   rozmiary: {
     tytul: "Rozmiary opon ciężarowych",
-    opis: (obrecze: string) =>
-      `Wszystkie rozmiary opon ciężarowych MÄXX w jednej tabeli: obręcze ${obrecze}, oś, indeksy nośności, głębokość bieżnika i etykieta UE.`,
+    opis: (obrecze: string[]) =>
+      `Wszystkie rozmiary opon ciężarowych MÄXX w jednej tabeli: obręcze ${lista(obrecze, "i")}, z osią, indeksami nośności, głębokością bieżnika i etykietą UE.`,
     ogTytul: "Rozmiary opon ciężarowych MÄXX",
     h1: "Rozmiary opon MÄXX",
     lead: `Wszystkie opony MÄXX w${N}jednej tabeli. Rozmiar znajdziesz na boku opony, np. 315/80${N}R22.5.`,
@@ -205,8 +221,9 @@ const pl = {
       poglebianieWartosc: (g: string, s: string, p: string) =>
         `nacięcie${N}${g}${N}mm, szerokość${N}${s}${N}mm, promień${N}${p}${N}mm`,
       bieznikowanie: "Bieżnikowanie",
-      /** Prospekt 2025, s. 5: wszystkie opony MÄXX można bieżnikować, przy prawidłowej eksploatacji do dwóch razy. */
-      bieznikowanieWartosc: "do dwóch razy (dotyczy wszystkich opon MÄXX)",
+      /** Prospekt 2025, s. 5: „Alle MÄXX Reifen sind … runderneuerbar. … Bei ordnungsgemäßem Umgang kann er bis zu
+       *  zweimal runderneuert werden.” */
+      bieznikowanieWartosc: "do dwóch razy przy właściwej eksploatacji (dotyczy wszystkich opon MÄXX)",
     },
     wyrozniki: "Wyróżniki",
     zapytaj: "Zapytaj:",
@@ -289,7 +306,7 @@ const en: Slownik = {
 
   stopka: {
     importer: "Importer in Poland:",
-    daneOpon: "Tyre data: MÄXX manufacturer brochures 2024 and 2025.",
+    daneOpon: "Tyre data: MÄXX manufacturer’s brochures 2024 and 2025.",
     wszystkieRozmiary: "All sizes",
     mapa: "Directions",
     biezniki: "Tread patterns by axle",
@@ -298,14 +315,14 @@ const en: Slownik = {
   kontakt: {
     tytul: "Contact the importer",
     tekst: (importer) =>
-      `The importer of MÄXX tyres in Poland is ${importer}, based in Żary. You can reach the importer by phone or e-mail.`,
+      `The importer of MÄXX tyres in Poland is ${importer}, based in Żary. Contact by phone or email.`,
     telefony: ["landline", "mobile"],
-    altSiedziby: "Chmal company building on ul. Gospodarcza in Żary: service hall with six doors and the customer office",
+    altSiedziby: "Chmal company building on ul. Gospodarcza in Żary: service hall with six bay doors and the customer office",
     mapa: "Show on Google Maps",
     zapytajO: (model) => `Enquire about ${model}`,
   },
 
-  wyborRozmiaru: { etykieta: "Size from the tyre sidewall", podpowiedz: "Choose tyre size", pokaz: "Show" },
+  wyborRozmiaru: { etykieta: "Tyre size (see sidewall)", podpowiedz: "Tyre size (see sidewall)", pokaz: "Show" },
 
   glowna: {
     h1: "MÄXX truck tyres",
@@ -328,7 +345,7 @@ const en: Slownik = {
   plyta: {
     tytul: "Know your size?",
     tekst: (rozmiarow, zakres) =>
-      `${en.rozmiarow(rozmiarow)} for ${zakres} rims. You will find the size on the tyre sidewall, e.g. 315/80${N}R22.5. Click it to see the models with load indices and EU tyre label.`,
+      `${en.rozmiarow(rozmiarow)} for ${zakres} rims. The size is marked on the tyre sidewall, e.g. 315/80${N}R22.5. Click your size to see the models with load indices and EU tyre label.`,
     przycisk: "All sizes in one table",
   },
 
@@ -347,8 +364,8 @@ const en: Slownik = {
       "fabryka-surowce-swiatlo": "Hall in warm light from the windows, sacks of raw materials",
       "fabryka-hala-opony": "Hall with pallets of rubber compound strips",
       "fabryka-skladanie-opony": "Worker at a tyre building machine laying rubber plies on the drum",
-      "fabryka-beben-konfekcyjny": "Tyre building drum close up",
-      "fabryka-wulkanizacja-zblizenie": "Curing presses and green tyres close up",
+      "fabryka-beben-konfekcyjny": "Close-up of the tyre building drum",
+      "fabryka-wulkanizacja-zblizenie": "Close-up of curing presses and green tyres",
       "fabryka-opona-w-formie": "Tyre in an open curing mould",
       "fabryka-prasy-wulkanizacyjne": "Row of curing presses with tyres",
       "fabryka-hala-prasy-opony": "Long hall with a row of presses and tyres along the line",
@@ -364,17 +381,17 @@ const en: Slownik = {
   },
 
   zrodla: {
-    danych: "MÄXX manufacturer brochure 2025 (as of 09.2025)",
+    danych: "MÄXX manufacturer’s brochure 2025 (September 2025 edition)",
     masy: "importer data from 2023 (not given in the brochure)",
   },
 
   rozmiary: {
     tytul: "Truck tyre sizes",
     opis: (obrecze) =>
-      `All MÄXX truck tyre sizes in one table: ${obrecze} rims, axle, load indices, tread depth and EU tyre label.`,
+      `All MÄXX truck tyre sizes in one table: ${lista(obrecze, "and")} rims, with axle, load indices, tread depth and EU tyre label.`,
     ogTytul: "MÄXX truck tyre sizes",
     h1: "MÄXX tyre sizes",
-    lead: `All MÄXX tyres in one table. You will find the size on the tyre sidewall, e.g. 315/80${N}R22.5.`,
+    lead: `All MÄXX tyres in one table. The size is marked on the tyre sidewall, e.g. 315/80${N}R22.5.`,
     altHali:
       "Manufacturer’s factory hall: a row of curing presses and tyres along the line (still from the manufacturer’s film)",
     zrodlo: (danych, masy) => `Data source: ${danych}; MT3590 according to the 2024 brochure; weight: ${masy}.`,
@@ -403,7 +420,7 @@ const en: Slownik = {
     masa: "Weight",
     krotko: { opor: "Rolling resistance", przyczepnosc: "Wet grip", halas: "Noise", glebokosc: "Tread depth" },
     nowosc: "new",
-    brakEU: "The brochure gives no EU label.",
+    brakEU: "The brochure gives no EU tyre label data.",
     masaTel: "weight ",
     brakDanych: "no data",
   },
@@ -429,23 +446,23 @@ const en: Slownik = {
         return `depth${N}${k(g)}${N}mm, width${N}${k(s)}${N}mm, radius${N}${k(p)}${N}mm`;
       },
       bieznikowanie: "Retreading",
-      bieznikowanieWartosc: "up to twice (applies to all MÄXX tyres)",
+      bieznikowanieWartosc: "up to twice with proper care (applies to all MÄXX tyres)",
     },
     wyrozniki: "Features",
     zapytaj: "Enquire:",
     tabelaRozmiarow: "Size table",
     rozmiaryModelu: ["", " sizes"],
     wersjeIndeksu: (rozmiarow, pozycji) =>
-      `${en.rozmiarow(rozmiarow)}, ${en.pozycji(pozycji)}: the same size can come in several load index versions.`,
+      `${en.rozmiarow(rozmiarow)}, ${en.pozycji(pozycji)}: the same size can come in different load/speed ratings.`,
     podpisTabeli: (model) => `MÄXX ${model} tyre sizes`,
     zrodlo: "Source: ",
     masa: "; weight: ",
-    inne: (osie) => `Other ${en.osieW(osie)} tread patterns`,
+    inne: (osie) => `Other ${enPrzym(osie)} patterns`,
     altBieznika: (model) => `Tread pattern of the MÄXX ${model} tyre`,
-    zdanie: (osie, zastosowanie) => `${wielka(en.osieW(osie))} tyre${zastosowanie ? ` ${zastosowanie}` : ""}.`,
-    tytul: (model, osie) => `${model} – ${en.osieW(osie)} truck tyre`,
+    zdanie: (osie, zastosowanie) => `${wielka(enPrzym(osie))} tyre${zastosowanie ? ` ${zastosowanie}` : ""}.`,
+    tytul: (model, osie) => `${model} – ${enPrzym(osie)} tyre`,
     opis: (model, osie, zastosowanie, rozmiarow, zakres) =>
-      `MÄXX ${model}: ${en.osieW(osie)} truck tyre${zastosowanie ? ` ${zastosowanie}` : ""}. ${en.rozmiarow(rozmiarow)} (${zakres}) with load index, speed symbol, tread depth and EU tyre label.`,
+      `MÄXX ${model}: ${enPrzym(osie)} tyre${zastosowanie ? ` ${zastosowanie}` : ""}. ${en.rozmiarow(rozmiarow)} (${zakres}) with load index, speed symbol, tread depth and EU tyre label.`,
   },
 
   legenda: {
@@ -453,11 +470,11 @@ const en: Slownik = {
     wpisy: [
       [
         "315/80 R22.5",
-        `Tyre width 315${N}mm, aspect ratio 80% of the width, radial construction (R), rim diameter 22.5${N}inches.`,
+        `Section width 315${N}mm, aspect ratio 80 (sidewall height 80% of the width), radial construction (R), rim diameter 22.5${N}inches.`,
       ],
       [
         "156/150L (154/150M)",
-        `Load index for single and dual fitment and speed symbol: 156${N}=${N}4,000${N}kg, 150${N}=${N}3,350${N}kg, L${N}=${N}up to 120${N}km/h. In brackets: a second permitted combination (M${N}=${N}up to 130${N}km/h).`,
+        `Load indices for single and dual fitment, followed by the speed symbol: 156${N}=${N}4,000${N}kg, 150${N}=${N}3,350${N}kg, L${N}=${N}up to 120${N}km/h. In brackets: an alternative load/speed rating (M${N}=${N}up to 130${N}km/h).`,
       ],
       [
         "Rolling resistance, wet grip, noise",
@@ -527,7 +544,7 @@ const de: Slownik = {
     zapytajO: (model) => `Anfrage zu ${model}`,
   },
 
-  wyborRozmiaru: { etykieta: "Größe von der Reifenflanke", podpowiedz: "Reifengröße wählen", pokaz: "Anzeigen" },
+  wyborRozmiaru: { etykieta: "Reifengröße (siehe Reifenflanke)", podpowiedz: "Reifengröße (siehe Reifenflanke)", pokaz: "Anzeigen" },
 
   glowna: {
     h1: "MÄXX-LKW-Reifen",
@@ -551,7 +568,7 @@ const de: Slownik = {
   plyta: {
     tytul: "Reifengröße bekannt?",
     tekst: (rozmiarow, zakres) =>
-      `${de.rozmiarow(rozmiarow)} für Felgen ${zakres}. Die Größe steht auf der Reifenflanke, z.${N}B. 315/80${N}R22.5. Klicken Sie darauf, um die Profile mit Indizes und EU-Reifenlabel zu sehen.`,
+      `${de.rozmiarow(rozmiarow)} für Felgen ${zakres}. Die Größe steht auf der Reifenflanke, z.${N}B. 315/80${N}R22.5. Klicken Sie auf Ihre Größe, um die Profile mit Indizes und EU-Reifenlabel zu sehen.`,
     przycisk: "Alle Größen in der Tabelle",
   },
 
@@ -588,15 +605,15 @@ const de: Slownik = {
 
   zrodla: {
     danych: "MÄXX-Herstellerprospekt 2025 (Stand: 09/2025)",
-    masy: "Angaben des Importeurs von 2023 (nicht im Prospekt)",
+    masy: "Angaben des Importeurs aus dem Jahr 2023 (nicht im Prospekt)",
   },
 
   rozmiary: {
     tytul: "LKW-Reifengrößen",
     opis: (obrecze) =>
-      `Alle Größen der MÄXX-LKW-Reifen in einer Tabelle: Felgen ${obrecze}, Achse, Lastindex, Profiltiefe und EU-Reifenlabel.`,
+      `Alle Größen der MÄXX-LKW-Reifen in einer Tabelle: Felgen ${lista(obrecze, "und")}, mit Achse, Lastindex, Profiltiefe und EU-Reifenlabel.`,
     ogTytul: "MÄXX-LKW-Reifengrößen",
-    h1: "MÄXX-Reifengrößen",
+    h1: "Größen der MÄXX-Reifen",
     lead: `Alle MÄXX-Reifen in einer Tabelle. Die Größe steht auf der Reifenflanke, z.${N}B. 315/80${N}R22.5.`,
     altHali:
       "Werkshalle des Herstellers: Reihe von Vulkanisationspressen und Reifen an der Linie (Bild aus dem Film des Herstellers)",
@@ -611,14 +628,14 @@ const de: Slownik = {
     pokazWszystkie: "Alle anzeigen",
     jakCzytac: "So lesen Sie die Kennzeichnung",
     brak: "Keine MÄXX-Reifen für diese Auswahl.",
-    podpis: (c) => `MÄXX-Reifen für Felge ${c}`,
+    podpis: (c) => `MÄXX-Reifen für ${c}-Felgen`,
   },
 
   tabela: {
     rozmiar: "Größe",
     model: "Profil",
     os: "Achse",
-    indeks: `Last- und Geschwindigkeits${S}index`,
+    indeks: `Betriebs${S}kennung`,
     opor: `Roll${S}widerstand`,
     przyczepnosc: `Nass${S}haftung`,
     halas: `Roll${S}geräusch (Klasse)`,
@@ -626,7 +643,7 @@ const de: Slownik = {
     masa: "Gewicht",
     krotko: { opor: `Roll${S}widerstand`, przyczepnosc: `Nass${S}haftung`, halas: "Geräusch", glebokosc: `Profil${S}tiefe` },
     nowosc: "neu",
-    brakEU: "Der Prospekt nennt kein EU-Reifenlabel.",
+    brakEU: "Der Prospekt enthält keine Angaben zum EU-Reifenlabel.",
     masaTel: "Gewicht ",
     brakDanych: "keine Angabe",
   },
@@ -648,23 +665,23 @@ const de: Slownik = {
       poglebianie: "Nachschneiden",
       poglebianieWartosc: (g, s, p) => `Tiefe${N}${g}${N}mm, Breite${N}${s}${N}mm, Radius${N}${p}${N}mm`,
       bieznikowanie: "Runderneuerung",
-      bieznikowanieWartosc: "bis zu zweimal (gilt für alle MÄXX-Reifen)",
+      bieznikowanieWartosc: "bis zu zweimal bei ordnungsgemäßem Umgang (gilt für alle MÄXX-Reifen)",
     },
     wyrozniki: "Merkmale",
     zapytaj: "Anfrage:",
     tabelaRozmiarow: "Größentabelle",
     rozmiaryModelu: ["Größen ", ""],
     wersjeIndeksu: (rozmiarow, pozycji) =>
-      `${de.rozmiarow(rozmiarow)}, ${de.pozycji(pozycji)}: Dieselbe Größe gibt es teils in mehreren Indexvarianten.`,
+      `${de.rozmiarow(rozmiarow)}, ${de.pozycji(pozycji)}: Dieselbe Größe gibt es teils mit mehreren Betriebskennungen.`,
     podpisTabeli: (model) => `Größen des MÄXX ${model}`,
     zrodlo: "Quelle: ",
     masa: "; Gewicht: ",
     inne: (osie) => `Weitere Profile für ${de.osieW(osie)}`,
     altBieznika: (model) => `Profil des MÄXX ${model}`,
-    zdanie: (osie, zastosowanie) => `Reifen für ${de.osieW(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}.`,
+    zdanie: (osie, zastosowanie) => `Reifen für ${deOsieZRodzajnikiem(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}.`,
     tytul: (model, osie) => `${model} – LKW-Reifen für ${de.osieW(osie)}`,
     opis: (model, osie, zastosowanie, rozmiarow, zakres) =>
-      `MÄXX ${model}: LKW-Reifen für ${de.osieW(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}. ${de.rozmiarow(rozmiarow)} (${zakres}) mit Last- und Geschwindigkeitsindex, Profiltiefe und EU-Reifenlabel.`,
+      `MÄXX ${model}: LKW-Reifen für ${deOsieZRodzajnikiem(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}. ${de.rozmiarow(rozmiarow)} (${zakres}) mit Last- und Geschwindigkeitsindex, Profiltiefe und EU-Reifenlabel.`,
   },
 
   legenda: {
@@ -672,23 +689,23 @@ const de: Slownik = {
     wpisy: [
       [
         "315/80 R22.5",
-        `Reifenbreite 315${N}mm, Querschnittsverhältnis 80${N}% der Breite, Radialbauweise (R), Felgendurchmesser 22,5${N}Zoll.`,
+        `Reifenbreite 315${N}mm, Querschnittsverhältnis 80 (Flankenhöhe${N}=${N}80${N}% der Breite), Radialbauweise (R), Felgendurchmesser 22,5${N}Zoll.`,
       ],
       [
         "156/150L (154/150M)",
-        `Lastindex für Einzel- und Zwillingsbereifung und Geschwindigkeitsindex: 156${N}=${N}4.000${N}kg, 150${N}=${N}3.350${N}kg, L${N}=${N}bis 120${N}km/h. In Klammern eine zweite zulässige Kombination (M${N}=${N}bis 130${N}km/h).`,
+        `Lastindex für Einzel- und Zwillingsbereifung sowie Geschwindigkeitsindex: 156${N}=${N}4.000${N}kg, 150${N}=${N}3.350${N}kg, L${N}=${N}bis 120${N}km/h. In Klammern eine alternative Betriebskennung (M${N}=${N}bis 130${N}km/h).`,
       ],
       [
         "Rollwiderstand, Nasshaftung, Rollgeräusch",
-        "Werte vom EU-Reifenlabel: Klassen von A (beste) bis E, externes Rollgeräusch in Dezibel und seine Klasse (A–C). Ein Strich bedeutet, dass der Prospekt keinen Wert nennt.",
+        "Angaben aus dem EU-Reifenlabel: Klassen von A (beste) bis E, externes Rollgeräusch in Dezibel und seine Klasse (A–C). Ein Strich bedeutet, dass der Prospekt keinen Wert nennt.",
       ],
       [
         "M+S und 3PMSF",
-        "M+S: Matsch und Schnee. 3PMSF (Schneeflockensymbol mit Bergpiktogramm): Der Reifen hat einen Traktionstest auf Schnee bestanden.",
+        "M+S: Matsch und Schnee. 3PMSF: Alpine-Symbol (Bergpiktogramm mit Schneeflocke); der Reifen hat einen Traktionstest auf Schnee bestanden.",
       ],
       [
         "Gewicht",
-        "Reifengewicht in Kilogramm nach Angaben des Importeurs von 2023. Der Herstellerprospekt nennt es nicht.",
+        "Reifengewicht in Kilogramm nach Angaben des Importeurs aus dem Jahr 2023. Der Herstellerprospekt nennt es nicht.",
       ],
     ],
   },

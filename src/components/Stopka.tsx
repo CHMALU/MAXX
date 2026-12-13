@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GLOWNA, type Jezyk, KOTWICE, ROZMIARY, sciezka } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
+import { bezLamaniaMarki } from "@/lib/marka";
 import { IMPORTER } from "@/lib/strona";
 import { sierotki } from "@/lib/typografia";
 
@@ -18,7 +19,7 @@ export function Stopka({ j }: { j: Jezyk }) {
             <span className="whitespace-nowrap">{IMPORTER.kodMiasto}</span>
             {t.kraj}.
           </p>
-          <p className="mt-3 text-maly">{t.stopka.daneOpon}</p>
+          <p className="mt-3 text-maly">{bezLamaniaMarki(t.stopka.daneOpon)}</p>
         </div>
         <ul className="flex flex-col gap-y-1 md:flex-row md:gap-x-8">
           <li>

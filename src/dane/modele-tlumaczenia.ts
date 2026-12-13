@@ -1,17 +1,19 @@
 // Tłumaczenia opisów modeli z src/dane/modele.ts (klucz: slug). Liczby i oznaczenia zostają w modele.ts.
 // Polskie pole `zastosowanie` pochodzi z ikon przeznaczenia w prospekcie 2025, s. 8 („Fernverkehr”, „Nahverkehr”,
-// „Baustelle”); niemiecki tekst używa tych samych słów co prospekt. en: long haul / regional / construction.
+// „Baustelle”). de: „Fern- und Regionalverkehr” (Nahverkehr to w prospekcie tylko podpis ikony, w zdaniu brzmi jak
+// komunikacja miejska), trzy zastosowania bez podwójnego „und” („… sowie auf Baustellen”).
+// en: long-haul / regional / construction use.
 // Teksty en i de do przejrzenia przez native speakera z branży (docs/v2-decyzje.md).
 import type { Model } from "./typy";
 
 type Tlumaczenie = { en: string; de: string };
 
-const FERN_NAH: Tlumaczenie = { en: "for long-haul and regional transport", de: "im Fern- und Nahverkehr" };
-const FERN: Tlumaczenie = { en: "for long-haul transport", de: "im Fernverkehr" };
-const NAH_BAU: Tlumaczenie = { en: "for regional transport and construction", de: "im Nahverkehr und auf Baustellen" };
+const FERN_NAH: Tlumaczenie = { en: "for long-haul and regional use", de: "im Fern- und Regionalverkehr" };
+const FERN: Tlumaczenie = { en: "for long-haul use", de: "im Fernverkehr" };
+const NAH_BAU: Tlumaczenie = { en: "for regional and construction use", de: "im Regionalverkehr und auf Baustellen" };
 const FERN_NAH_BAU: Tlumaczenie = {
-  en: "for long-haul and regional transport and construction",
-  de: "im Fern- und Nahverkehr und auf Baustellen",
+  en: "for long-haul, regional and construction use",
+  de: "im Fern- und Regionalverkehr sowie auf Baustellen",
 };
 
 /** Zdanie o przeznaczeniu (pl: `zastosowanie` w modele.ts, np. „do transportu dalekobieżnego i regionalnego”). */
@@ -41,7 +43,7 @@ export const ZASTOSOWANIE: Record<string, Tlumaczenie> = {
 /** Źródło danych modelu, gdy inne niż prospekt 2025 (pl: `zrodlo` w modele.ts). */
 export const ZRODLO: Record<string, Tlumaczenie> = {
   mt3590: {
-    en: "MÄXX manufacturer brochure 2024 (as of 05.2024); this model is not in the 2025 brochure",
+    en: "MÄXX manufacturer’s brochure 2024 (May 2024 edition); this model is not in the 2025 brochure",
     de: "MÄXX-Herstellerprospekt 2024 (Stand: 05/2024); im Prospekt 2025 nicht enthalten",
   },
 };

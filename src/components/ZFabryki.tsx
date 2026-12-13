@@ -3,6 +3,7 @@ import { PasFabryki } from "@/components/PasFabryki";
 import { FilmFabryki } from "@/components/FilmFabryki";
 import type { Jezyk } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
+import { bezLamaniaMarki } from "@/lib/marka";
 
 // Kadry z filmu producenta (zasoby/biblioteka/README.md) w kolejności produkcji. Proporcje mieszane (panorama,
 // pion, kwadrat), więc pas ma rytm zamiast rzędu jednakowych pudełek. Kadry z twarzami pracowników pominięte.
@@ -53,7 +54,7 @@ export function ZFabryki({ j }: { j: Jezyk }) {
           <h2 id="fabryka-t" className="text-naglowek font-bold">
             {t.tytul}
           </h2>
-          <p className="mt-3 max-w-[50ch] text-cichy">{t.tekst}</p>
+          <p className="mt-3 max-w-[50ch] text-cichy">{bezLamaniaMarki(t.tekst)}</p>
         </div>
         <div className="shrink-0">
           <FilmFabryki

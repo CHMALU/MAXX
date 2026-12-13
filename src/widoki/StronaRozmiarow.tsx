@@ -8,6 +8,7 @@ import { type Jezyk, OS_W_ADRESIE, PARAMETRY, ROZMIARY } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { cale, porzadekRozmiarow } from "@/lib/format";
 import { metadane } from "@/lib/seo";
+import { bezLamaniaMarki } from "@/lib/marka";
 
 const wszystkie = wszystkieRozmiary();
 const obrecze = [...new Set(wszystkie.map((r) => obrecz(r.rozmiar)))].sort((a, b) => parseFloat(a) - parseFloat(b));
@@ -16,7 +17,7 @@ export function metaRozmiary(j: Jezyk): Metadata {
   const t = slownik(j).rozmiary;
   return metadane(j, ROZMIARY, {
     tytul: t.tytul,
-    opis: t.opis(obrecze.map((o) => cale(o, j)).join(", ")),
+    opis: t.opis(obrecze.map((o) => cale(o, j))),
     ogTytul: t.ogTytul,
   });
 }
@@ -58,14 +59,14 @@ export function StronaRozmiarow({ j }: { j: Jezyk }) {
             />
           </div>
           <div className="relative pt-6 md:flex md:w-3/5 md:flex-col md:justify-center md:px-10 md:py-10 lg:w-1/2">
-            <h1 className="text-tytul font-normal tracking-[-0.005em]">{t.rozmiary.h1}</h1>
-            <p className="mt-3 max-w-[44ch] text-cichy md:mt-4 md:text-wiekszy">{t.rozmiary.lead}</p>
+            <h1 className="text-tytul font-normal tracking-[-0.005em]">{bezLamaniaMarki(t.rozmiary.h1)}</h1>
+            <p className="mt-3 max-w-[44ch] text-cichy md:mt-4 md:text-wiekszy">{bezLamaniaMarki(t.rozmiary.lead)}</p>
           </div>
         </header>
         <div className="mt-8 md:mt-14">
           <script dangerouslySetInnerHTML={{ __html: filtrWstepny(j) }} />
           <KatalogRozmiarow j={j} grupy={grupy} osie={osie} />
-          <p className="mt-8 max-w-[70ch] text-maly text-cichy">{t.rozmiary.zrodlo(t.zrodla.danych, t.zrodla.masy)}</p>
+          <p className="mt-8 max-w-[70ch] text-maly text-cichy">{bezLamaniaMarki(t.rozmiary.zrodlo(t.zrodla.danych, t.zrodla.masy))}</p>
         </div>
         <div className="pt-14 md:pt-20">
           <Legenda j={j} />

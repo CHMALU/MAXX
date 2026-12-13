@@ -15,6 +15,7 @@ import { ileRozmiarow, pokazRozmiar, porzadekRozmiarow, zakresObreczy } from "@/
 import { sierotki } from "@/lib/typografia";
 import { jsonLd, ldModelu, metadane } from "@/lib/seo";
 import { IMPORTER } from "@/lib/strona";
+import { bezLamaniaMarki } from "@/lib/marka";
 
 /** Parametry z długą wartością: na telefonie na całą szerokość płyty, reszta w dwóch kolumnach. */
 type Parametr = { n: string; w: React.ReactNode; dlugi?: boolean };
@@ -90,7 +91,7 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
           },
         ]
       : []),
-    { n: tm.p.bieznikowanie, w: tm.p.bieznikowanieWartosc, dlugi: true },
+    { n: tm.p.bieznikowanie, w: bezLamaniaMarki(tm.p.bieznikowanieWartosc), dlugi: true },
   ];
 
   const fakty = [...oznaczenia, ...wyrozniki(m, j)].filter((f): f is string => Boolean(f));
@@ -197,7 +198,7 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
           </div>
           <p className="mt-5 max-w-[70ch] text-maly text-cichy">
             {tm.zrodlo}
-            {zrodlo}
+            {bezLamaniaMarki(zrodlo)}
             {wiersze.some((r) => r.masa != null) ? `${tm.masa}${t.zrodla.masy}` : ""}.
           </p>
         </section>

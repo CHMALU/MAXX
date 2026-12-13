@@ -11,6 +11,7 @@ import { GLOWNA, type Jezyk } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { zakresCali } from "@/lib/format";
 import { jsonLd, ldGlowna, metadane } from "@/lib/seo";
+import { bezLamaniaMarki } from "@/lib/marka";
 
 const rozmiary = wszystkieRozmiary();
 const obrecze = [...new Set(rozmiary.map((r) => obrecz(r.rozmiar)))].sort((a, b) => parseFloat(a) - parseFloat(b));
@@ -51,7 +52,7 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
         </div>
         <div className="mx-auto max-w-strona px-5 pt-8 pb-8 text-center md:px-8 md:pt-12 md:pb-12">
           <h1 id="tytul" className="text-tytul font-normal tracking-[-0.005em]">
-            {t.glowna.h1}
+            {bezLamaniaMarki(t.glowna.h1)}
           </h1>
           <p className="mx-auto mt-4 max-w-[34ch] text-wiekszy text-cichy md:mt-5 md:max-w-[52ch]">
             {przed}
@@ -62,16 +63,14 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
             {zimowe ? t.glowna.zimowe : ""}.
           </p>
 
-          {/* Opona w świetle: poświata za nią, cień na „podłodze” i odblask. Cień rzucony w lewo to cień z oryginalnego
-              zdjęcia opony ze strony z 2023 (scripts/cien-opony.mjs; położenie względem opony z wyniku skryptu). */}
+          {/* Opona w świetle: poświata za nią i cień na „podłodze”. Cień rzucony w lewo to rozmyty cień z oryginalnego
+              zdjęcia opony ze strony z 2023 (scripts/cien-opony.mjs: dziura pod oponą zalana, bez jasnej szczeliny przy
+              konturze; położenie względem opony z wyniku skryptu). Jasnego odblasku pod oponą już nie ma: robił jasny pas
+              pod krawędzią cienia, przez który opona wyglądała na doklejoną. */}
           <div className="relative mx-auto mt-5 w-[10.5rem] sm:w-[13.5rem] md:mt-8 md:w-[18.5rem]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-[55%] left-1/2 size-[240%] -translate-1/2 poswiata-opona"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 left-1/2 h-8 w-[130%] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-marka-jasna)_22%,transparent),transparent)]"
             />
             <div
               aria-hidden="true"
@@ -80,8 +79,8 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
             <Obraz
               nazwa="opona-cien"
               alt=""
-              sizes="(min-width: 48rem) 20rem, (min-width: 40rem) 14.5rem, 11.5rem"
-              className="pointer-events-none absolute top-[71.1%] left-[-56.9%] h-auto w-[107.5%] max-w-none"
+              sizes="(min-width: 48rem) 23rem, (min-width: 40rem) 17rem, 13rem"
+              className="pointer-events-none absolute top-[65.6%] left-[-65%] h-auto w-[123.5%] max-w-none"
             />
             <Obraz
               nazwa="opona-maxx"
