@@ -681,7 +681,7 @@ const de: Slownik = {
     zdanie: (osie, zastosowanie) => `Reifen für ${deOsieZRodzajnikiem(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}.`,
     tytul: (model, osie) => `${model} – LKW-Reifen für ${de.osieW(osie)}`,
     opis: (model, osie, zastosowanie, rozmiarow, zakres) =>
-      `MÄXX ${model}: LKW-Reifen für ${deOsieZRodzajnikiem(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}. ${de.rozmiarow(rozmiarow)} (${zakres}) mit Last- und Geschwindigkeitsindex, Profiltiefe und EU-Reifenlabel.`,
+      `MÄXX ${model}: LKW-Reifen für ${deOsieZRodzajnikiem(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}. ${de.rozmiarow(rozmiarow)} (${zakres}) mit Betriebskennung, Profiltiefe und EU-Reifenlabel.`,
   },
 
   legenda: {

@@ -173,13 +173,13 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
               góra wygaszona (kadr zdjęcia jest prosto ucięty), lewy bok i dół cięte krawędzią płyty, prawy bok
               wygasa przed linią kolumn (bez twardego cięcia). Źródło ma ok. 920 px (wyższej rozdzielczości nie ma),
               więc od sm zdjęcie ma najwyżej 30rem: na ekranie 2× to ok. 960 px, tyle co źródło. */}
-          <div className="relative order-2 mt-4 h-56 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_55%,transparent)] sm:h-72 md:order-none md:col-start-1 md:row-start-2 md:mt-0 md:h-auto md:min-h-[18rem] md:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)]">
+          <div className="relative order-2 mt-4 h-56 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_38%,#000_62%,transparent)] sm:h-72 md:order-none md:col-start-1 md:row-start-2 md:mt-0 md:h-auto md:min-h-[18rem] md:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)]">
             <Obraz
               nazwa={m.obraz}
               alt={tm.altBieznika(m.nazwa)}
               sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 40vw, (min-width: 40rem) 30rem, 112vw"
               priorytet
-              className="absolute top-0 left-[-6%] h-auto w-[112%] max-w-none sm:left-0 sm:w-[min(100%,30rem)] sm:[mask-image:linear-gradient(to_left,transparent,#000_24%)] md:top-2"
+              className="absolute top-0 left-0 h-auto w-full max-w-none sm:w-[min(100%,30rem)] sm:[mask-image:linear-gradient(to_left,transparent,#000_24%)] md:top-2"
             />
           </div>
         </div>
