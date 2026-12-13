@@ -41,14 +41,15 @@ export function KartaBieznika({ m, j, maly = false }: { m: Model; j: Jezyk; maly
       </div>
       {/* Bieżnik: stały slot przy dole karty. Duża karta: zdjęcie 140 % szerokości karty, od lewej krawędzi i trochę
           ponad slotem (wygaszona góra wchodzi pod tekst), więc bieżnik wypełnia dół karty, a nie tylko prawy dolny
-          róg; boki i dół tnie overflow-hidden karty. Mała karta (strona modelu): od 14 % szerokości w prawo i w dół. */}
-      <div className={`relative mt-auto shrink-0 ${maly ? "h-28" : "h-36 sm:h-44 lg:h-48"}`}>
+          róg; boki i dół tnie overflow-hidden karty. Mała karta (strona modelu) tak samo jak duża: bieżnik na całą szerokość dołu karty (wcześniej tylko prawy
+          dolny róg i pusta górna połowa — przegląd końcowy). */}
+      <div className={`relative mt-auto shrink-0 ${maly ? "h-24" : "h-36 sm:h-44 lg:h-48"}`}>
         <Obraz
           nazwa={m.obraz}
           alt=""
-          sizes={maly ? "12rem" : "(min-width: 76rem) 24rem, (min-width: 64rem) 32vw, 66vw"}
+          sizes={maly ? "16rem" : "(min-width: 76rem) 24rem, (min-width: 64rem) 32vw, 66vw"}
           className={`absolute h-auto max-w-none [mask-image:linear-gradient(to_bottom,transparent,#000_24%)] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 ${
-            maly ? "top-1 left-[14%] w-[108%]" : "-top-6 left-[-12%] w-[140%] sm:-top-8 lg:-top-10"
+            maly ? "-top-3 left-[-12%] w-[140%]" : "-top-6 left-[-12%] w-[140%] sm:-top-8 lg:-top-10"
           }`}
         />
       </div>
