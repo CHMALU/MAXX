@@ -87,3 +87,7 @@ Uwagi i18n (2026-12-12): pomiar przy load average 13–14 na 16 rdzeniach (równ
 | v3 | http://localhost:8114/ | desktop | 100 | 100 | 100 | 100 | 0.5 s | 0 | Total size was 1,500 KiB |
 | v3 | http://localhost:8114/opony/mt3420 | telefon | 72 | 100 | 100 | 92 | 2.1 s | 0 | Total size was 681 KiB |
 | v3 | http://localhost:8114/opony/mt3420 | desktop | 99 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 764 KiB |
+| v3-koniec | http://localhost:8114/ | telefon | 99 | 100 | 100 | 100 | 1.3 s | 0 | Total size was 1,175 KiB |
+| v3-koniec | http://localhost:8114/ | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 1,501 KiB |
+| v3-koniec | http://localhost:8114/opony/mt3420 | telefon | 99 | 100 | 100 | 100 | 2.0 s | 0 | Total size was 681 KiB |
+| v3-koniec | http://localhost:8114/opony/mt3420 | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 764 KiB |
