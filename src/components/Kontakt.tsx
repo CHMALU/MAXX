@@ -11,7 +11,7 @@ export function Kontakt({ j, tytul }: { j: Jezyk; tytul?: string }) {
     <section
       id={KOTWICE[j].kontakt}
       aria-labelledby="kontakt-tytul"
-      className="mx-auto max-w-strona scroll-mt-4 px-5 py-14 md:px-8 md:py-20"
+      className="mx-auto max-w-strona scroll-mt-4 px-5 pt-2 pb-14 md:px-8 md:pt-4 md:pb-20"
     >
       <div className="grid gap-10 rounded-plyta plyta-swiatlo px-6 py-9 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-14 md:p-14">
         <div>

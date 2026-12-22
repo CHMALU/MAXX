@@ -33,7 +33,7 @@
   hreflang zwrotnie, og:*, JSON-LD), `apache-test.sh` (Docker httpd + test `.htaccess`, w tym 20 starych adresów modeli
   i adresy en/de), `zrzuty.mjs` (Playwright + axe), `zachowanie.mjs` (filtr osi, pas, film, reduced motion, wybór
   rozmiaru, filtry i przełącznik języka w en/de; 45 testów), `lighthouse.mjs`, `og.mjs` (obrazy OG pl/en/de),
-  `og.py` (ikony), `kadr-hero.mjs` (tło pierwszego ekranu z kadru filmu), `film-hero.mjs` (pętla filmu w tle pierwszego ekranu w tonie postera, `public/film/hero-hala-{720,360}.{mp4,webm}`), `kontrast-filmu.mjs` (kontrast h1 i leadu na filmie w całej pętli), `cien-opony.mjs` (cień opony na podłodze
+  `og.py` (ikony), `kadr-hero.mjs` (tło pierwszego ekranu z kadru filmu), `film-hero.mjs` (pętla filmu w tle pierwszego ekranu w tonie postera, `public/film/hero-hala-{720,360}.{mp4,webm}`), `kontrast-filmu.mjs` (kontrast h1 i leadu na filmie w całej pętli), `kontur-opony.mjs` (wygładzenie krawędzi wycięcia opony, raz), `cien-opony.mjs` (cień opony na podłodze
   pierwszego ekranu z oryginału 2023), `wdrozenie.sh` (wydania, kopia, powrót, `--dry-run`), `porownanie.sh` + `porownanie.mjs` (stara, v1, v2, v3
   obok siebie). Przeglądarki (zrzuty, Lighthouse, zachowanie) uruchamiaj po jednej naraz.
 - `public/.htaccess` — adresy bez `.html` (także `/en`, `/en/tyres/…`), 301 ze starych adresów (`/MD5250` →
