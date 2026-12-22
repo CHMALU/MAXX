@@ -1,52 +1,52 @@
 import type { Os } from "@/dane/typy";
 
 /**
- * Piktogramy osi w stylu ikon ze starej strony (TRAILER_*.png z gałęzi legacy): ciągnik zwrócony w lewo
- * i naczepa. Koła osi, o którą chodzi, są pełne, pozostałe puste (jak „BLIND” w starych ikonach).
- * Kolor z currentColor, więc działa na ciemnej pigułce i na jasnej (wybranej).
+ * Schemat osi (v3, uwaga Dawida: stare ikonki „wyglądają na losowe”): na każdej etykiecie ten sam zestaw, ciągnik siodłowy
+ * z naczepą trzyosiową zwrócony w lewo, i zmienia się tylko to, co znaczy etykieta: koła tej osi są pełne
+ * z obwódką światła, a człon pojazdu, do którego należą (ciągnik albo naczepa), jest jaśniejszy. Dwie osie
+ * modelu = jeden schemat z dwiema zaznaczonymi. Kolor bryły z currentColor, kolor zaznaczonych kół z `--os`
+ * (globals.css: niebieski jasny, na wciśniętej etykiecie biały).
  */
-const CIAGNIK =
-  "M5 2H14.5Q16 2 16 3.5V12H40.5Q42 12 42 13.5V17Q42 18 41 18H3Q2 18 2 17V5Q2 2 5 2ZM4.5 4.5V10H12.5V4.5Z";
+const KOLA: { os: "prowadząca" | "napędowa" | "naczepa"; x: number }[] = [
+  { os: "prowadząca", x: 14.5 },
+  { os: "napędowa", x: 38.5 },
+  { os: "naczepa", x: 81 },
+  { os: "naczepa", x: 93.5 },
+  { os: "naczepa", x: 106 },
+];
+const R = 5.2;
+const Y = 32.5;
 
-function Kolo({ x, pelne, r = 4.25 }: { x: number; pelne: boolean; r?: number }) {
-  return pelne ? (
-    <circle cx={x} cy={28 - r - 0.25} r={r} />
-  ) : (
-    <circle cx={x} cy={28 - r - 0.25} r={r - 0.75} fill="none" stroke="currentColor" strokeWidth={1.5} />
-  );
-}
-
-export function PiktogramOsi({ os, className }: { os: Os; className?: string }) {
+export function PiktogramOsi({ osie, className }: { osie: Os[]; className?: string }) {
+  const zaznaczona = (o: Os) => osie.includes("wszystkie") || osie.includes(o);
+  const ciagnik = zaznaczona("prowadząca") || zaznaczona("napędowa");
+  const naczepa = zaznaczona("naczepa");
   return (
-    <svg viewBox="0 0 44 28" aria-hidden="true" focusable="false" fill="currentColor" className={className}>
-      {(os === "prowadząca" || os === "napędowa") && (
-        <>
-          <path d={CIAGNIK} fillRule="evenodd" />
-          <Kolo x={9} pelne={os === "prowadząca"} />
-          <Kolo x={33} pelne={os === "napędowa"} />
-        </>
-      )}
-      {os === "naczepa" && (
-        <>
-          <rect x="2" y="2" width="40" height="14" rx="1.5" />
-          <rect x="24" y="16" width="18" height="2" />
-          <rect x="9" y="16" width="2" height="7" />
-          <rect x="7" y="22" width="6" height="1.5" rx="0.75" />
-          <Kolo x={28.5} pelne />
-          <Kolo x={37.5} pelne />
-        </>
-      )}
-      {os === "wszystkie" && (
-        <>
-          <path d="M3.5 6H9V19H2V7.5Q2 6 3.5 6ZM3.5 8V11.5H7.5V8Z" fillRule="evenodd" />
-          <rect x="9" y="15" width="3" height="4" />
-          <rect x="12" y="2" width="30" height="14" rx="1.5" />
-          <rect x="28" y="16" width="14" height="3" />
-          <Kolo x={5.5} pelne r={3.5} />
-          <Kolo x={15} pelne r={3.5} />
-          <Kolo x={31} pelne r={3.5} />
-          <Kolo x={38.5} pelne r={3.5} />
-        </>
+    <svg viewBox="0 0 120 40" aria-hidden="true" focusable="false" fill="currentColor" className={className}>
+      {/* Naczepa: skrzynia, rama, podpora. */}
+      <g opacity={naczepa ? 0.72 : 0.3}>
+        <rect x="29" y="2" width="89" height="21.5" rx="2" />
+        <path d="M46 25h70v2.6H46zM56 27.6h2.4v7H56zM53.6 34.6h7.2v1.6h-7.2z" />
+      </g>
+      {/* Ciągnik: kabina z owiewką i oknem, rama z siodłem. */}
+      <path
+        opacity={ciagnik ? 0.72 : 0.3}
+        fillRule="evenodd"
+        d="M10.5 6.2 22.6 2.4Q25.6 1.6 25.6 4.4V25H44.4V29.4H3.6Q2 29.4 2 27.8V20.4L5.6 9.6Q6.7 7.2 10.5 6.2ZM8.6 11.4 5.8 19.2H16.4V11.4Z"
+      />
+      {KOLA.map(({ os, x }) =>
+        zaznaczona(os) ? (
+          <g key={x} fill="var(--os)">
+            <circle cx={x} cy={Y} r={R + 1.9} fill="var(--os-tlo)" />
+            <circle cx={x} cy={Y} r={R + 0.5} />
+            <circle cx={x} cy={Y} r={1.7} fill="var(--os-tlo)" />
+          </g>
+        ) : (
+          <g key={x}>
+            <circle cx={x} cy={Y} r={R + 1.9} fill="var(--os-tlo)" />
+            <circle cx={x} cy={Y} r={R - 0.8} fill="none" stroke="currentColor" strokeWidth={1.4} opacity={0.5} />
+          </g>
+        ),
       )}
     </svg>
   );

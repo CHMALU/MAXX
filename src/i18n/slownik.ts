@@ -122,11 +122,17 @@ const pl = {
     },
   },
 
-  /** `podpowiedz`: pierwsza pozycja pola (krótka, mieści się na 390 px obok przycisku), `etykieta`: nazwa pola. */
-  wyborRozmiaru: { etykieta: `Rozmiar z${N}boku opony`, podpowiedz: `Rozmiar z${N}boku opony`, pokaz: "Pokaż" },
+  /** `podpowiedz`: pierwsza pozycja pola (krótka: duże pismo, 390 px), `etykieta`: nazwa pola, `pokazIle`: przycisk po wyborze. */
+  wyborRozmiaru: {
+    etykieta: `Rozmiar z${N}boku opony`,
+    podpowiedz: "Wybierz rozmiar",
+    pokaz: "Pokaż bieżniki",
+    pokazIle: (n: number) => `Pokaż ${plBiezniki(n)}`,
+  },
 
   glowna: {
-    h1: "Opony ciężarowe MÄXX",
+    /** Wiersze h1 na pierwszym ekranie. */
+    h1: ["Opony ciężarowe", "MÄXX"] as string[],
     /** Zdanie pod h1 dzielone zakresem obręczy (ten jest w <span> bez łamania). */
     lead: (modeli: number, rozmiarow: number): [string, string] => [
       `Z${N}nami każdy kilometr to bezpieczna podróż. ${plBiezniki(modeli)} na oś prowadzącą, napędową i${N}naczepę, ${plRozmiarow(rozmiarow)} na obręcze `,
@@ -169,7 +175,6 @@ const pl = {
       "fabryka-skladanie-opony": "Pracownik przy maszynie konfekcyjnej układa warstwy gumy na bębnie",
       "fabryka-beben-konfekcyjny": "Bęben konfekcyjny z bliska",
       "fabryka-wulkanizacja-zblizenie": "Prasy wulkanizacyjne i surowe opony z bliska",
-      "fabryka-opona-w-formie": "Opona w otwartej formie wulkanizacyjnej",
       "fabryka-prasy-wulkanizacyjne": "Rząd pras wulkanizacyjnych z oponami",
       "fabryka-hala-prasy-opony": "Długa hala z rzędem pras i oponami przy linii",
       "fabryka-hala-linia": "Linia produkcyjna w dużej hali",
@@ -358,10 +363,15 @@ const en: Slownik = {
     },
   },
 
-  wyborRozmiaru: { etykieta: "Tyre size (see sidewall)", podpowiedz: "Tyre size (see sidewall)", pokaz: "Show" },
+  wyborRozmiaru: {
+    etykieta: "Tyre size (see sidewall)",
+    podpowiedz: "Choose a size",
+    pokaz: "Show patterns",
+    pokazIle: (n) => `Show ${en.biezniki(n)}`,
+  },
 
   glowna: {
-    h1: "MÄXX truck tyres",
+    h1: ["MÄXX", "truck tyres"],
     lead: (modeli, rozmiarow) => [
       `${en.biezniki(modeli)} for steer axles, drive axles and trailers, ${en.rozmiarow(rozmiarow)} for `,
       " rims",
@@ -403,7 +413,6 @@ const en: Slownik = {
       "fabryka-skladanie-opony": "Worker at a tyre building machine laying rubber plies on the drum",
       "fabryka-beben-konfekcyjny": "Close-up of the tyre building drum",
       "fabryka-wulkanizacja-zblizenie": "Close-up of curing presses and green tyres",
-      "fabryka-opona-w-formie": "Tyre in an open curing mould",
       "fabryka-prasy-wulkanizacyjne": "Row of curing presses with tyres",
       "fabryka-hala-prasy-opony": "Long hall with a row of presses and tyres along the line",
       "fabryka-hala-linia": "Production line in a large hall",
@@ -598,12 +607,13 @@ const de: Slownik = {
 
   wyborRozmiaru: {
     etykieta: "Reifengröße (siehe Reifenflanke)",
-    podpowiedz: "Reifengröße wählen",
-    pokaz: "Anzeigen",
+    podpowiedz: "Größe wählen",
+    pokaz: "Profile anzeigen",
+    pokazIle: (n) => `${de.biezniki(n)} anzeigen`,
   },
 
   glowna: {
-    h1: "MÄXX-LKW-Reifen",
+    h1: ["MÄXX-LKW-Reifen"],
     lead: (modeli, rozmiarow) => [
       `${de.biezniki(modeli)} für Lenkachse, Antriebsachse und Trailer, ${de.rozmiarow(rozmiarow)} für Felgen `,
       "",
@@ -646,7 +656,6 @@ const de: Slownik = {
       "fabryka-skladanie-opony": "Mitarbeiter an der Reifenaufbaumaschine legt Gummilagen auf die Trommel",
       "fabryka-beben-konfekcyjny": "Reifenaufbautrommel aus der Nähe",
       "fabryka-wulkanizacja-zblizenie": "Vulkanisationspressen und Reifenrohlinge aus der Nähe",
-      "fabryka-opona-w-formie": "Reifen in der offenen Vulkanisationsform",
       "fabryka-prasy-wulkanizacyjne": "Reihe von Vulkanisationspressen mit Reifen",
       "fabryka-hala-prasy-opony": "Lange Halle mit einer Reihe von Pressen und Reifen an der Linie",
       "fabryka-hala-linia": "Produktionslinie in einer großen Halle",

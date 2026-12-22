@@ -9,17 +9,15 @@ import { StanFiltraOsi } from "@/components/StanFiltraOsi";
 
 const OSIE_FILTRA: Os[] = ["prowadząca", "napędowa", "naczepa"];
 
-/** Pigułka osi z piktogramem (filtr w sekcji bieżników). */
-function PigulkaOsi({ os, napis, href, filtr, liczba }: { os: Os; napis: string; href: string; filtr?: string; liczba?: number }) {
+/** Etykieta osi ze schematem pojazdu (filtr w sekcji bieżników): schemat nad nazwą, liczba bieżników obok niej. */
+function EtykietaOsi({ os, napis, href, filtr, liczba }: { os: Os; napis: string; href: string; filtr?: string; liczba?: number }) {
   return (
     <a
       href={href}
       data-filtr={filtr}
-      className="flex min-h-12 items-center justify-center gap-x-2 rounded-pigulka border border-linia-mocna bg-plyta-2/70 px-3 text-center leading-tight font-bold transition-colors hover:border-tekst max-sm:text-maly sm:gap-x-2.5 sm:px-5 sm:whitespace-nowrap"
+      className="flex h-full flex-col items-center gap-3 rounded-zdjecie border border-linia bg-plyta-2 px-2 pt-4 pb-3.5 text-center leading-tight font-bold transition-colors hover:border-tekst max-sm:text-maly sm:px-5 sm:pt-5 sm:pb-4"
     >
-      {/* Telefon: mniejszy piktogram i pismo, żeby „Antriebsachse 7” zmieściło się w połowie szerokości ekranu;
-          na węższych ekranach napis łamie się w pigułce (miękkie dzielenie w de). */}
-      <PiktogramOsi os={os} className="h-5 w-auto shrink-0 sm:h-6" />
+      <PiktogramOsi osie={[os]} className="h-auto w-24 sm:w-32 lg:w-36" />
       <span>
         {napis}
         {liczba != null && <span className="ml-1.5 font-normal tabular-nums">{liczba}</span>}
@@ -29,7 +27,7 @@ function PigulkaOsi({ os, napis, href, filtr, liczba }: { os: Os; napis: string;
 }
 
 /**
- * Bieżniki według osi: filtr pigułkami z piktogramami (jak ikony osi na starej stronie) i karty z bieżnikiem
+ * Bieżniki według osi: filtr etykietami ze schematem pojazdu (PiktogramOsi) i karty z bieżnikiem
  * ciętym krawędzią. Stan filtra jest w adresie (/#napedowa, /en#drive-axle): kotwice poniżej + :has(:target)
  * w globals.css (po atrybutach data-*, te same w każdym języku), więc działa bez JS, z klawiatury (zwykłe linki)
  * i po odświeżeniu. StanFiltraOsi dodaje aria-current i komunikat dla czytnika ekranu.
@@ -57,9 +55,9 @@ export function PrzegladOsi({ j }: { j: Jezyk }) {
           </h2>
           <p className="mx-auto mt-3 max-w-[46ch] text-cichy">{t.przegladOsi.tekst(MODELE.length)}</p>
           <nav aria-label={t.przegladOsi.filtr} className="mt-7">
-            <ul className="mx-auto grid max-w-md grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
+            <ul className="mx-auto grid max-w-[52rem] grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
               <li>
-                <PigulkaOsi
+                <EtykietaOsi
                   os="wszystkie"
                   napis={t.przegladOsi.wszystkie}
                   href={`#${k.biezniki}`}
@@ -69,7 +67,7 @@ export function PrzegladOsi({ j }: { j: Jezyk }) {
               </li>
               {OSIE_FILTRA.map((o) => (
                 <li key={o}>
-                  <PigulkaOsi
+                  <EtykietaOsi
                     os={o}
                     napis={t.os.krotko[o]}
                     href={`#${k.osie[o]}`}

@@ -4,6 +4,7 @@ import { osieModelu, unikalneRozmiary, wyrozniki } from "@/dane/pomocnicze";
 import { type Jezyk, modelu, sciezka } from "@/i18n/adresy";
 import { slownik } from "@/i18n/slownik";
 import { Obraz } from "@/components/Obraz";
+import { PiktogramOsi } from "@/components/PiktogramOsi";
 import { pokazRozmiar, porzadekRozmiarow } from "@/lib/format";
 
 /**
@@ -23,13 +24,18 @@ export function KartaBieznika({ m, j, maly = false }: { m: Model; j: Jezyk; maly
       href={sciezka(j, modelu(m.slug))}
       className="group relative flex h-full flex-col overflow-hidden rounded-karta karta-swiatlo outline-offset-4 transition-colors hover:bg-linia"
     >
-      <div className={maly ? "min-h-[5.25rem] px-4 pt-4" : "min-h-[10.75rem] px-4 pt-4 sm:min-h-[10rem] sm:px-6 sm:pt-6"}>
-        <h3 className={`font-black tracking-[0.01em] ${maly ? "text-[1.25rem] leading-none" : "text-nazwa"}`}>
-          {m.nazwa}
-        </h3>
+      <div className={maly ? "min-h-[5.25rem] px-4 pt-4" : "min-h-[12.75rem] px-4 pt-4 sm:min-h-[10rem] sm:px-6 sm:pt-6"}>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className={`font-black tracking-[0.01em] ${maly ? "text-[1.25rem] leading-none" : "text-nazwa"}`}>
+            {m.nazwa}
+          </h3>
+          {!maly && <PiktogramOsi osie={osie} className="h-auto w-[4.25rem] shrink-0 max-sm:hidden" />}
+        </div>
         <p className="mt-1.5 text-maly text-cichy first-letter:uppercase">
           {osie.map((o) => t.os.nazwa[o]).join(", ")}
         </p>
+        {/* Telefon: schemat pod nazwą osi (obok „MFT3520” się nie mieści). */}
+        {!maly && <PiktogramOsi osie={osie} className="mt-2 h-auto w-16 sm:hidden" />}
         {!maly && (
           <ul className="mt-3 text-maly font-bold tabular-nums" aria-label={t.karta.rozmiary}>
             {rozmiary.map((r) => (

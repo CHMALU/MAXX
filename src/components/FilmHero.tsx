@@ -17,7 +17,7 @@ const PLIKI: Record<Wariant, { src: string; szer: number; klasa: string }> = {
   desktop: {
     src: "/film/hero-hala-720",
     szer: 720,
-    klasa: "inset-y-0 left-[-24%] h-full w-[124%] max-w-none object-[64%_46%]",
+    klasa: "inset-0 size-full object-[64%_46%] brightness-[1.2]",
   },
 };
 

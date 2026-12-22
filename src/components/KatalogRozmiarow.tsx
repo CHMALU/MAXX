@@ -109,7 +109,7 @@ export function KatalogRozmiarow({ j, grupy, osie }: { j: Jezyk; grupy: Grupa[];
         <div role="group" aria-labelledby="filtr-os" className="flex flex-wrap gap-2">
           {filtryOsi.map((f) => (
             <button key={f} type="button" aria-pressed={os === f} onClick={() => ustawOs(f)} className={PRZYCISK}>
-              <PiktogramOsi os={f === "dowolna" ? "wszystkie" : f} className="mr-2 h-5 w-auto" />
+              <PiktogramOsi osie={[f === "dowolna" ? "wszystkie" : f]} className="mr-2.5 h-5 w-auto" />
               {f === "dowolna" ? k.wszystkie : t.os.nazwa[f]}
             </button>
           ))}

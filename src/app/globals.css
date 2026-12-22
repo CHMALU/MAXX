@@ -13,6 +13,7 @@
   --color-linia: #2a2e38;
   --color-linia-mocna: #6c7280; /* obrys pól i pigułek: ≥ 3:1 na płycie-2 */
   --color-tekst: #f3f4f6;
+  --color-jasny: #c9ced8; /* lead na filmie w pierwszym ekranie */
   --color-cichy: #a8adb8; /* ≥ 7:1 na nocy, ≥ 6:1 na płycie-2 */
   --color-swiatlo: #2c6cb8; /* tylko w poświatach (gradient radialny, niska nieprzezroczystość) */
   --color-marka: #2c6cb8; /* niebieski MÄXX z logo 2023: logo, przyciski, aktywne stany (biały tekst 5,3:1) */
@@ -43,8 +44,12 @@
   --text-nazwa--line-height: 1;
   --text-naglowek: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
   --text-naglowek--line-height: 1.12;
-  --text-tytul: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem); /* h1 w grubości 400 (kierunek: dziennik 2026-12-12) */
-  --text-tytul--line-height: 1.08;
+  --text-tytul: clamp(2.625rem, 1.2rem + 4.2vw, 5rem); /* h1 w grubości 400 (kierunek: dziennik 2026-12-12), v3: większy */
+  --text-tytul--line-height: 1.02;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.5;
+  --text-rozmiar: clamp(1.625rem, 1.35rem + 1vw, 2.25rem); /* rozmiar w polu pierwszego ekranu */
+  --text-rozmiar--line-height: 1.2;
   /* Nazwa modelu w h1 strony modelu: lekka jak h1 głównej (400), tylko trochę większa (do 64 px zamiast 104 px w 900). */
   --text-model: clamp(2.5rem, 1.6rem + 3vw, 4rem);
   --text-model--line-height: 1;
@@ -187,6 +192,99 @@
   padding-right: 3rem;
 }
 
+/* Pole rozmiaru w pierwszym ekranie: linia zamiast ramki; lista rozwijana w zwykłym piśmie. */
+.pole-rozmiaru {
+  background-color: transparent;
+  background-position: right 0.25rem center;
+  background-size: 20px 13px;
+}
+.pole-rozmiaru:invalid {
+  font-weight: 400;
+}
+.pole-rozmiaru option,
+.pole-rozmiaru optgroup {
+  background: var(--color-plyta-2);
+  color: var(--color-tekst);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Piktogram osi: kolor zaznaczonych kół i tło, od którego koła się odcinają. */
+:root {
+  --os: var(--color-marka-jasna);
+  --os-tlo: var(--color-plyta-2);
+}
+[aria-pressed="true"] {
+  --os: var(--color-bialy);
+  --os-tlo: var(--color-marka);
+}
+
+/*
+ * Opona pierwszego ekranu (OponaHero): światło jako warstwy przycięte do kształtu opony. Wejście: opona wsuwa się
+ * z prawej i zapala się na niej światło, smuga przejeżdża raz. Potem światło idzie za kursorem.
+ */
+.opona-swiatlo,
+.opona-smuga {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.opona-smuga {
+  mask-size: 100% 100%;
+}
+/* Światło kursora: ta sama opona rozjaśniona i odbarwiona, widoczna tylko w kręgu wokół kursora. (Tryby mieszania
+   rozjaśniały niebieski szum w cieniach bieżnika.) Plik wczytuje się przy pierwszym ruchu myszy. */
+.opona-swiatlo {
+  background-size: 100% 100%;
+  filter: grayscale(0.6) brightness(2.1);
+  mask-image: radial-gradient(circle 17rem at var(--sx, 50%) var(--sy, 50%), #000, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.opona-hero[data-kursor] .opona-swiatlo {
+  opacity: 0.85;
+}
+.opona-smuga {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opona-hero > picture > img {
+    animation: opona-zapala 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .opona-hero {
+    animation: opona-wjazd 1.1s cubic-bezier(0.16, 0.9, 0.3, 1) both;
+  }
+  .opona-smuga {
+    background: linear-gradient(105deg, transparent 38%, rgb(200 225 255 / 0.9) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%;
+    mix-blend-mode: overlay; /* color-dodge kolorował cienie bieżnika na niebiesko */
+    animation: opona-smuga 1.5s 0.55s cubic-bezier(0.4, 0, 0.3, 1) both;
+  }
+}
+@keyframes opona-wjazd {
+  from {
+    transform: translateX(9%);
+  }
+}
+@keyframes opona-zapala {
+  from {
+    filter: brightness(0.15);
+  }
+}
+@keyframes opona-smuga {
+  0% {
+    opacity: 0.75;
+    background-position: 100% 0;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0% 0;
+  }
+}
+
 /*
  * Filtr osi bez JS (strona główna): adres /#napedowa (/en#drive-axle, /de#antriebsachse) celuje w kotwicę w sekcji
  * bieżników, a :has(:target) ukrywa karty innych osi i podświetla pigułkę. Działa z nawigacji, z pigułek filtra
@@ -204,6 +302,8 @@
   background-color: var(--color-marka);
   border-color: var(--color-marka);
   color: var(--color-bialy);
+  --os: var(--color-bialy);
+  --os-tlo: var(--color-marka);
 }
 
 /* Pas kadrów z fabryki: jeden zaplanowany ruch. Pauza pod kursorem i fokusem, poza ekranem i przyciskiem. */

@@ -3,6 +3,7 @@ import { MODELE } from "@/dane/modele";
 import { czyWszystkie, obrecz, wszystkieRozmiary } from "@/dane/pomocnicze";
 import { FilmHero } from "@/components/FilmHero";
 import { Obraz } from "@/components/Obraz";
+import { OponaHero } from "@/components/OponaHero";
 import { PrzegladOsi } from "@/components/PrzegladOsi";
 import { WyborRozmiaru } from "@/components/WyborRozmiaru";
 import { PlytaRozmiarow } from "@/components/PlytaRozmiarow";
@@ -23,8 +24,9 @@ export function metaGlowna(j: Jezyk): Metadata {
   return metadane(j, GLOWNA, { tytul: { absolute: t.meta.tytul }, opis: t.meta.opis, ogTytul: t.meta.tytul });
 }
 
-// Pierwszy ekran jak na starej stronie: symetria, opona w świetle na środku, a pod nią wybór rozmiaru. Osie wybiera
-// się w filtrze nad kartami tuż poniżej (i w nawigacji), więc pierwszy ekran ich nie powtarza.
+// Pierwszy ekran v3 (uwaga Dawida: opona i napis „nie siedzą” na filmie, ma przyciągać): opona w świetle ze strony z 2023
+// jest ogromna i wychodzi poza prawą krawędź, dół ginie w ciemności, a tekst i rozmiar mają własną, spokojną stronę
+// po lewej. Film hali zostaje tłem. Telefon: tekst i rozmiar u góry, opona pod nimi.
 export function StronaGlowna({ j }: { j: Jezyk }) {
   const t = slownik(j);
   const zimowe = czyWszystkie("mPlusS") && czyWszystkie("pmsf");
@@ -32,19 +34,17 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ldGlowna(j))} />
-      <section aria-labelledby="tytul" className="relative isolate overflow-x-clip">
-        {/* Baner: hala fabryki producenta nocą (kadr z filmu, scripts/kadr-hero.mjs), aleja z rzędem pras biegnie
-            do środka, a opona stoi na niej w świetle. Na zdjęciu (poster i element LCP) po załadowaniu strony
-            rusza pętla z tego samego filmu w tym samym tonie (FilmHero, scripts/film-hero.mjs): prasy, formy, hale;
-            przy reduced motion i Save-Data zostaje zdjęcie. Kadr wygasa do nocy na brzegach; od md wchodzi pod
-            nagłówek. Telefon: kadr niżej (podłoga alei i światła za oponą), jaśniejszy, a przyciemnienie tylko pod
-            tekstem (kontrast leadu ≥ 5:1, zmierzony na zrzucie bez tekstu), więc hala jest czytelna wokół opony; dół
-            wygasa maską do tła strony (bez krawędzi nad sekcją bieżników). */}
+      <section
+        aria-labelledby="tytul"
+        className="relative isolate overflow-clip pb-[21rem] sm:pb-[27rem] md:-mt-[5.25rem] md:pt-[5.25rem] md:pb-0"
+      >
+        {/* Hala fabryki producenta nocą: zdjęcie (element LCP), a po załadowaniu pętla filmu w tym samym tonie
+            (FilmHero). Od md wchodzi pod nagłówek; przyciemnienie po stronie tekstu, dół wygasa do tła strony. */}
         <FilmHero
-          className="pointer-events-none absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden [mask-composite:intersect] [mask-image:radial-gradient(ellipse_150%_90%_at_50%_50%,#000_50%,transparent_100%),linear-gradient(to_bottom,#000_72%,transparent)] md:-top-24 md:[mask-image:radial-gradient(ellipse_78%_72%_at_50%_42%,#000_45%,transparent_100%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
           napisy={t.glowna.film}
           nakladka={
-            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_75%,transparent)_30%,color-mix(in_srgb,var(--color-noc)_50%,transparent)_40%,transparent_52%)] md:bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_55%,transparent)_30%,transparent_55%,color-mix(in_srgb,var(--color-noc)_70%,transparent)_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-noc)_0%,color-mix(in_srgb,var(--color-noc)_72%,transparent)_34%,transparent_62%)] md:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-noc)_88%,transparent)_0%,color-mix(in_srgb,var(--color-noc)_70%,transparent)_38%,transparent_66%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-noc)_70%,transparent),transparent_24%)]" />
           }
         >
           <Obraz
@@ -52,14 +52,42 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
             alt=""
             sizes="100vw"
             priorytet
-            className="absolute inset-0 size-full object-cover object-[56%_70%] brightness-130 md:left-[-24%] md:w-[124%] md:max-w-none md:object-[64%_46%] md:brightness-100"
+            className="absolute inset-0 size-full object-cover object-[56%_70%] brightness-130 md:object-[64%_46%]"
           />
         </FilmHero>
-        <div className="mx-auto max-w-strona px-5 pt-8 pb-8 text-center md:px-8 md:pt-12 md:pb-12">
-          <h1 id="tytul" className="text-tytul font-normal tracking-[-0.005em]">
-            {bezLamaniaMarki(t.glowna.h1)}
+
+        {/* Opona: szerokość od okna, żeby na każdym ekranie wychodziła poza prawą krawędź; dół ginie w tle strony
+            (gradient sekcji pod spodem), więc przejście do następnej sekcji nie ma krawędzi. */}
+        <div className="absolute top-[calc(100%-19.5rem)] left-[30%] -z-10 w-[21rem] sm:top-[calc(100%-29rem)] sm:left-[42%] sm:w-[25rem] md:top-[5.25rem] md:left-[56%] md:w-[clamp(26rem,54vw,54rem)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[42%] left-1/2 size-[190%] -translate-1/2 poswiata-opona"
+          />
+          <OponaHero maska="/obrazy/opona-maxx-640.webp" jasna="/obrazy/opona-maxx-896.webp">
+            <Obraz
+              nazwa="opona-maxx"
+              alt={t.glowna.altOpony}
+              sizes="(min-width: 48rem) min(54vw, 54rem), (min-width: 40rem) 25rem, 20rem"
+              priorytet
+              className="h-auto w-full"
+            />
+          </OponaHero>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-noc to-transparent md:h-72"
+        />
+
+        <div className="mx-auto flex max-w-strona flex-col justify-center px-5 pt-8 md:min-h-[clamp(34rem,calc(100svh-5.25rem),50rem)] md:px-8 md:pt-0 md:pb-24">
+          <h1 id="tytul" className="text-tytul font-normal tracking-[-0.015em]">
+            {t.glowna.h1.map((w, i) => (
+              <span key={w} className="block">
+                {i > 0 && " "}
+                {bezLamaniaMarki(w)}
+              </span>
+            ))}
           </h1>
-          <p className="mx-auto mt-4 max-w-[34ch] text-wiekszy text-cichy md:mt-5 md:max-w-[52ch]">
+          <p className="mt-4 max-w-[40ch] text-wiekszy text-pretty text-jasny md:mt-6 md:max-w-[min(44ch,46vw)] lg:text-lead">
             {przed}
             <span className="whitespace-nowrap">
               {zakresCali(obrecze[0], obrecze.at(-1)!, j)}
@@ -67,36 +95,7 @@ export function StronaGlowna({ j }: { j: Jezyk }) {
             </span>
             {zimowe ? t.glowna.zimowe : ""}.
           </p>
-
-          {/* Opona w świetle: poświata za nią i cień na „podłodze”. Cień rzucony w lewo to rozmyty cień z oryginalnego
-              zdjęcia opony ze strony z 2023 (scripts/cien-opony.mjs: dziura pod oponą zalana, bez jasnej szczeliny przy
-              konturze; położenie względem opony z wyniku skryptu). Jasnego odblasku pod oponą już nie ma: robił jasny pas
-              pod krawędzią cienia, przez który opona wyglądała na doklejoną. */}
-          <div className="relative mx-auto mt-5 w-[10.5rem] sm:w-[13.5rem] md:mt-8 md:w-[18.5rem]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[55%] left-1/2 size-[240%] -translate-1/2 poswiata-opona"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1 left-1/2 h-6 w-[92%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(0_0_0/0.9),transparent)]"
-            />
-            <Obraz
-              nazwa="opona-cien"
-              alt=""
-              sizes="(min-width: 48rem) 23rem, (min-width: 40rem) 17rem, 13rem"
-              className="pointer-events-none absolute top-[65.6%] left-[-65%] h-auto w-[123.5%] max-w-none"
-            />
-            <Obraz
-              nazwa="opona-maxx"
-              alt={t.glowna.altOpony}
-              sizes="(min-width: 48rem) 18.5rem, (min-width: 40rem) 13.5rem, 10.5rem"
-              priorytet
-              className="relative h-auto w-full"
-            />
-          </div>
-
-          <div className="mt-7 md:mt-11">
+          <div className="mt-8 md:mt-12 md:max-w-[min(36rem,48vw)]">
             <WyborRozmiaru j={j} />
           </div>
         </div>

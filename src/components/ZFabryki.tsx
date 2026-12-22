@@ -14,7 +14,6 @@ const KADRY: { nazwa: string; proporcja: number; pozycja?: string }[] = [
   { nazwa: "fabryka-skladanie-opony", proporcja: 3 / 2 },
   { nazwa: "fabryka-beben-konfekcyjny", proporcja: 4 / 5, pozycja: "40%" },
   { nazwa: "fabryka-wulkanizacja-zblizenie", proporcja: 1 },
-  { nazwa: "fabryka-opona-w-formie", proporcja: 4 / 5, pozycja: "35%" },
   { nazwa: "fabryka-prasy-wulkanizacyjne", proporcja: 3 / 2 },
   { nazwa: "fabryka-hala-prasy-opony", proporcja: 16 / 9 },
   { nazwa: "fabryka-hala-linia", proporcja: 1 },

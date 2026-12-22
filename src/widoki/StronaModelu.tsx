@@ -7,6 +7,7 @@ import { KartyArtykulow } from "@/widoki/Poradnik";
 import { zastosowanie, zrodloModelu } from "@/dane/modele-tlumaczenia";
 import { model as znajdz, osieModelu, unikalneRozmiary, wyrozniki, zakresGlebokosci } from "@/dane/pomocnicze";
 import { Obraz } from "@/components/Obraz";
+import { PiktogramOsi } from "@/components/PiktogramOsi";
 import { KartaBieznika } from "@/components/KartaBieznika";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
 import { Legenda } from "@/components/Legenda";
@@ -127,7 +128,8 @@ export function StronaModelu({ j, slug }: { j: Jezyk; slug: string }) {
         <div className="mt-3 grid overflow-hidden rounded-plyta plyta-swiatlo md:mt-4 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div className="order-1 px-6 pt-9 md:order-none md:col-start-1 md:row-start-1 md:px-12 md:pt-12">
             <h1 className="text-model font-normal tracking-[-0.005em]">{m.nazwa}</h1>
-            <p className="mt-4 text-wiekszy font-bold first-letter:uppercase">
+            <PiktogramOsi osie={osie} className="mt-6 h-auto w-32 [--os-tlo:var(--color-plyta)]" />
+            <p className="mt-3 text-wiekszy font-bold first-letter:uppercase">
               {osie.map((o) => t.os.nazwa[o]).join(", ")}
             </p>
             <p className="mt-1 max-w-[38ch] text-cichy">
