@@ -31,7 +31,12 @@ for (const [nazwa, szer, wys] of [["desktop", 1440, 900], ["telefon", 390, 844]]
       ["h1", document.querySelector("#tytul")],
       ["lead", document.querySelector("#tytul + p")],
     ].map(([n, e]) => {
-      const r = e.getBoundingClientRect();
+      // Obszar samych liter (Range), nie całego bloku: blok h1 sięga pod oponę obok tekstu.
+      const zakres = document.createRange();
+      zakres.selectNodeContents(e);
+      const linie = [...zakres.getClientRects()].filter((q) => q.width > 1 && !(e.querySelector("span") && q.width >= e.getBoundingClientRect().width - 1));
+      const [x0, y0, x1, y1] = [Math.min(...linie.map((q) => q.left)), Math.min(...linie.map((q) => q.top)), Math.max(...linie.map((q) => q.right)), Math.max(...linie.map((q) => q.bottom))];
+      const r = { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
       const [cr, cg, cb] = getComputedStyle(e).color.match(/\d+/g).map(Number);
       return { n, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), c: [cr, cg, cb] };
     }),

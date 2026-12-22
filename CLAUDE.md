@@ -39,14 +39,14 @@ Swapping one default for another (cream -> sage, cards -> zero-radius hairlines)
 Every visual decision must trace to this project's design direction; ask when it does not.
 A report that something is fixed is not evidence: verify with a screenshot, a scan or a test.
 
-Wyjątki projektu (v2, `docs/design/kierunek.md`): prawie czarne tło `#0b0c10` i niebieskie poświaty (tylko gradienty
+Wyjątki projektu (v3, `docs/design/kierunek.md`): prawie czarne tło `#0b0c10` i niebieskie poświaty (tylko gradienty
 radialne o niskiej nieprzezroczystości) to charakter starej strony marki z 2023, zachowany na prośbę właściciela;
 kolor marki i akcji to niebieski MÄXX z logo 2023 (`#2c6cb8`: logo, przyciski, aktywne filtry; `#7fb0ec`: linki
 i fokus), ten sam co światło poświat (decyzja Dawida; czerwone logo 2025 tylko w `zasoby/marka`). Pierwszy ekran:
 kadr hali z filmu producenta w nocnym tonie (`scripts/kadr-hero.mjs`) za oponą, a na nim po załadowaniu pętla z tego
 filmu w tym samym tonie (`FilmHero`, `scripts/film-hero.mjs`; uwaga Dawida 13.12). Promienie według ról:
-pigułka (przyciski, filtry, wybór rozmiaru), karta 20 (bieżniki), płyta 32, zdjęcie 16, stopka 40 (górne rogi);
-0 tylko w tabelach i liniach. Element podpisowy: opona w świetle na środku pierwszego ekranu i karty z bieżnikiem
-ciętym krawędzią karty. Ruch: film w tle pierwszego ekranu i pas kadrów z fabryki (oba z pauzą, poza ekranem stoją, przy reduced motion
+pigułka (przyciski, filtry), pole rozmiaru na linii bez ramki, karta 20 (bieżniki), płyta 32, zdjęcie 16, stopka 40 (górne rogi);
+0 tylko w tabelach i liniach. Element podpisowy: ogromna opona w świetle, wychodząca za prawą krawędź pierwszego ekranu, i karty z bieżnikiem
+ciętym krawędzią karty. Ruch: zapalanie i smuga światła na oponie (raz), krąg światła za kursorem, film w tle pierwszego ekranu i pas kadrów z fabryki (oba z pauzą, poza ekranem stoją, przy reduced motion
 ich nie ma; film też nie przy Save-Data). Logo: `public/logo-2026.svg` (wersja w nazwie, `/logo.svg` → 301).
 Kolory klas etykiety UE (A–E) tylko przy wartościach etykiety.

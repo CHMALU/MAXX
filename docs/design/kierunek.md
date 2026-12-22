@@ -110,3 +110,12 @@ tabela responsywna, 20 stron modeli, SEO i 301 ze starych adresów, wydajność,
   kadr hali niżej (aleja i światła za oponą) i jaśniejszy, przyciemniony tylko pod tekstem. Tabela rozmiarów od lg
   (1024 px), nagłówki najwyżej w dwóch liniach; etykiety wartości na telefonie pełnymi słowami (de Roll-/widerstand).
   Pasek osi na telefonie: szerokość pól według napisu (de „Antriebsachse”).
+- 2026-12-22 (v3, uwagi Dawida: film dobry, ale opona i napis „nie siedzą”, pole rozmiaru „zblokowane”, ikony osi losowe):
+  - **Pierwszy ekran**: opona na całą wysokość, wychodzi poza prawą krawędź i zapala się światłem z hali; krąg światła
+    idzie za kursorem (`OponaHero`). Film zostaje w tle. Napis dużymi literami w dwóch wierszach po lewej.
+  - **Rozmiar**: zamiast pudełka duże pismo na linii w tekście, przycisk mówi, ile bieżników jest w tym rozmiarze.
+  - **Osie**: jeden schemat ciągnika z naczepą, zaznaczona oś ma pełne koła w kolorze akcentu (`PiktogramOsi`),
+    ten sam w filtrze głównej, kartach, `/opony` i na stronie modelu.
+  - Pas z fabryki bez kadru opony w formie (zrzut Dawida; potwierdzone porównaniem obrazów).
+  - Odrzucony kierunek B (litery MÄXX jako okna na film): `docs/design/v3/hero-kierunek-b-odrzucony.jpg`, opona zasłaniała
+    „Ä”, a film w literach był nieczytelny.

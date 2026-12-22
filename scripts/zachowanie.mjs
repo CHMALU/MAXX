@@ -118,6 +118,8 @@ await s.setViewportSize({ width: 1440, height: 900 });
 await s.goto(B + "/", { waitUntil: "networkidle" });
 if (await klik(s, "#rozmiar", "klik w pole rozmiaru")) await s.keyboard.press("Escape");
 await s.selectOption("#rozmiar", ROZMIAR);
+await s.waitForTimeout(200);
+ok(/^Pokaż \d+ bieżnik/.test((await s.textContent(POKAZ)).replace(/\u00a0/g, " ").trim()), `przycisk po wyborze: „${(await s.textContent(POKAZ)).trim()}”`);
 if (await klik(s, POKAZ, "klik „Pokaż”")) await poWyborze(s, "mysz, desktop");
 await s.goto(B + "/", { waitUntil: "networkidle" });
 await s.focus("#rozmiar");
@@ -269,6 +271,22 @@ for (const [opis, opcje, skrypt] of [
   await f.goto(B + "/", { waitUntil: "networkidle" });
   await f.waitForTimeout(1500);
   ok((await filmHero(f)) === null && !(await f.$('button[aria-label="Zatrzymaj film w tle"]')), `film w tle przy ${opis}: brak (zostaje zdjęcie)`);
+  await c.close();
+}
+// Opona pierwszego ekranu: krąg światła idzie za kursorem; przy reduced motion nie ma smugi ani wjazdu.
+for (const [opis, opcje] of [["ruch włączony", {}], ["reduced motion", { reducedMotion: "reduce" }]]) {
+  const c = await przegl.newContext({ viewport: { width: 1440, height: 900 }, ...opcje });
+  const f = await c.newPage();
+  await f.goto(B + "/", { waitUntil: "networkidle" });
+  await f.mouse.move(1100, 450);
+  await f.mouse.move(1150, 500, { steps: 4 });
+  await f.waitForTimeout(500);
+  const o = await f.evaluate(() => ({
+    swiatlo: !!document.querySelector(".opona-swiatlo"),
+    animacje: document.getAnimations().filter((a) => /^opona-/.test(a.animationName ?? "")).length,
+    smuga: (() => { const e = document.querySelector(".opona-smuga"); return e ? getComputedStyle(e).animationName : "brak"; })(),
+  }));
+  ok(opcje.reducedMotion ? o.animacje === 0 && (o.smuga === "none" || o.smuga === "brak") : o.swiatlo && o.smuga !== "none", `opona hero, ${opis}: ${JSON.stringify(o)}`);
   await c.close();
 }
 ok(!bledy.length, `konsola: ${bledy.join(" | ") || "czysto"}`);
