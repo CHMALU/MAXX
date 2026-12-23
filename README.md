@@ -38,7 +38,7 @@ Skrypt `scripts/wdrozenie.sh` (wzór: `~/Websites/oponyipc-next/docs/wdrozenie.m
 w `~/wdrozenia/maxxopony.pl/wydania/<ID>/` i przełącza `~/domains/maxxopony.pl/public_html` (rsync `--delete`).
 Przy pierwszym wdrożeniu zapisuje kopię starej strony w `~/wdrozenia/maxxopony.pl/kopie/stara/`. Nie rusza
 `.well-known/` (certyfikat), `cgi-bin/` i `.user.ini`. Po przełączeniu sprawdza `/` i `/opony/md5250`
-(kod 200, bez weryfikacji certyfikatu, bo ten wygasł); gdy coś nie działa, sam wraca na poprzednią wersję.
+(kod 200, bez weryfikacji certyfikatu); gdy coś nie działa, sam wraca na poprzednią wersję.
 
 ```bash
 bash scripts/wdrozenie.sh --dry-run wdroz      # tylko podgląd: co by się zmieniło (serwer tylko do odczytu)
@@ -51,6 +51,6 @@ bash scripts/wdrozenie.sh --cel /tmp/serwer wdroz   # test na katalogu lokalnym 
 
 Hook `.claude/hooks/straznik-wdrozenia.mjs` pyta o zgodę, zanim Claude uruchomi wdrożenie bez `--dry-run`.
 
-Przed wdrożeniem: odnowić certyfikat maxxopony.pl (wygasł; przeglądarki pokazują ostrzeżenie).
+Certyfikat maxxopony.pl: Let’s Encrypt od 2026-12-13, ważny do 2027-03-13.
 Po wdrożeniu: sprawdź stare adresy (`/MD5250.html`, `/reference.html`, `/index.html` dają 301) i zgłoś
 `https://maxxopony.pl/sitemap.xml` w Google Search Console.

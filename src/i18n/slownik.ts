@@ -84,7 +84,7 @@ const pl = {
 
   meta: {
     tytul: "Opony ciężarowe MÄXX",
-    opis: "Opony ciężarowe MÄXX na oś prowadzącą, napędową i naczepę: rozmiary, indeksy nośności, głębokość bieżnika i etykieta UE. Importer w Polsce: Hurtownia Ogumienia i Szyb Chmal w Żarach.",
+    opis: "Opony ciężarowe MÄXX (Maxx) na oś prowadzącą, napędową i naczepę: rozmiary, indeksy nośności i etykieta UE. Importer w Polsce: firma Chmal w Żarach.",
     kategoria: "Opony ciężarowe",
   },
   przejdzDoTresci: "Przejdź do treści",
@@ -162,6 +162,8 @@ const pl = {
   fabryka: {
     tytul: `Z${N}fabryki producenta`,
     tekst: `Mieszanka gumowa, konfekcja na bębnie, prasy wulkanizacyjne, magazyn i${N}wysyłka w${N}kontenerach: kadry z${N}filmu producenta opon MÄXX.`,
+    /** Jedyne miejsce w widocznym tekście z zapisem bez umlautu (ludzie tak szukają marki). */
+    zapisMarki: `Maxx i${N}MÄXX to ta sama marka: bez umlautu piszemy ją na przykład w${N}adresie tej strony.`,
     film: "Film producenta opon MÄXX",
     podpis: "Kadry z filmu producenta",
     obejrzyj: "Obejrzyj film",
@@ -265,7 +267,7 @@ const pl = {
     zrodlo: "Źródło: ",
     masa: "; masa: ",
     inne: (osie: Os[]) => `Inne bieżniki na ${plOsieW(osie)}`,
-    altBieznika: (model: string) => `Bieżnik opony MÄXX ${model}`,
+    altBieznika: (model: string, osie: Os[]) => `Bieżnik opony ciężarowej MÄXX ${model} na ${plOsieW(osie)}`,
     /** „Opona na oś prowadzącą i naczepę do transportu dalekobieżnego i regionalnego.” */
     zdanie: (osie: Os[], zastosowanie?: string) =>
       `Opona na ${plOsieW(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}.`,
@@ -324,7 +326,7 @@ const en: Slownik = {
 
   meta: {
     tytul: "MÄXX truck tyres",
-    opis: "MÄXX truck tyres for steer axles, drive axles and trailers: sizes, load indices, tread depth and EU tyre label. Importer in Poland: Hurtownia Ogumienia i Szyb Chmal in Żary.",
+    opis: "MÄXX (Maxx) truck tyres for steer axles, drive axles and trailers: sizes, load indices, tread depth and EU tyre label. Importer in Poland: Chmal in Żary.",
     kategoria: "Truck tyres",
   },
   przejdzDoTresci: "Skip to content",
@@ -400,6 +402,8 @@ const en: Slownik = {
     tytul: "From the manufacturer’s factory",
     tekst:
       "Rubber compound, tyre building on the drum, curing presses, warehouse and shipping in containers: stills from the MÄXX tyre manufacturer’s film.",
+    zapisMarki:
+      "Maxx and MÄXX are the same brand: the name is written without the umlaut in this website’s address, for example.",
     film: "Film by the MÄXX tyre manufacturer",
     podpis: "Stills from the manufacturer’s film",
     obejrzyj: "Watch the film",
@@ -504,7 +508,7 @@ const en: Slownik = {
     zrodlo: "Source: ",
     masa: "; weight: ",
     inne: (osie) => `Other ${enPrzym(osie)} patterns`,
-    altBieznika: (model) => `Tread pattern of the MÄXX ${model} tyre`,
+    altBieznika: (model, osie) => `Tread pattern of the MÄXX ${model} truck tyre, ${en.osieW(osie)}`,
     zdanie: (osie, zastosowanie) => `${wielka(enPrzym(osie))} tyre${zastosowanie ? ` ${zastosowanie}` : ""}.`,
     tytul: (model, osie) => `${model} – ${enPrzym(osie)} tyre`,
     opis: (model, osie, zastosowanie, rozmiarow, zakres) =>
@@ -567,7 +571,7 @@ const de: Slownik = {
 
   meta: {
     tytul: "MÄXX-LKW-Reifen",
-    opis: "MÄXX-LKW-Reifen für Lenkachse, Antriebsachse und Trailer: Größen, Lastindex, Profiltiefe und EU-Reifenlabel. Importeur in Polen: Hurtownia Ogumienia i Szyb Chmal in Żary.",
+    opis: "MÄXX-LKW-Reifen (Maxx) für Lenkachse, Antriebsachse und Trailer: Größen, Lastindex, Profiltiefe und EU-Reifenlabel. Importeur in Polen: Chmal in Żary.",
     kategoria: "LKW-Reifen",
   },
   przejdzDoTresci: "Zum Inhalt springen",
@@ -643,6 +647,8 @@ const de: Slownik = {
     tytul: "Aus dem Werk des Herstellers",
     tekst:
       "Gummimischung, Reifenaufbau auf der Trommel, Vulkanisationspressen, Lager und Versand in Containern: Bilder aus dem Film des MÄXX-Reifenherstellers.",
+    zapisMarki:
+      "Maxx und MÄXX sind dieselbe Marke: Ohne Umlaut steht der Name zum Beispiel in der Adresse dieser Website.",
     film: "Film des MÄXX-Reifenherstellers",
     podpis: "Bilder aus dem Film des Herstellers",
     obejrzyj: "Film ansehen",
@@ -748,7 +754,7 @@ const de: Slownik = {
     zrodlo: "Quelle: ",
     masa: "; Gewicht: ",
     inne: (osie) => `Weitere Profile für ${de.osieW(osie)}`,
-    altBieznika: (model) => `Profil des MÄXX ${model}`,
+    altBieznika: (model, osie) => `Profil des LKW-Reifens MÄXX ${model} für ${deOsieZRodzajnikiem(osie)}`,
     zdanie: (osie, zastosowanie) => `Reifen für ${deOsieZRodzajnikiem(osie)}${zastosowanie ? ` ${zastosowanie}` : ""}.`,
     tytul: (model, osie) => `${model} – LKW-Reifen für ${de.osieW(osie)}`,
     opis: (model, osie, zastosowanie, rozmiarow, zakres) =>

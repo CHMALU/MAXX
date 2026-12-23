@@ -54,6 +54,7 @@ export function ZFabryki({ j }: { j: Jezyk }) {
             {t.tytul}
           </h2>
           <p className="mt-3 max-w-[50ch] text-cichy">{bezLamaniaMarki(t.tekst)}</p>
+          <p className="mt-2 max-w-[50ch] text-cichy">{t.zapisMarki}</p>
         </div>
         <div className="shrink-0">
           <FilmFabryki
