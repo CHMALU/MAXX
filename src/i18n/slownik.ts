@@ -163,7 +163,7 @@ const pl = {
     tytul: `Z${N}fabryki producenta`,
     tekst: `Mieszanka gumowa, konfekcja na bębnie, prasy wulkanizacyjne, magazyn i${N}wysyłka w${N}kontenerach: kadry z${N}filmu producenta opon MÄXX.`,
     /** Jedyne miejsce w widocznym tekście z zapisem bez umlautu (ludzie tak szukają marki). */
-    zapisMarki: `Maxx i${N}MÄXX to ta sama marka: bez umlautu piszemy ją na przykład w${N}adresie tej strony.`,
+    zapisMarki: `Szukasz opon Maxx? To ta sama${N}marka,${N}MÄXX.`,
     film: "Film producenta opon MÄXX",
     podpis: "Kadry z filmu producenta",
     obejrzyj: "Obejrzyj film",
@@ -402,8 +402,7 @@ const en: Slownik = {
     tytul: "From the manufacturer’s factory",
     tekst:
       "Rubber compound, tyre building on the drum, curing presses, warehouse and shipping in containers: stills from the MÄXX tyre manufacturer’s film.",
-    zapisMarki:
-      "Maxx and MÄXX are the same brand: the name is written without the umlaut in this website’s address, for example.",
+    zapisMarki: `Looking for Maxx tyres? It’s the same${N}brand,${N}MÄXX.`,
     film: "Film by the MÄXX tyre manufacturer",
     podpis: "Stills from the manufacturer’s film",
     obejrzyj: "Watch the film",
@@ -647,8 +646,7 @@ const de: Slownik = {
     tytul: "Aus dem Werk des Herstellers",
     tekst:
       "Gummimischung, Reifenaufbau auf der Trommel, Vulkanisationspressen, Lager und Versand in Containern: Bilder aus dem Film des MÄXX-Reifenherstellers.",
-    zapisMarki:
-      "Maxx und MÄXX sind dieselbe Marke: Ohne Umlaut steht der Name zum Beispiel in der Adresse dieser Website.",
+    zapisMarki: `Sie suchen Maxx-Reifen? Das ist dieselbe${N}Marke:${N}MÄXX.`,
     film: "Film des MÄXX-Reifenherstellers",
     podpis: "Bilder aus dem Film des Herstellers",
     obejrzyj: "Film ansehen",

@@ -83,9 +83,8 @@ sprawdz_strone() {
   # Po przełączeniu: strona główna i jedna podstrona muszą zwrócić 200 (tylko dla serwera).
   [[ -n "$CEL" ]] && { [[ -f "$DOCROOT/index.html" ]] && return 0 || return 1; }
   local kod
-  # -k: certyfikat maxxopony.pl wygasł (12.2026); sprawdzamy treść, certyfikat to osobna sprawa.
   for u in "https://$DOMENA/" "https://$DOMENA/opony/md5250"; do
-    kod=$(curl -k -s -o /dev/null -w '%{http_code}' --max-time 20 "$u" || echo 000)
+    kod=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u" || echo 000)
     echo "  $u -> $kod"
     [[ "$kod" == "200" ]] || return 1
   done
