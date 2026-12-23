@@ -39,6 +39,12 @@ RewriteRule ^reference(\.html)?$ / [R=301,L,NC]
 RewriteRule ^index(\.html)?$ / [R=301,L]
 # Logo z wersją w nazwie (stara kopia /logo.svg z pamięci przeglądarki nie wraca); stary adres dla odnośników z zewnątrz.
 RewriteRule ^logo\.svg$ /logo-2026.svg [R=301,L]
+# Ikona i logo starej strony: robot Google pytał o nie jeszcze 20–22.12.2026 i dostawał 404.
+RewriteRule ^assets/favicon\.png$ /icon-512.png [R=301,L]
+RewriteRule ^assets/logo\.svg$ /logo-2026.svg [R=301,L]
+# Zgadywane adresy kontaktu (w logach 404) -> sekcja kontaktu na głównej.
+RewriteRule ^kontakt(\.html|/)?$ /#kontakt [R=301,L,NE]
+RewriteRule ^contact(-us)?(\.html|/)?$ /en#contact [R=301,L,NE]
 
 # /strona.html -> /strona (tak samo działała stara strona)
 RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?] [NC]
